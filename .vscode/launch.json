@@ -7,8 +7,8 @@
         {
             "type": "java",
             "request": "launch",
-            "name": "Debug Intento",
-            "mainClass": "Intento",
+            "name": "Java (archivo actual)",
+            "mainClass": "${file}",
             "console": "integratedTerminal"
         }
     ]
