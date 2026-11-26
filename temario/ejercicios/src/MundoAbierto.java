@@ -203,27 +203,39 @@ public class MundoAbierto {
         int[] posicionMonstruo = {10, 10 };
         boolean estaJugando = true;
         int[] turnosvivo = {0};
+        final String[] MOSAICOS = { " . ", "[#]", " · ", "~~~", "'''", ":::", ", '", "/^\\", "^Y^", ":|:" };
         do {
-            imprimir(mundo, posicionPersonaje, posicionMonstruo, vidas, turnosvivo);
-            moveryvidas(posicionPersonaje,vidas, mundo, posicionMonstruo,turnosvivo);
+            imprimir(mundo, posicionPersonaje, posicionMonstruo, vidas, turnosvivo, MOSAICOS);
+            moveryvidas(posicionPersonaje, vidas, mundo, posicionMonstruo,turnosvivo, MOSAICOS);
         } while (estaJugando);
     }
 
-    static void moveryvidas(int[] posicionPersonaje,int[] vidas , int[][] mundo, int[] posicionMonstruo, int[] turnosvivo) {
+    static void moveryvidas(int[] posicionPersonaje,int[] vidas , int[][] mundo, int[] posicionMonstruo, int[] turnosvivo, final String[] MOSAICOS) {
         final int FILA = 0, COLUMNA = 1;
         Scanner scanner = new Scanner(System.in);
-
         System.out.print("WASD > ");
         String opcionDelUsuario = scanner.nextLine();
         boolean salto;
         if (opcionDelUsuario.equalsIgnoreCase("w")) {
+            if (mundo[posicionPersonaje[FILA] - 1][posicionPersonaje[COLUMNA]] == 1){
+            }else{        
             posicionPersonaje[FILA]--;
+            }
         } else if (opcionDelUsuario.equalsIgnoreCase("a")) {
-            posicionPersonaje[COLUMNA]--;
+            if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA] - 1] == 1){
+            }else{  
+                posicionPersonaje[COLUMNA]--;
+            }
         } else if (opcionDelUsuario.equalsIgnoreCase("s")) {
-            posicionPersonaje[FILA]++;
+            if (mundo[posicionPersonaje[FILA] + 1][posicionPersonaje[COLUMNA]] == 1){
+            }else{  
+                posicionPersonaje[FILA]++;
+            }
         } else if (opcionDelUsuario.equalsIgnoreCase("d")) {
-            posicionPersonaje[COLUMNA]++;
+            if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA] + 1] == 1){
+            }else{  
+                posicionPersonaje[COLUMNA]++;
+            }
         }
         do{
             salto = false;
@@ -251,13 +263,13 @@ public class MundoAbierto {
                 posicionMonstruo[COLUMNA]++;
             }else if (posicionMonstruo[FILA] > posicionPersonaje[FILA] && posicionMonstruo[COLUMNA] == posicionPersonaje[COLUMNA]){
                 posicionMonstruo[FILA]--;
-            }else if (posicionMonstruo[FILA] - posicionPersonaje[FILA] + posicionMonstruo[COLUMNA] - posicionPersonaje[COLUMNA] <= 1){
+            }
+
+        }while(salto);
+        if (posicionMonstruo[FILA] == posicionPersonaje[FILA] && posicionMonstruo[COLUMNA] == posicionPersonaje[COLUMNA]){
                 vidas[FILA]--;
                 posicionMonstruo[FILA] = (int)(Math.random() * mundo.length);
-                posicionMonstruo[COLUMNA] = (int)(Math.random() * mundo[FILA].length);
-                }
-
-        }while(salto);            
+                posicionMonstruo[COLUMNA] = (int)(Math.random() * mundo[FILA].length);}            
         if (vidas[FILA] != 0){
                 turnosvivo[FILA]++;
         }
@@ -267,22 +279,24 @@ public class MundoAbierto {
         System.out.flush();
     }
 
-    static void imprimir(int[][] mundo, int[] posicionPersonaje, int[] posicionMonstruo, int[] vidas, int[] turnosvivo) {
+    static void imprimir(int[][] mundo, int[] posicionPersonaje, int[] posicionMonstruo, int[] vidas, int[] turnosvivo, final String[] MOSAICOS) {
 
         final int FILA = 0, COLUMNA = 1;
         final String PERSONAJE = "_O_";
-        final String MONSTRUO = " X ";
-        final String[] MOSAICOS = { " . ", "[#]", " · ", "~~~", "'''", ":::", ", '", "/^\\", "^Y^", ":|:" };
-
-        final int VIEWPORT = 10;
-
+        final String MONSTRUO = " (X) ";
+        int viewpoint;
+        if (turnosvivo[FILA] < 10 || ((int) (turnosvivo[FILA] / 10)) % 2 == 0){
+            viewpoint = 10;
+        }else{
+            viewpoint = 5;
+        }
         limpiarPantalla();
         if (vidas[FILA] == 0) {
             System.out.println("GAMEOVER");
         } else {
-            for (int fila = posicionPersonaje[FILA] - VIEWPORT; fila < posicionPersonaje[FILA] + VIEWPORT; fila++) {
-                for (int columna = posicionPersonaje[COLUMNA] - VIEWPORT; columna < posicionPersonaje[COLUMNA]
-                        + VIEWPORT; columna++) {
+            for (int fila = posicionPersonaje[FILA] - viewpoint; fila < posicionPersonaje[FILA] + viewpoint; fila++) {
+                for (int columna = posicionPersonaje[COLUMNA] - viewpoint; columna < posicionPersonaje[COLUMNA]
+                        + viewpoint; columna++) {
                     if (fila == posicionPersonaje[FILA] && columna == posicionPersonaje[COLUMNA]) {
                         System.out.print(PERSONAJE);
                     } else if (fila == posicionMonstruo[FILA] && columna == posicionMonstruo[COLUMNA]) {
