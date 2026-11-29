@@ -7,17 +7,45 @@ public class Explorador {
         final int ENERGY_LOSS_PER_MOVE = 1;
         final int INITIAL_ROW = 5;
         final int INITIAL_COLUMN = 5;
-
-        int energy = INITIAL_ENERGY;
-        int minerals = 0;
-        boolean isPlaying = true;
-        int position[] = {INITIAL_ROW, INITIAL_COLUMN};
         final int ROW = 0;
         final int COLUMN = 1;
         final int W = 0;
         final int A = 1;
         final int S = 2;
         final int D = 3;
+        final int MAP_ROWS = 12;
+        final int MAP_COLUMNS = 12;
+        final int EMPTY_CELL = 0;
+        final int WALL_CELL = 1;
+        final int MINERAL_CELL = 2;
+        final int CHANCE_OF_EMPTY_CELL = 70;
+        final int CHANCE_OF_WALL_CELL = 20;
+        final int CHANCE_OF_MINERAL_CELL = 10;
+        final String[] CELL_TYPES = {" ' ", " X ", " / "};
+
+        int[][] map = new int[MAP_ROWS][MAP_COLUMNS];
+
+        map[INITIAL_ROW][INITIAL_COLUMN] = EMPTY_CELL;
+
+        for (int row = 0; row < map.length; row++) {
+            for (int column = 0; column < map[row].length; column++) {
+                int cellAllocationChance = (int) (Math.random()*100);
+                if (cellAllocationChance < CHANCE_OF_EMPTY_CELL) {
+                    map[row][column] = EMPTY_CELL;
+
+                } else if (cellAllocationChance < CHANCE_OF_WALL_CELL + CHANCE_OF_EMPTY_CELL) {
+                    map[row][column] = WALL_CELL;
+
+                } else{
+                    map[row][column] = MINERAL_CELL;
+                } System.out.print(CELL_TYPES[map[row][column]]);
+            }  System.out.println(); 
+        }
+        int energy = INITIAL_ENERGY;
+        int minerals = 0;
+        boolean isPlaying = true;
+        int position[] = {INITIAL_ROW, INITIAL_COLUMN};
+    
 
         int moveCounts[] = new int[4]; // 0: W, 1: A, 2: S, 3: D
         do {
@@ -61,5 +89,22 @@ public class Explorador {
 
         }
     
+    }
+
+    public static void printMap(int[][] map, int[] position, String[] cellTypes, int ) {
+         for (int row = 0; row < map.length; row++) {
+            for (int column = 0; column < map[row].length; column++) {
+                int cellAllocationChance = (int) (Math.random()*100);
+                if (cellAllocationChance < CHANCE_OF_EMPTY_CELL) {
+                    map[row][column] = EMPTY_CELL;
+
+                } else if (cellAllocationChance < CHANCE_OF_WALL_CELL + CHANCE_OF_EMPTY_CELL) {
+                    map[row][column] = WALL_CELL;
+
+                } else{
+                    map[row][column] = MINERAL_CELL;
+                } System.out.print(CELL_TYPES[map[row][column]]);
+            }  System.out.println(); 
+        }
     }
 }
