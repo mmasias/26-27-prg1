@@ -15,6 +15,7 @@ public class Explorador {
         boolean isPlaying = true;
 
         do {
+
         System.out.println("Type a letter to move (W/A/S/D) or Q to quit:");
         String input = sc.nextLine();
 
@@ -41,7 +42,7 @@ public class Explorador {
             System.out.println("Current position: (" + row + ", " + column + ")");
             System.out.println("Remaining energy: " + energy);
             System.out.println("Minerals collected: " + minerals);
-            } 
+        } 
         } while (isPlaying && energy > 0); 
     
     }
