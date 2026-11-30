@@ -4,7 +4,7 @@ public class Explorador {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        final int INITIAL_ENERGY = 10;
+        final int INITIAL_ENERGY = 100;
         final int ENERGY_LOSS_PER_MOVE = 1;
         final int INITIAL_ROW = 5;
         final int INITIAL_COLUMN = 5;
@@ -26,8 +26,6 @@ public class Explorador {
         final int MATERIAL_ENERGY_GAIN = 2;
         int[][] map = new int[MAP_ROWS][MAP_COLUMNS];
 
-
-
         for (int row = 0; row < map.length; row++) {
             for (int column = 0; column < map[row].length; column++) {
                 int cellAllocationChance = (int) (Math.random() * 100);
@@ -40,13 +38,13 @@ public class Explorador {
                 }
             }
             System.out.println();
-        } map[INITIAL_ROW][INITIAL_COLUMN] = EMPTY_CELL;
-        
+        }
+        map[INITIAL_ROW][INITIAL_COLUMN] = EMPTY_CELL;
+
         int energy = INITIAL_ENERGY;
         int minerals = 0;
         boolean isPlaying = true;
         int position[] = { INITIAL_ROW, INITIAL_COLUMN };
-
 
         int moveCounts[] = new int[4]; // 0: W, 1: A, 2: S, 3: D
         do {
@@ -81,13 +79,13 @@ public class Explorador {
                 System.out.println("Invalid option. Please enter W, A, S, D or Q.");
                 hasMoved = false;
             }
-            if(hasMoved && map[targetRow][targetColumn] == MINERAL_CELL) { //idk how to remove this magic number
+            if (hasMoved && map[targetRow][targetColumn] == MINERAL_CELL) { 
                 energy += MATERIAL_ENERGY_GAIN;
                 minerals++;
                 map[targetRow][targetColumn] = EMPTY_CELL;
                 System.out.println("---Collected a mineral!---");
                 System.out.println();
-                if(countRemainingminerals(map, MINERAL_CELL) == 0) {
+                if (countRemainingminerals(map, MINERAL_CELL) == 0) {
                     System.out.println();
                     System.out.println("---All minerals collected!---");
                     System.out.println("Congratulations! You have collected all the minerals.");
@@ -96,7 +94,7 @@ public class Explorador {
                 }
             }
 
-            if (hasMoved && targetRow >= 0 && targetRow < map.length && targetColumn >= 0 && targetColumn < map[targetRow].length && map[targetRow][targetColumn] != WALL_CELL) {
+            if (isValidMove(map, targetRow, targetColumn, WALL_CELL)) {
                 if (direction != -1) {
                     moveCounts[direction]++;
                 }
@@ -107,6 +105,9 @@ public class Explorador {
                 System.out.println("Remaining energy: " + energy);
                 System.out.println("Minerals collected: " + minerals);
                 countRemainingminerals(map, MINERAL_CELL);
+
+                if(countRemainingminerals(map, MINERAL_CELL) > 0)
+                    System.out.println("Nearest mineral distance: " + getNearestMineral(map, position, targetRow, targetColumn, MINERAL_CELL));
             }
             System.out.println("--------------------------------------------------");
         } while (isPlaying && energy > 0);
@@ -141,7 +142,29 @@ public class Explorador {
                 }
             }
         }
-        System.out.println("Remaining minerals: " + count);
         return count;
     }
+
+    public static boolean isValidMove(int[][] map, int targetRow, int targetColumn, int WALL_CELL) {
+        return targetRow >= 0 && targetRow < map.length &&
+                targetColumn >= 0 && targetColumn < map[targetRow].length &&
+                map[targetRow][targetColumn] != WALL_CELL;
+    }
+
+    public static int getNearestMineral(int[][] map, int[] position, int targetRow, int targetColumn, int MINERAL_CELL) {
+        final int ROW = 0;
+        final int COLUMN = 1;
+        int minDistance = Integer.MAX_VALUE;
+        for (int row = 0; row < map.length; row++) {
+            for (int column = 0; column < map[row].length; column++) {
+                if (map[row][column] == MINERAL_CELL) {
+                    int distance = Math.abs(row - position[ROW]) + Math.abs(column - position[COLUMN]);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                    }
+                }
+            }
+        }
+        return minDistance;
+    }  
 }
