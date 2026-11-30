@@ -81,12 +81,19 @@ public class Explorador {
                 System.out.println("Invalid option. Please enter W, A, S, D or Q.");
                 hasMoved = false;
             }
-            if(hasMoved && map[targetRow][targetColumn] == 2) { //idk how to remove this magic number
+            if(hasMoved && map[targetRow][targetColumn] == MINERAL_CELL) { //idk how to remove this magic number
                 energy += MATERIAL_ENERGY_GAIN;
                 minerals++;
                 map[targetRow][targetColumn] = EMPTY_CELL;
                 System.out.println("---Collected a mineral!---");
                 System.out.println();
+                if(countRemainingminerals(map, MINERAL_CELL) == 0) {
+                    System.out.println();
+                    System.out.println("---All minerals collected!---");
+                    System.out.println("Congratulations! You have collected all the minerals.");
+                    System.out.println();
+                    isPlaying = false;
+                }
             }
 
             if (hasMoved && targetRow >= 0 && targetRow < map.length && targetColumn >= 0 && targetColumn < map[targetRow].length && map[targetRow][targetColumn] != WALL_CELL) {
@@ -99,6 +106,7 @@ public class Explorador {
                 System.out.println("Current position: (" + position[ROW] + ", " + position[COLUMN] + ")");
                 System.out.println("Remaining energy: " + energy);
                 System.out.println("Minerals collected: " + minerals);
+                countRemainingminerals(map, MINERAL_CELL);
             }
             System.out.println("--------------------------------------------------");
         } while (isPlaying && energy > 0);
@@ -124,3 +132,16 @@ public class Explorador {
         }
     }
 
+    public static int countRemainingminerals(int[][] map, int MATERIAL_CELL) {
+        int count = 0;
+        for (int row = 0; row < map.length; row++) {
+            for (int column = 0; column < map[row].length; column++) {
+                if (map[row][column] == MATERIAL_CELL) {
+                    count++;
+                }
+            }
+        }
+        System.out.println("Remaining minerals: " + count);
+        return count;
+    }
+}
