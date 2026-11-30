@@ -81,7 +81,13 @@ public class Explorador {
                 System.out.println("Invalid option. Please enter W, A, S, D or Q.");
                 hasMoved = false;
             }
-            if()
+            if(hasMoved && map[targetRow][targetColumn] == 2) { //idk how to remove this magic number
+                energy += MATERIAL_ENERGY_GAIN;
+                minerals++;
+                map[targetRow][targetColumn] = EMPTY_CELL;
+                System.out.println("---Collected a mineral!---");
+                System.out.println();
+            }
 
             if (hasMoved && targetRow >= 0 && targetRow < map.length && targetColumn >= 0 && targetColumn < map[targetRow].length && map[targetRow][targetColumn] != WALL_CELL) {
                 if (direction != -1) {
@@ -117,5 +123,4 @@ public class Explorador {
             System.out.println();
         }
     }
-}
 
