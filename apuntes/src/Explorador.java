@@ -23,9 +23,10 @@ public class Explorador {
         final int CHANCE_OF_WALL_CELL = 20;
         final String[] CELL_TYPES = { " ' ", " X ", " / " };
         final int[] INITIAL_POSITION = { INITIAL_ROW, INITIAL_COLUMN };
+        final int MATERIAL_ENERGY_GAIN = 2;
         int[][] map = new int[MAP_ROWS][MAP_COLUMNS];
 
-        map[INITIAL_ROW][INITIAL_COLUMN] = EMPTY_CELL;
+
 
         for (int row = 0; row < map.length; row++) {
             for (int column = 0; column < map[row].length; column++) {
@@ -37,10 +38,10 @@ public class Explorador {
                 } else {
                     map[row][column] = MINERAL_CELL;
                 }
-                System.out.print(CELL_TYPES[map[row][column]]);
             }
             System.out.println();
-        }
+        } map[INITIAL_ROW][INITIAL_COLUMN] = EMPTY_CELL;
+        
         int energy = INITIAL_ENERGY;
         int minerals = 0;
         boolean isPlaying = true;
@@ -55,19 +56,23 @@ public class Explorador {
             System.out.println("Type a letter to move (W/A/S/D) or Q to quit:");
             String input = sc.nextLine();
 
+            int targetRow = position[ROW];
+            int targetColumn = position[COLUMN];
+            int direction = -1;
+
             boolean hasMoved = true;
             if (input.equalsIgnoreCase("w")) {
-                position[ROW]--;
-                moveCounts[W]++;
+                targetRow--;
+                direction = W;
             } else if (input.equalsIgnoreCase("a")) {
-                position[COLUMN]--;
-                moveCounts[A]++;
+                targetColumn--;
+                direction = A;
             } else if (input.equalsIgnoreCase("s")) {
-                position[ROW]++;
-                moveCounts[S]++;
+                targetRow++;
+                direction = S;
             } else if (input.equalsIgnoreCase("d")) {
-                position[COLUMN]++;
-                moveCounts[D]++;
+                targetColumn++;
+                direction = D;
             } else if (input.equalsIgnoreCase("q")) {
                 hasMoved = false;
                 isPlaying = false;
@@ -76,7 +81,14 @@ public class Explorador {
                 System.out.println("Invalid option. Please enter W, A, S, D or Q.");
                 hasMoved = false;
             }
-            if (hasMoved) {
+            if()
+
+            if (hasMoved && targetRow >= 0 && targetRow < map.length && targetColumn >= 0 && targetColumn < map[targetRow].length && map[targetRow][targetColumn] != WALL_CELL) {
+                if (direction != -1) {
+                    moveCounts[direction]++;
+                }
+                position[ROW] = targetRow;
+                position[COLUMN] = targetColumn;
                 energy -= ENERGY_LOSS_PER_MOVE;
                 System.out.println("Current position: (" + position[ROW] + ", " + position[COLUMN] + ")");
                 System.out.println("Remaining energy: " + energy);
@@ -87,8 +99,8 @@ public class Explorador {
         String[] directions = { "W", "A", "S", "D" };
         for (int i = 0; i < moveCounts.length; i++) {
             System.out.println("Total moves in direction " + directions[i] + ": " + moveCounts[i]);
-
         }
+        sc.close();
 
     }
 
