@@ -31,6 +31,6 @@ class Capicua {
             System.out.println("El numero es capicua");
         } else {
             System.out.println("El numero no es capicua");
-        }
+        }  
     }
 }
