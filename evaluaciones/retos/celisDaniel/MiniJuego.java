@@ -6,7 +6,7 @@ public class MiniJuego {
         
         int[][] mapa = {
             { 1, 1, 1, 1, 1, 1, 1, 1 },
-            { 1, 0, 0, 1, 0, 0, 0, 1 },
+            { 1, 0, 0, 1, 0, 2, 0, 1 },
             { 1, 0, 1, 1, 0, 1, 0, 1 },
             { 1, 0, 0, 0, 0, 1, 2, 1 },
             { 1, 1, 1, 1, 1, 1, 1, 1 }
@@ -75,5 +75,22 @@ public class MiniJuego {
         }
 
         return true;
+    }
+}
+
+class ComprobarEdad {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Introduce tu edad: ");
+        int edad = scanner.nextInt();
+
+        if (edad >= 18) {
+            System.out.println("Es mayor de edad.");
+        } else {
+            System.out.println("Es menor de edad.");
+        }
+
+        scanner.close();
     }
 }
