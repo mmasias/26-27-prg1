@@ -26,6 +26,7 @@ public class Examen {
         int columnaCampesino = 11;
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
+        boolean[] gallinaLibre = { true, true, true, true, true };
 
         Scanner scanner = new Scanner(System.in);
         int turnos = 0;
@@ -41,7 +42,7 @@ public class Examen {
                     } else {
                         boolean hayGallina = false;
                         for (int g = 0; g < gallinas.length; g++) {
-                            if (gallinas[g][0] == f && gallinas[g][1] == c) {
+                            if (gallinaLibre[g] && gallinas[g][0] == f && gallinas[g][1] == c) {
                                 hayGallina = true;
                             }
                         }
@@ -79,6 +80,13 @@ public class Examen {
                 if (terrenoDestino == 0 || terrenoDestino == 4) {
                     filaCampesino = nuevaFila;
                     columnaCampesino = nuevaColumna;
+                }
+
+                for (int g = 0; g < gallinas.length; g++) {
+                    if (gallinaLibre[g] && gallinas[g][0] == filaCampesino && gallinas[g][1] == columnaCampesino) {
+                        gallinaLibre[g] = false;
+                        capturadas++;
+                    }
                 }
 
                 turnos++;
