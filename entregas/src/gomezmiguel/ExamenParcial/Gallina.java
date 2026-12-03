@@ -129,6 +129,27 @@ public class Examen {
                             }
 
                             if (puedePisar && !ocupada) {
+                                if (terrenoG == 4) {
+                                    int otraBocaFila = bocas[0][0];
+                                    int otraBocaCol = bocas[0][1];
+                                    if (filaG == bocas[0][0] && colG == bocas[0][1]) {
+                                        otraBocaFila = bocas[1][0];
+                                        otraBocaCol = bocas[1][1];
+                                    }
+
+                                    boolean salidaOcupada = (otraBocaFila == filaCampesino && otraBocaCol == columnaCampesino);
+                                    for (int otra = 0; otra < gallinas.length; otra++) {
+                                        if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == otraBocaFila && gallinas[otra][1] == otraBocaCol) {
+                                            salidaOcupada = true;
+                                        }
+                                    }
+
+                                    if (!salidaOcupada) {
+                                        filaG = otraBocaFila;
+                                        colG = otraBocaCol;
+                                    }
+                                }
+
                                 gallinas[g][0] = filaG;
                                 gallinas[g][1] = colG;
                             }
