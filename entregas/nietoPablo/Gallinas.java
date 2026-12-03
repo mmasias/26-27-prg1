@@ -30,8 +30,57 @@ public class Gallinas {
         int turno = 0;
         int capturadas = 0;
 
+        Scanner teclado = new Scanner(System.in);
+
+        while (true) {
+            limpiarPantalla();
+            dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
+            System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + gallinas.length);
+            System.out.print("WASD (Q para salir) > ");
+
+            if (!teclado.hasNextLine()) {
+                break;
+            }
+
+            String tecla = teclado.nextLine().trim().toUpperCase();
+            if (tecla.equals("Q")) {
+                break;
+            }
+
+            int nuevaFila = filaCampesino;
+            int nuevaColumna = columnaCampesino;
+
+            switch (tecla) {
+                case "W":
+                    nuevaFila--;
+                    break;
+                case "A":
+                    nuevaColumna--;
+                    break;
+                case "S":
+                    nuevaFila++;
+                    break;
+                case "D":
+                    nuevaColumna++;
+                    break;
+                default:
+                    break;
+            }
+
+            int terreno = mundo[nuevaFila][nuevaColumna];
+            if (terreno == 0 || terreno == 4) {
+                filaCampesino = nuevaFila;
+                columnaCampesino = nuevaColumna;
+            }
+
+            turno++;
+        }
+
+        limpiarPantalla();
         dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
         System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + gallinas.length);
+        System.out.println("Partida abandonada.");
+        teclado.close();
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCampesino,
