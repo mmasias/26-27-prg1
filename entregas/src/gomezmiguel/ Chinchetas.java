@@ -54,12 +54,15 @@ public class Examen {
         int anchoVista = 11;
         int[] limitesMapa = { 5, 34, 5, 74 };
 
+        int[][] chinchetasPosicion = new int[5][2];
+        int chinchetasColocadas = 0;
+
         boolean jugando = true;
 
         do {
             limpiarPantalla();
-            dibujarMapa(mundo, mosaicos, posicionJugador, altoVista, anchoVista);
-            System.out.println("Posición (" + posicionJugador[0] + ", " + posicionJugador[1] + ") | Chinchetas: 0/5 | Fuera de la vista: 0");
+            dibujarMapa(mundo, mosaicos, posicionJugador, altoVista, anchoVista, chinchetasPosicion, chinchetasColocadas);
+            System.out.println("Posición (" + posicionJugador[0] + ", " + posicionJugador[1] + ") | Chinchetas: " + chinchetasColocadas + "/5 | Fuera de la vista: 0");
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
             String entrada = usuario.nextLine();
 
@@ -98,7 +101,16 @@ public class Examen {
         }
     }
 
-    static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista) {
+    static boolean hayChinchetaEn(int fila, int columna, int[][] chinchetasPosicion, int chinchetasColocadas) {
+        for (int i = 0; i < chinchetasColocadas; i++) {
+            if (chinchetasPosicion[i][0] == fila && chinchetasPosicion[i][1] == columna) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista, int[][] chinchetasPosicion, int chinchetasColocadas) {
         int mitadAlto = altoVista / 2;
         int mitadAncho = anchoVista / 2;
 
@@ -111,6 +123,8 @@ public class Examen {
                 int c = colInicio + j;
                 if (f == posicionJugador[0] && c == posicionJugador[1]) {
                     System.out.print("<O>");
+                } else if (hayChinchetaEn(f, c, chinchetasPosicion, chinchetasColocadas)) {
+                    System.out.print("(P)");
                 } else {
                     System.out.print(mosaicos[mundo[f][c]]);
                 }
