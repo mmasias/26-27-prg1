@@ -56,6 +56,29 @@ public class Reto003 {
             case "D":
                 if (columnaCursor < columnas - 1) columnaCursor++;
                 break;
+                
+
+            case "0":
+                MaterialElegido = 0;
+                break;
+                
+            case "1":
+                MaterialElegido = 1;
+                break;
+                
+            case "2":
+                MaterialElegido = 2;
+                break;
+                
+            case "3":
+                MaterialElegido = 3;
+                break;
+
+
+            case "E":
+                mundo[filaCursor][columnaCursor] = MaterialElegido;
+                break;
+
             case "Q":
                 salir = true;
                 break;
