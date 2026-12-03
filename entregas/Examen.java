@@ -23,7 +23,7 @@ public class Examen {
         };
 
         int[] posicionPersonaje = {7, 11};
-        int[][] posicionesGallinas = {{1, 5}, {4, 20}, {7, 3}, {10, 20}, {12, 19}};
+        int[][] posicionesGallinas = {{3, 3}, {4, 20}, {7, 3}, {10, 20}, {12, 19}};
         int gallinasCapturadas = 0;
         int pasos = 0;
         boolean estaJugando = true;
@@ -60,7 +60,7 @@ public class Examen {
         int filaOriginal = posicionPersonaje[FILA];
         int columnaOriginal = posicionPersonaje[COLUMNA];
 
-        boolean entradaValida = true;
+        boolean entradaValida = false;
 
         do {
             System.out.print("WASD (Q para terminar) > ");
@@ -82,16 +82,14 @@ public class Examen {
                 return false;
             } else {
                 System.out.println("Opcion invalida. Usa W, A, S, D o Q");
-                entradaValida = false;
             }
-        } while (entradaValida == false);
+        } while (entradaValida == true);
 
         boolean[] celda_permitida = {true, false, false, false, true};
         if (!celda_permitida[mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]]]) {
             posicionPersonaje[FILA] = filaOriginal;
             posicionPersonaje[COLUMNA] = columnaOriginal;
         }
-
         return true;
     }
 
