@@ -85,8 +85,30 @@ public class chinchetas {
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
             String tecla = sc.nextLine().trim().toUpperCase();
 
-            if (tecla.equals("Q")) {
-                salir = true;
+            int nuevaFila = filaCursor;
+            int nuevaColumna = columnaCursor;
+
+            switch (tecla) {
+                case "W":
+                    nuevaFila--;
+                    break;
+                case "S":
+                    nuevaFila++;
+                    break;
+                case "A":
+                    nuevaColumna--;
+                    break;
+                case "D":
+                    nuevaColumna++;
+                    break;
+                case "Q":
+                    salir = true;
+                    break;
+            }
+
+            if (nuevaFila >= 5 && nuevaFila <= 34 && nuevaColumna >= 5 && nuevaColumna <= 74) {
+                filaCursor = nuevaFila;
+                columnaCursor = nuevaColumna;
             }
         }
     }
