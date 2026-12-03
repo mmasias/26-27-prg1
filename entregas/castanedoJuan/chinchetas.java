@@ -59,23 +59,35 @@ public class chinchetas {
         int inicioFila = altoVista / 2;
         int inicioColumna = anchoVista / 2;
 
-        limpiarPantalla();
+        boolean salir = false;
 
-        for (int f = 0; f < altoVista; f++) {
+        while (!salir) {
 
-            for (int c = 0; c < anchoVista; c++) {
+            limpiarPantalla();
 
-                int filaMundo = filaCursor - inicioFila + f;
-                int columnaMundo = columnaCursor - inicioColumna + c;
+            for (int f = 0; f < altoVista; f++) {
 
-                if (f == inicioFila && c == inicioColumna) {
-                    System.out.print("<O>");
-                } else {
-                    System.out.print(mosaicos[mundo[filaMundo][columnaMundo]]);
+                for (int c = 0; c < anchoVista; c++) {
+
+                    int filaMundo = filaCursor - inicioFila + f;
+                    int columnaMundo = columnaCursor - inicioColumna + c;
+
+                    if (f == inicioFila && c == inicioColumna) {
+                        System.out.print("<O>");
+                    } else {
+                        System.out.print(mosaicos[mundo[filaMundo][columnaMundo]]);
+                    }
                 }
+
+                System.out.println();
             }
 
-            System.out.println();
+            System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+            String tecla = sc.nextLine().trim().toUpperCase();
+
+            if (tecla.equals("Q")) {
+                salir = true;
+            }
         }
     }
 
