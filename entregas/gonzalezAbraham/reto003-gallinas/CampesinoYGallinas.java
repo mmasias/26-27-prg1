@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Examen {
+public class CampesinoYGallinas {
     public static void main(String[] args) {
 
         int[][] mundo = {
