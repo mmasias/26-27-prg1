@@ -56,6 +56,9 @@ public class chinchetas {
         int altoVista = 11;
         int anchoVista = 11;
 
+        int anchoMapa = 
+
+
 
 
     }
