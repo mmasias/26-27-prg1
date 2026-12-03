@@ -64,7 +64,15 @@ public class RetoParcial2 {
                     nc++;
                 }
 
-
+               if (terreno == 0 || terreno == 4) {
+                    if (terreno == 4) {
+                        int[] salida = buscarOtraBoca(mundo, nf, nc);
+                        nf = salida[0];
+                        nc = salida[1];
+                    }
+                    filaCampesino = nf;
+                    columnaCampesino = nc;
+                }
 
             
                    
