@@ -54,6 +54,11 @@ public class chinchetas {
         int altoVista = 11;
         int anchoVista = 11;
 
+        int maxChinchetas = 5;
+        int[] pinFila = new int[maxChinchetas];
+        int[] pinColumna = new int[maxChinchetas];
+        int numChinchetas = 0;
+
         Scanner sc = new Scanner(System.in);
 
         int inicioFila = altoVista / 2;
@@ -101,6 +106,27 @@ public class chinchetas {
                 case "D":
                     nuevaColumna++;
                     break;
+                case "P": {
+                    int indice = -1;
+                    for (int i = 0; i < numChinchetas; i++) {
+                        if (pinFila[i] == filaCursor && pinColumna[i] == columnaCursor) {
+                            indice = i;
+                        }
+                    }
+
+                    if (indice != -1) {
+                        for (int i = indice; i < numChinchetas - 1; i++) {
+                            pinFila[i] = pinFila[i + 1];
+                            pinColumna[i] = pinColumna[i + 1];
+                        }
+                        numChinchetas--;
+                    } else if (numChinchetas < maxChinchetas) {
+                        pinFila[numChinchetas] = filaCursor;
+                        pinColumna[numChinchetas] = columnaCursor;
+                        numChinchetas++;
+                    }
+                    break;
+                }
                 case "Q":
                     salir = true;
                     break;
