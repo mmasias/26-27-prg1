@@ -39,6 +39,22 @@ public class Examen {
 
             if (entrada.equalsIgnoreCase("Q")) {
                 saliendo = true;
+            } else if (entrada.equalsIgnoreCase("W")) {
+                if (filaCursor > 0) {
+                    filaCursor--;
+                }
+            } else if (entrada.equalsIgnoreCase("S")) {
+                if (filaCursor < filas - 1) {
+                    filaCursor++;
+                }
+            } else if (entrada.equalsIgnoreCase("A")) {
+                if (columnaCursor > 0) {
+                    columnaCursor--;
+                }
+            } else if (entrada.equalsIgnoreCase("D")) {
+                if (columnaCursor < columnas - 1) {
+                    columnaCursor++;
+                }
             }
         } while (!saliendo);
 
