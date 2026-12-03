@@ -19,8 +19,10 @@ public class Examen {
 
         do {
             limpiarPantalla();
+            int[] conteo = new int[4];
             for (int f = 0; f < filas; f++) {
                 for (int c = 0; c < columnas; c++) {
+                    conteo[mundo[f][c]]++;
                     if (f == filaCursor && c == columnaCursor) {
                         System.out.print("<O>");
                     } else {
@@ -31,6 +33,7 @@ public class Examen {
             }
 
             System.out.println("Material: " + materiales[materialElegido]);
+            System.out.println("suelo: " + conteo[0] + " | pared: " + conteo[1] + " | agua: " + conteo[2] + " | árbol: " + conteo[3]);
             System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
             String entrada = scanner.nextLine();
 
