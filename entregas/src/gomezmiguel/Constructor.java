@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Constructor {
+public class Examen {
     public static void main(String[] args) {
 
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
@@ -19,6 +19,17 @@ public class Constructor {
 
         do {
             limpiarPantalla();
+            for (int f = 0; f < filas; f++) {
+                for (int c = 0; c < columnas; c++) {
+                    if (f == filaCursor && c == columnaCursor) {
+                        System.out.print("<O>");
+                    } else {
+                        System.out.print(mosaicos[mundo[f][c]]);
+                    }
+                }
+                System.out.println();
+            }
+
             System.out.println("Material: " + materiales[materialElegido]);
             System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
             String entrada = scanner.nextLine();
