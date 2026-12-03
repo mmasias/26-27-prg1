@@ -85,9 +85,9 @@ public class Examen {
                 entradaValida = false;
             }
         } while (entradaValida == false);
-        // Usar un array para saber cuales elementos son permitidos (no paredes ni obstáculos), {true, false, false, false, true} que son hierba = 0, valla = 1, arbol = 2, Agua = 3 y asi cambiar la logica del movimiento para que sean validos o invalidos los movimientos
 
-        if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]] % 2 != 0) {
+        boolean[] celda_permitida = {true, false, false, false, true};
+        if (!celda_permitida[mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]]]) {
             posicionPersonaje[FILA] = filaOriginal;
             posicionPersonaje[COLUMNA] = columnaOriginal;
         }
@@ -112,8 +112,9 @@ public class Examen {
     }
 
     static boolean esMovimientoValido(int fila, int columna, int[][] mundo) {
+        boolean[] permitido = {true, false, false, false, true};
         return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length &&
-               mundo[fila][columna] != 1 && mundo[fila][columna] != 3;
+               permitido[mundo[fila][columna]];
     }
 
     static void limpiarPantalla() {
