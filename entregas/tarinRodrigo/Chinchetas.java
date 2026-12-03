@@ -11,6 +11,10 @@ public class Chinchetas {
         final int ANCHO_VISTA = 11;
 
         final String TECLA_SALIR = "Q";
+        final String TECLA_ARRIBA = "W";
+        final String TECLA_IZQUIERDA = "A";
+        final String TECLA_ABAJO = "S";
+        final String TECLA_DERECHA = "D";
 
         int[][] mundo = {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -66,7 +70,12 @@ public class Chinchetas {
 
             String opcion = leerOpcion(scanner);
 
-            if (opcion.equalsIgnoreCase(TECLA_SALIR)) {
+            if (opcion.equalsIgnoreCase(TECLA_ARRIBA)
+                    || opcion.equalsIgnoreCase(TECLA_IZQUIERDA)
+                    || opcion.equalsIgnoreCase(TECLA_ABAJO)
+                    || opcion.equalsIgnoreCase(TECLA_DERECHA)) {
+                moverCursor(mundo, posicionCursor, opcion, ALTO_VISTA, ANCHO_VISTA);
+            } else if (opcion.equalsIgnoreCase(TECLA_SALIR)) {
                 enEjecucion = false;
             }
         }
@@ -74,7 +83,7 @@ public class Chinchetas {
         scanner.close();
     }
 
-    private static void mostrarVista(
+    static void mostrarVista(
             int[][] mundo,
             String[] mosaicos,
             int[] posicionCursor,
@@ -105,12 +114,50 @@ public class Chinchetas {
         }
     }
 
-    private static String leerOpcion(Scanner scanner) {
+    static String leerOpcion(Scanner scanner) {
         System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
         return scanner.nextLine();
     }
 
-    private static void limpiarPantalla() {
+    static void moverCursor(
+            int[][] mundo,
+            int[] posicionCursor,
+            String direccion,
+            int altoVista,
+            int anchoVista) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        final String TECLA_ARRIBA = "W";
+        final String TECLA_IZQUIERDA = "A";
+        final String TECLA_ABAJO = "S";
+        final String TECLA_DERECHA = "D";
+
+        int nuevaFila = posicionCursor[FILA];
+        int nuevaColumna = posicionCursor[COLUMNA];
+
+        if (direccion.equalsIgnoreCase(TECLA_ARRIBA)) {
+            nuevaFila--;
+        } else if (direccion.equalsIgnoreCase(TECLA_IZQUIERDA)) {
+            nuevaColumna--;
+        } else if (direccion.equalsIgnoreCase(TECLA_ABAJO)) {
+            nuevaFila++;
+        } else if (direccion.equalsIgnoreCase(TECLA_DERECHA)) {
+            nuevaColumna++;
+        }
+
+        int margenFila = altoVista / 2;
+        int margenColumna = anchoVista / 2;
+
+        boolean filaValida = nuevaFila >= margenFila && nuevaFila <= mundo.length - 1 - margenFila;
+        boolean columnaValida = nuevaColumna >= margenColumna && nuevaColumna <= mundo[nuevaFila].length - 1 - margenColumna;
+
+        if (filaValida && columnaValida) {
+            posicionCursor[FILA] = nuevaFila;
+            posicionCursor[COLUMNA] = nuevaColumna;
+        }
+    }
+
+    static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
