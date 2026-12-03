@@ -65,6 +65,33 @@ public class Gallinas {
 			}
 
 			turnos++;
+			for (int i = 0; i < gallinas.length; i++) {
+				if (!libres[i]) {
+					continue;
+				}
+
+				int movimiento = (int) (Math.random() * 5);
+				int filaDestino = gallinas[i][0];
+				int columnaDestino = gallinas[i][1];
+				switch (movimiento) {
+					case 0: filaDestino--; break;
+					case 1: filaDestino++; break;
+					case 2: columnaDestino--; break;
+					case 3: columnaDestino++; break;
+					default: break;
+				}
+
+				int terreno = mundo[filaDestino][columnaDestino];
+				if (terreno != 0 && terreno != 3 && terreno != 4) {
+					continue;
+				}
+				if ((filaDestino == filaCampesino && columnaDestino == columnaCampesino)
+						|| hayGallina(gallinas, libres, i, filaDestino, columnaDestino)) {
+					continue;
+				}
+
+				if (terreno == 4) {
+                }
+            }
         }
     }
-}
