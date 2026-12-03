@@ -32,7 +32,7 @@ public class Gallinas {
 
         Scanner teclado = new Scanner(System.in);
 
-        while (true) {
+        while (capturadas < gallinas.length) {
             limpiarPantalla();
             dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
             System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + gallinas.length);
@@ -73,13 +73,26 @@ public class Gallinas {
                 columnaCampesino = nuevaColumna;
             }
 
+            for (int i = 0; i < gallinas.length; i++) {
+                if (gallinas[i][0] == filaCampesino && gallinas[i][1] == columnaCampesino) {
+                    gallinas[i][0] = -1;
+                    gallinas[i][1] = -1;
+                    capturadas++;
+                }
+            }
+
+            moverGallinas(mundo, gallinas, filaCampesino, columnaCampesino);
             turno++;
         }
 
         limpiarPantalla();
         dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
         System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + gallinas.length);
-        System.out.println("Partida abandonada.");
+        if (capturadas == gallinas.length) {
+            System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
+        } else {
+            System.out.println("Partida abandonada.");
+        }
         teclado.close();
     }
 
@@ -103,6 +116,57 @@ public class Gallinas {
             }
             System.out.println();
         }
+    }
+
+    static void moverGallinas(int[][] mundo, int[][] gallinas, int filaCampesino,
+            int columnaCampesino) {
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] == -1) {
+                continue;
+            }
+
+            int fila = gallinas[i][0];
+            int columna = gallinas[i][1];
+            int movimiento = (int) (Math.random() * 5);
+
+            switch (movimiento) {
+                case 0:
+                    fila--;
+                    break;
+                case 1:
+                    fila++;
+                    break;
+                case 2:
+                    columna--;
+                    break;
+                case 3:
+                    columna++;
+                    break;
+                default:
+                    continue;
+            }
+
+            int terreno = mundo[fila][columna];
+            if (terreno != 1 && terreno != 2
+                    && !casillaOcupada(gallinas, fila, columna, filaCampesino, columnaCampesino)) {
+                gallinas[i][0] = fila;
+                gallinas[i][1] = columna;
+            }
+        }
+    }
+
+    static boolean casillaOcupada(int[][] gallinas, int fila, int columna,
+            int filaCampesino, int columnaCampesino) {
+        if (fila == filaCampesino && columna == columnaCampesino) {
+            return true;
+        }
+
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] == fila && gallinas[i][1] == columna) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static void limpiarPantalla() {
