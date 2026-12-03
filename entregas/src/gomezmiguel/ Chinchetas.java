@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Chinchetas {
+public class Examen {
     public static void main(String[] args) {
         Scanner usuario = new Scanner(System.in);
 
@@ -65,6 +65,8 @@ public class Chinchetas {
 
             if (entrada.equalsIgnoreCase("q")) {
                 jugando = false;
+            } else if (entrada.equalsIgnoreCase("w") || entrada.equalsIgnoreCase("a") || entrada.equalsIgnoreCase("s") || entrada.equalsIgnoreCase("d")) {
+                moverJugador(entrada, posicionJugador, limitesMapa);
             }
         } while (jugando);
 
@@ -74,6 +76,26 @@ public class Chinchetas {
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    static void moverJugador(String tecla, int[] posicionJugador, int[] limitesMapa) {
+        int nuevaFila = posicionJugador[0];
+        int nuevaColumna = posicionJugador[1];
+
+        if (tecla.equalsIgnoreCase("w")) {
+            nuevaFila--;
+        } else if (tecla.equalsIgnoreCase("s")) {
+            nuevaFila++;
+        } else if (tecla.equalsIgnoreCase("a")) {
+            nuevaColumna--;
+        } else if (tecla.equalsIgnoreCase("d")) {
+            nuevaColumna++;
+        }
+
+        if (nuevaFila >= limitesMapa[0] && nuevaFila <= limitesMapa[1] && nuevaColumna >= limitesMapa[2] && nuevaColumna <= limitesMapa[3]) {
+            posicionJugador[0] = nuevaFila;
+            posicionJugador[1] = nuevaColumna;
+        }
     }
 
     static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista) {
