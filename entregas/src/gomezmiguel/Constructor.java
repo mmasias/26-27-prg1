@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class Constructor {
+    public static void main(String[] args) {
+
+        String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
+        String[] materiales = { "suelo", "pared", "agua", "árbol" };
+
+        int filas = 15;
+        int columnas = 30;
+
+        int filaCursor = 7;
+        int columnaCursor = 15;
+
+        int[][] mundo = new int[filas][columnas];
+        int materialElegido = 1;
+        Scanner scanner = new Scanner(System.in);
+        boolean saliendo = false;
+
+        do {
+            limpiarPantalla();
+            System.out.println("Material: " + materiales[materialElegido]);
+            System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+            String entrada = scanner.nextLine();
+
+            if (entrada.equalsIgnoreCase("Q")) {
+                saliendo = true;
+            }
+        } while (!saliendo);
+
+        scanner.close();
+    }
+
+    static void limpiarPantalla() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+}
