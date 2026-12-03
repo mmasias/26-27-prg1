@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Examen {
+public class ConstructorDeMundos {
     public static void main(String[] args) {
 
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
