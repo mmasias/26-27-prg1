@@ -56,6 +56,7 @@ public class Examen {
 
         int[][] chinchetasPosicion = new int[5][2];
         int chinchetasColocadas = 0;
+        int siguienteChincheta = 0;
 
         boolean jugando = true;
 
@@ -79,10 +80,17 @@ public class Examen {
                         chinchetasPosicion[i][1] = chinchetasPosicion[i + 1][1];
                     }
                     chinchetasColocadas--;
+                    siguienteChincheta = 0;
                 } else if (chinchetasColocadas < 5) {
                     chinchetasPosicion[chinchetasColocadas][0] = posicionJugador[0];
                     chinchetasPosicion[chinchetasColocadas][1] = posicionJugador[1];
                     chinchetasColocadas++;
+                }
+            } else if (entrada.equalsIgnoreCase("n")) {
+                if (chinchetasColocadas > 0) {
+                    posicionJugador[0] = chinchetasPosicion[siguienteChincheta][0];
+                    posicionJugador[1] = chinchetasPosicion[siguienteChincheta][1];
+                    siguienteChincheta = (siguienteChincheta + 1) % chinchetasColocadas;
                 }
             }
         } while (jugando);
