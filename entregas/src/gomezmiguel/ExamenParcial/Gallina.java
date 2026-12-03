@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Gallina {
+public class Examen {
     public static void main(String[] args) {
 
         int[][] mundo = {
@@ -34,6 +34,27 @@ public class Gallina {
 
         do {
             limpiarPantalla();
+            for (int f = 0; f < mundo.length; f++) {
+                for (int c = 0; c < mundo[f].length; c++) {
+                    if (f == filaCampesino && c == columnaCampesino) {
+                        System.out.print("_O_");
+                    } else {
+                        boolean hayGallina = false;
+                        for (int g = 0; g < gallinas.length; g++) {
+                            if (gallinas[g][0] == f && gallinas[g][1] == c) {
+                                hayGallina = true;
+                            }
+                        }
+                        if (hayGallina) {
+                            System.out.print(" G ");
+                        } else {
+                            System.out.print(mosaicos[mundo[f][c]]);
+                        }
+                    }
+                }
+                System.out.println();
+            }
+
             System.out.println("Turno " + turnos + " | Gallinas capturadas: " + capturadas + "/5");
             System.out.print("WASD (Q para salir) > ");
             String entrada = scanner.nextLine();
