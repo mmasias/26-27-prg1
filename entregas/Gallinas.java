@@ -43,3 +43,36 @@ public class Gallinas {
 			System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
 		}
 	}
+
+	private static void prepararMundo() {
+		for (int fila = 0; fila < FILAS; fila++) {
+			for (int columna = 0; columna < COLUMNAS; columna++) {
+				if (fila == 0 || fila == FILAS - 1 || columna == 0 || columna == COLUMNAS - 1) {
+					mundo[fila][columna] = 1;
+				}
+			}
+		}
+		mundo[4][4] = 2;
+		mundo[4][5] = 2;
+		mundo[8][14] = 3;
+		mundo[8][15] = 3;
+		mundo[2][10] = 4;
+		mundo[11][10] = 4;
+	}
+
+	private static void dibujar() {
+		String[] mosaicos = {" . ", "[#]", "^Y^", "~~~", "(U)"};
+		for (int fila = 0; fila < FILAS; fila++) {
+			for (int columna = 0; columna < COLUMNAS; columna++) {
+				if (fila == filaCampesino && columna == columnaCampesino) {
+					System.out.print("_O_");
+				} else if (gallinaEn(fila, columna) != -1) {
+					System.out.print(" G ");
+				} else {
+					System.out.print(mosaicos[mundo[fila][columna]]);
+				}
+			}
+			System.out.println();
+		}
+		System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/5");
+	}
