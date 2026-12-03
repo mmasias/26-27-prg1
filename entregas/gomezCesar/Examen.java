@@ -63,6 +63,11 @@ public class Examen {
         int mitadAlto = altoVista / 2;
         int mitadAncho = anchoVista / 2;
 
+        int filaMinima = mitadAlto;
+        int filaMaxima = mundo.length - 1 - mitadAlto;
+        int columnaMinima = mitadAncho;
+        int columnaMaxima = mundo[0].length - 1 - mitadAncho;
+
         int[] filasChinchetas = new int[MAXIMO_CHINCHETAS];
         int[] columnasChinchetas = new int[MAXIMO_CHINCHETAS];
         int totalChinchetas = 0;
@@ -80,7 +85,15 @@ public class Examen {
 
             String tecla = entrada.nextLine();
 
-            if (tecla.equalsIgnoreCase("q")) {
+            if (tecla.equalsIgnoreCase("w")) {
+                filaCursor = desplazar(filaCursor, -1, filaMinima, filaMaxima);
+            } else if (tecla.equalsIgnoreCase("s")) {
+                filaCursor = desplazar(filaCursor, 1, filaMinima, filaMaxima);
+            } else if (tecla.equalsIgnoreCase("a")) {
+                columnaCursor = desplazar(columnaCursor, -1, columnaMinima, columnaMaxima);
+            } else if (tecla.equalsIgnoreCase("d")) {
+                columnaCursor = desplazar(columnaCursor, 1, columnaMinima, columnaMaxima);
+            } else if (tecla.equalsIgnoreCase("q")) {
                 debeTerminar = true;
             }
         }
@@ -116,6 +129,15 @@ public class Examen {
                 + " | Chinchetas: " + totalChinchetas + "/" + MAXIMO_CHINCHETAS
                 + " | Fuera de la vista: " + chinchetasFuera);
         System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+    }
+
+    static int desplazar(int posicion, int paso, int minimo, int maximo) {
+        int destino = posicion + paso;
+        if (estaEnRango(destino, minimo, maximo)) {
+            return destino;
+        } else {
+            return posicion;
+        }
     }
 
     static boolean estaEnRango(int valor, int minimo, int maximo) {
