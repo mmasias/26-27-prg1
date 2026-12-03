@@ -1,6 +1,9 @@
+import java.util.Scanner;
 
 public class Constructor {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
         final int FILAS = 15;
         final int COLUMNAS = 30;
         final int FILA_INICIAL = 7;
@@ -10,11 +13,25 @@ public class Constructor {
         int[][] mundo = new int[FILAS][COLUMNAS];
         int[] posicionCursor = { FILA_INICIAL, COLUMNA_INICIAL };
         int materialElegido = MATERIAL_INICIAL;
+        boolean estaEditando = true;
 
-        limpiarPantalla();
-        imprimirMundo(mundo, posicionCursor);
-        int[] contadores = contarMateriales(mundo);
-        imprimirEstado(contadores, materialElegido);
+        do {
+            limpiarPantalla();
+            imprimirMundo(mundo, posicionCursor);
+            int[] contadores = contarMateriales(mundo);
+            imprimirEstado(contadores, materialElegido);
+            imprimirInstrucciones();
+
+            String tecla = scanner.nextLine();
+
+            if (tecla.equalsIgnoreCase("q")) {
+                estaEditando = false;
+            } else {
+                moverCursor(tecla, posicionCursor, mundo);
+            }
+        } while (estaEditando);
+
+        scanner.close();
     }
 
     private static void limpiarPantalla() {
@@ -62,5 +79,36 @@ public class Constructor {
 
         System.out.println("Material: " + MATERIALES[materialElegido]);
         System.out.println("suelo: " + contadores[SUELO] + " | pared: " + contadores[PARED] + " | agua: " + contadores[AGUA] + " | árbol: " + contadores[ARBOL]);
+    }
+
+    private static void imprimirInstrucciones() {
+        System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+    }
+
+    private static void moverCursor(String tecla, int[] posicionCursor, int[][] mundo) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+
+        int nuevaFila = posicionCursor[FILA];
+        int nuevaColumna = posicionCursor[COLUMNA];
+
+        if (tecla.equalsIgnoreCase("w")) {
+            nuevaFila--;
+        } else if (tecla.equalsIgnoreCase("s")) {
+            nuevaFila++;
+        } else if (tecla.equalsIgnoreCase("a")) {
+            nuevaColumna--;
+        } else if (tecla.equalsIgnoreCase("d")) {
+            nuevaColumna++;
+        }
+
+        if (estaDentroDelMundo(nuevaFila, nuevaColumna, mundo)) {
+            posicionCursor[FILA] = nuevaFila;
+            posicionCursor[COLUMNA] = nuevaColumna;
+        }
+    }
+
+    private static boolean estaDentroDelMundo(int fila, int columna, int[][] mundo) {
+        return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length;
     }
 }
