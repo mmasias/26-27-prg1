@@ -62,6 +62,69 @@ public class Examen {
 
         Scanner teclado = new Scanner(System.in);
 
+        mostrarVista(
+                mundo, mosaicos,
+                filaCursor, columnaCursor,
+                altoVista, anchoVista,
+                filasChinchetas, columnasChinchetas,
+                numeroChinchetas
+        );
+    }
+
+    static int buscarChincheta(int[] filasChinchetas, int[] columnasChinchetas,
+                               int numeroChinchetas, int fila, int columna) {
+        for (int i = 0; i < numeroChinchetas; i++) {
+            if (filasChinchetas[i] == fila && columnasChinchetas[i] == columna) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static void mostrarVista(int[][] mundo, String[] mosaicos,
+                             int filaCursor, int columnaCursor,
+                             int altoVista, int anchoVista,
+                             int[] filasChinchetas, int[] columnasChinchetas,
+                             int numeroChinchetas) {
+        int filaInicial = filaCursor - altoVista / 2;
+        int columnaInicial = columnaCursor - anchoVista / 2;
+        int fueraDeVista = 0;
+
+        for (int i = 0; i < altoVista; i++) {
+            int filaMundo = filaInicial + i;
+
+            for (int j = 0; j < anchoVista; j++) {
+                int columnaMundo = columnaInicial + j;
+
+                if (filaMundo == filaCursor && columnaMundo == columnaCursor) {
+                    System.out.print("<O>");
+                } else if (buscarChincheta(filasChinchetas, columnasChinchetas,
+                        numeroChinchetas, filaMundo, columnaMundo) != -1) {
+                    System.out.print("(P)");
+                } else {
+                    System.out.print(mosaicos[mundo[filaMundo][columnaMundo]]);
+                }
+
+                if (j < anchoVista - 1) {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+        }
+
+        int filaFinal = filaInicial + altoVista - 1;
+        int columnaFinal = columnaInicial + anchoVista - 1;
+
+        for (int i = 0; i < numeroChinchetas; i++) {
+            if (filasChinchetas[i] < filaInicial || filasChinchetas[i] > filaFinal
+                    || columnasChinchetas[i] < columnaInicial
+                    || columnasChinchetas[i] > columnaFinal) {
+                fueraDeVista++;
+            }
+        }
+
+        System.out.printf("Posición (%d, %d) | Chinchetas: %d/5 | Fuera de la vista: %d%n",
+                filaCursor, columnaCursor, numeroChinchetas, fueraDeVista);
     }
 
     static void limpiarPantalla() {
