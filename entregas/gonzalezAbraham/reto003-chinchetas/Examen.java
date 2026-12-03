@@ -54,6 +54,96 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
+        final int MAXIMO_CHINCHETAS = 5;
+        final int SIN_CHINCHETA = -1;
+        final String CURSOR = "<O>";
+        final String CHINCHETA = "(P)";
+
+        int margenFilas = altoVista / 2;
+        int margenColumnas = anchoVista / 2;
+        int filaMinima = margenFilas;
+        int filaMaxima = mundo.length - 1 - margenFilas;
+        int columnaMinima = margenColumnas;
+        int columnaMaxima = mundo[0].length - 1 - margenColumnas;
+
+        Scanner entrada = new Scanner(System.in);
+        int[][] chinchetas = new int[MAXIMO_CHINCHETAS][2];
+        int numeroChinchetas = 0;
+        int siguienteChincheta = 0;
+        boolean terminado = false;
+
+        do {
+            limpiarPantalla();
+            for (int fila = filaCursor - margenFilas; fila <= filaCursor + margenFilas; fila++) {
+                for (int columna = columnaCursor - margenColumnas; columna <= columnaCursor + margenColumnas; columna++) {
+                    if (fila == filaCursor && columna == columnaCursor) {
+                        System.out.print(CURSOR);
+                    } else if (buscarChincheta(chinchetas, numeroChinchetas, fila, columna) != SIN_CHINCHETA) {
+                        System.out.print(CHINCHETA);
+                    } else {
+                        System.out.print(mosaicos[mundo[fila][columna]]);
+                    }
+                }
+                System.out.println();
+            }
+
+            int fueraDeLaVista = 0;
+            for (int chincheta = 0; chincheta < numeroChinchetas; chincheta++) {
+                boolean filaVisible = Math.abs(chinchetas[chincheta][0] - filaCursor) <= margenFilas;
+                boolean columnaVisible = Math.abs(chinchetas[chincheta][1] - columnaCursor) <= margenColumnas;
+                if (!filaVisible || !columnaVisible) {
+                    fueraDeLaVista++;
+                }
+            }
+
+            System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ") | Chinchetas: "
+                    + numeroChinchetas + "/" + MAXIMO_CHINCHETAS + " | Fuera de la vista: " + fueraDeLaVista);
+            System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+            String tecla = entrada.nextLine().trim().toUpperCase();
+
+            if (tecla.equals("W") && filaCursor > filaMinima) {
+                filaCursor--;
+            } else if (tecla.equals("S") && filaCursor < filaMaxima) {
+                filaCursor++;
+            } else if (tecla.equals("A") && columnaCursor > columnaMinima) {
+                columnaCursor--;
+            } else if (tecla.equals("D") && columnaCursor < columnaMaxima) {
+                columnaCursor++;
+            } else if (tecla.equals("P")) {
+                int posicion = buscarChincheta(chinchetas, numeroChinchetas, filaCursor, columnaCursor);
+                if (posicion != SIN_CHINCHETA) {
+                    for (int chincheta = posicion; chincheta < numeroChinchetas - 1; chincheta++) {
+                        chinchetas[chincheta][0] = chinchetas[chincheta + 1][0];
+                        chinchetas[chincheta][1] = chinchetas[chincheta + 1][1];
+                    }
+                    numeroChinchetas--;
+                    siguienteChincheta = 0;
+                } else if (numeroChinchetas < MAXIMO_CHINCHETAS) {
+                    chinchetas[numeroChinchetas][0] = filaCursor;
+                    chinchetas[numeroChinchetas][1] = columnaCursor;
+                    numeroChinchetas++;
+                }
+            } else if (tecla.equals("N") && numeroChinchetas > 0) {
+                if (siguienteChincheta >= numeroChinchetas) {
+                    siguienteChincheta = 0;
+                }
+                filaCursor = chinchetas[siguienteChincheta][0];
+                columnaCursor = chinchetas[siguienteChincheta][1];
+                siguienteChincheta = (siguienteChincheta + 1) % numeroChinchetas;
+            } else if (tecla.equals("Q")) {
+                terminado = true;
+            }
+        } while (!terminado);
+    }
+
+    static int buscarChincheta(int[][] chinchetas, int numeroChinchetas, int fila, int columna) {
+        int posicion = -1;
+        for (int chincheta = 0; chincheta < numeroChinchetas; chincheta++) {
+            if (chinchetas[chincheta][0] == fila && chinchetas[chincheta][1] == columna) {
+                posicion = chincheta;
+            }
+        }
+        return posicion;
     }
 
     static void limpiarPantalla() {
