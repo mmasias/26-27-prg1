@@ -2,6 +2,8 @@ import java.util.Scanner;
 
 public class Examen {
 
+    static final int CAPTURADA = -1;
+
     public static void main(String[] args) {
 
         int[][] mundo = {
@@ -46,7 +48,31 @@ public class Examen {
                 abandonada = true;
                 jugando = false;
             } else {
+                int nuevaFila = filaCampesino;
+                int nuevaColumna = columnaCampesino;
+
+                if (tecla.equals("w")) {
+                    nuevaFila--;
+                } else if (tecla.equals("s")) {
+                    nuevaFila++;
+                } else if (tecla.equals("a")) {
+                    nuevaColumna--;
+                } else if (tecla.equals("d")) {
+                    nuevaColumna++;
+                }
+
+                if (campesinoPuedePisar(mundo[nuevaFila][nuevaColumna])) {
+                    filaCampesino = nuevaFila;
+                    columnaCampesino = nuevaColumna;
+                }
+
+                capturadas = capturadas + capturarGallinas(gallinas, filaCampesino, columnaCampesino);
+
                 turno++;
+
+                if (capturadas == gallinas.length) {
+                    jugando = false;
+                }
             }
         }
 
@@ -80,6 +106,10 @@ public class Examen {
         System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + totalGallinas);
     }
 
+    static boolean campesinoPuedePisar(int terreno) {
+        return terreno == 0 || terreno == 4;
+    }
+
     static boolean hayGallina(int[][] gallinas, int fila, int columna) {
         for (int i = 0; i < gallinas.length; i++) {
             if (gallinas[i][0] == fila && gallinas[i][1] == columna) {
@@ -87,6 +117,18 @@ public class Examen {
             }
         }
         return false;
+    }
+
+    static int capturarGallinas(int[][] gallinas, int filaCampesino, int columnaCampesino) {
+        int nuevas = 0;
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] == filaCampesino && gallinas[i][1] == columnaCampesino) {
+                gallinas[i][0] = CAPTURADA;
+                gallinas[i][1] = CAPTURADA;
+                nuevas++;
+            }
+        }
+        return nuevas;
     }
 
     static void limpiarPantalla() {
