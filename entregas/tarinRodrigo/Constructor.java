@@ -34,15 +34,16 @@ public class Constructor {
             }
         } while (estaEditando);
 
+        imprimirCodigoMundo(mundo);
         scanner.close();
     }
 
-    private static void limpiarPantalla() {
+    static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
 
-    private static void imprimirMundo(int[][] mundo, int[] posicionCursor) {
+    static void imprimirMundo(int[][] mundo, int[] posicionCursor) {
         final String[] MOSAICOS = { " . ", "[#]", "~~~", "^Y^" };
         final String CURSOR = "<O>";
         final int FILA = 0;
@@ -61,7 +62,7 @@ public class Constructor {
         }
     }
 
-    private static int[] contarMateriales(int[][] mundo) {
+    static int[] contarMateriales(int[][] mundo) {
         final int CANTIDAD_MATERIALES = 4;
 
         int[] contadores = new int[CANTIDAD_MATERIALES];
@@ -73,7 +74,7 @@ public class Constructor {
         return contadores;
     }
 
-    private static void imprimirEstado(int[] contadores, int materialElegido) {
+    static void imprimirEstado(int[] contadores, int materialElegido) {
         final String[] MATERIALES = { "suelo", "pared", "agua", "árbol" };
         final int SUELO = 0;
         final int PARED = 1;
@@ -84,11 +85,30 @@ public class Constructor {
         System.out.println("suelo: " + contadores[SUELO] + " | pared: " + contadores[PARED] + " | agua: " + contadores[AGUA] + " | árbol: " + contadores[ARBOL]);
     }
 
-    private static void imprimirInstrucciones() {
+    static void imprimirInstrucciones() {
         System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
     }
 
-    private static void moverCursor(String tecla, int[] posicionCursor, int[][] mundo) {
+    static void colocarMaterial(int[][] mundo, int[] posicionCursor, int materialElegido) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+
+        mundo[posicionCursor[FILA]][posicionCursor[COLUMNA]] = materialElegido;
+    }
+
+    static int elegirMaterial(String tecla, int materialActual) {
+        final String[] TECLAS_MATERIALES = { "0", "1", "2", "3" };
+
+        int nuevoMaterial = materialActual;
+        for (int indice = 0; indice < TECLAS_MATERIALES.length; indice++) {
+            if (tecla.equals(TECLAS_MATERIALES[indice])) {
+                nuevoMaterial = indice;
+            }
+        }
+        return nuevoMaterial;
+    }
+
+    static void moverCursor(String tecla, int[] posicionCursor, int[][] mundo) {
         final int FILA = 0;
         final int COLUMNA = 1;
 
@@ -111,26 +131,27 @@ public class Constructor {
         }
     }
 
-    private static boolean estaDentroDelMundo(int fila, int columna, int[][] mundo) {
+    static boolean estaDentroDelMundo(int fila, int columna, int[][] mundo) {
         return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length;
     }
 
-    private static void colocarMaterial(int[][] mundo, int[] posicionCursor, int materialElegido) {
-        final int FILA = 0;
-        final int COLUMNA = 1;
-
-        mundo[posicionCursor[FILA]][posicionCursor[COLUMNA]] = materialElegido;
-    }
-
-    private static int elegirMaterial(String tecla, int materialActual) {
-        final String[] TECLAS_MATERIALES = { "0", "1", "2", "3" };
-
-        int nuevoMaterial = materialActual;
-        for (int indice = 0; indice <= TECLAS_MATERIALES.length; indice++) {
-            if (tecla.equals(TECLAS_MATERIALES[indice])) {
-                nuevoMaterial = indice;
+    static void imprimirCodigoMundo(int[][] mundo) {
+        System.out.println();
+        System.out.println("int[][] mundo = {");
+        for (int fila = 0; fila < mundo.length; fila++) {
+            System.out.print("        { ");
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                System.out.print(mundo[fila][columna]);
+                if (columna < mundo[fila].length - 1) {
+                    System.out.print(", ");
+                }
             }
+            System.out.print(" }");
+            if (fila < mundo.length - 1) {
+                System.out.print(",");
+            }
+            System.out.println();
         }
-        return nuevoMaterial;
+        System.out.println("};");
     }
 }
