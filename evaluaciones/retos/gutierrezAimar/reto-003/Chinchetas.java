@@ -146,6 +146,17 @@ public class Chinchetas {
             }
         }
 
+        scanner.close();
+        System.out.println("Programa finalizado.");
+    }
+
+    public static int buscar(int[] pinF, int[] pinC, int num, int f, int c) {
+        for (int i = 0; i < num; i++) {
+            if (pinF[i] == f && pinC[i] == c) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     public static void limpiarPantalla() {
