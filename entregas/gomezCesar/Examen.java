@@ -93,6 +93,17 @@ public class Examen {
                 columnaCursor = desplazar(columnaCursor, -1, columnaMinima, columnaMaxima);
             } else if (tecla.equalsIgnoreCase("d")) {
                 columnaCursor = desplazar(columnaCursor, 1, columnaMinima, columnaMaxima);
+            } else if (tecla.equalsIgnoreCase("p")) {
+                int indiceChincheta = buscarChincheta(filaCursor, columnaCursor,
+                        filasChinchetas, columnasChinchetas, totalChinchetas);
+                if (indiceChincheta != NO_ENCONTRADA) {
+                    quitarChincheta(indiceChincheta, filasChinchetas, columnasChinchetas, totalChinchetas);
+                    totalChinchetas--;
+                } else if (totalChinchetas < MAXIMO_CHINCHETAS) {
+                    filasChinchetas[totalChinchetas] = filaCursor;
+                    columnasChinchetas[totalChinchetas] = columnaCursor;
+                    totalChinchetas++;
+                }
             } else if (tecla.equalsIgnoreCase("q")) {
                 debeTerminar = true;
             }
@@ -168,7 +179,15 @@ public class Examen {
         return chinchetasFuera;
     }
 
-    static void limpiarPantalla() {
+    static void quitarChincheta(int indiceChincheta,
+        int[] filasChinchetas, int[] columnasChinchetas, int totalChinchetas) {
+    for (int i = indiceChincheta; i < totalChinchetas - 1; i++) {
+        filasChinchetas[i] = filasChinchetas[i + 1];
+        columnasChinchetas[i] = columnasChinchetas[i + 1];
+    }
+}
+
+static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
