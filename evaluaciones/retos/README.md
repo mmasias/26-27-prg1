@@ -10,5 +10,6 @@ En la sesión posterior se desarrollará la revisión pública del reto, de acue
 |-|:-:|:-:|
 [Reto 001](/evaluaciones/retos/reto001.md)|1/oct/2026|reto-001
 [Reto 002](/evaluaciones/retos/reto002.md)|*por determinar*|reto-002
+[Reto 003](/evaluaciones/retos/reto003.md)|10/doc/2026|reto-003
 
 </div>
