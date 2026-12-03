@@ -77,8 +77,17 @@ public class chinchetas {
                     int filaMundo = filaCursor - inicioFila + f;
                     int columnaMundo = columnaCursor - inicioColumna + c;
 
+                    boolean hayChincheta = false;
+                    for (int i = 0; i < numChinchetas; i++) {
+                        if (pinFila[i] == filaMundo && pinColumna[i] == columnaMundo) {
+                            hayChincheta = true;
+                        }
+                    }
+
                     if (f == inicioFila && c == inicioColumna) {
                         System.out.print("<O>");
+                    } else if (hayChincheta) {
+                        System.out.print("(P)");
                     } else {
                         System.out.print(mosaicos[mundo[filaMundo][columnaMundo]]);
                     }
