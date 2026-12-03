@@ -28,6 +28,18 @@ public class Examen {
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
         boolean[] gallinaLibre = { true, true, true, true, true };
 
+        int[][] bocas = new int[2][2];
+        int bocasEncontradas = 0;
+        for (int f = 0; f < mundo.length; f++) {
+            for (int c = 0; c < mundo[f].length; c++) {
+                if (mundo[f][c] == 4) {
+                    bocas[bocasEncontradas][0] = f;
+                    bocas[bocasEncontradas][1] = c;
+                    bocasEncontradas++;
+                }
+            }
+        }
+
         Scanner scanner = new Scanner(System.in);
         int turnos = 0;
         int capturadas = 0;
