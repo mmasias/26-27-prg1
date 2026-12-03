@@ -72,6 +72,14 @@ public class RetoParcial2 {
                     }
                     filaCampesino = nf;
                     columnaCampesino = nc;
+
+                    capturadas = capturarGallinas(filaCampesino, columnaCampesino, gallinas, vivas, capturadas);
+
+
+                    moverGallinas(mundo, gallinas, vivas, filaCampesino, columnaCampesino);
+
+                    turno++;
+
                 }
 
             
