@@ -26,7 +26,10 @@ public class Constructor {
 
             if (tecla.equalsIgnoreCase("q")) {
                 estaEditando = false;
+            } else if (tecla.equalsIgnoreCase("e")) {
+                colocarMaterial(mundo, posicionCursor, materialElegido);
             } else {
+                materialElegido = elegirMaterial(tecla, materialElegido);
                 moverCursor(tecla, posicionCursor, mundo);
             }
         } while (estaEditando);
@@ -110,5 +113,24 @@ public class Constructor {
 
     private static boolean estaDentroDelMundo(int fila, int columna, int[][] mundo) {
         return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length;
+    }
+
+    private static void colocarMaterial(int[][] mundo, int[] posicionCursor, int materialElegido) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+
+        mundo[posicionCursor[FILA]][posicionCursor[COLUMNA]] = materialElegido;
+    }
+
+    private static int elegirMaterial(String tecla, int materialActual) {
+        final String[] TECLAS_MATERIALES = { "0", "1", "2", "3" };
+
+        int nuevoMaterial = materialActual;
+        for (int indice = 0; indice <= TECLAS_MATERIALES.length; indice++) {
+            if (tecla.equals(TECLAS_MATERIALES[indice])) {
+                nuevoMaterial = indice;
+            }
+        }
+        return nuevoMaterial;
     }
 }
