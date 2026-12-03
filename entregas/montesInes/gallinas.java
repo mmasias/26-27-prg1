@@ -41,6 +41,37 @@ public class gallinas {
             libres[i] = true;
         }
 
+        int[] bocaFilaTobogan= new int[2];
+        int[] bocaColTobogan =new int[2];
+        int gallinasEncontradas = 0;
+        
+        for (int fila = 0; fila < mundo.length; fila++) {
+
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                
+                if (mundo[fila][columna] == 4 && gallinasEncontradas < 2) {
+                    bocaFilaTobogan[gallinasEncontradas] = fila;
+
+                    bocaColTobogan[gallinasEncontradas] = columna;
+
+                    gallinasEncontradas++;
+                }
+            }
+        }
+
+        int turno =0;
+        int capturadas =0;
+        boolean sigue = true;
+        boolean abandonada= false;
+
+        while (sigue){
+
+
+
+        }
+
+
+
      }
 
     static void limpiarPantalla() {
