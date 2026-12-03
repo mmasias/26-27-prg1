@@ -1,5 +1,3 @@
-package entregas;
-
 import java.util.Scanner;
 
 public class Gallinas {
@@ -122,3 +120,47 @@ public class Gallinas {
 			if (gallinaEn(nuevaFila, nuevaColumna, i) != -1) {
 				continue;
 			}
+
+			if (terreno == 4) {
+				int otraFila = nuevaFila == bocas[0] && nuevaColumna == bocas[1] ? bocas[2] : bocas[0];
+				int otraColumna = nuevaFila == bocas[0] && nuevaColumna == bocas[1] ? bocas[3] : bocas[1];
+				if (!(otraFila == filaCampesino && otraColumna == columnaCampesino)
+						&& gallinaEn(otraFila, otraColumna, i) == -1) {
+					nuevaFila = otraFila;
+					nuevaColumna = otraColumna;
+				}
+			}
+			gallinas[i][0] = nuevaFila;
+			gallinas[i][1] = nuevaColumna;
+		}
+	}
+
+	private static int[] buscarBocas() {
+		int[] bocas = new int[4];
+		int encontradas = 0;
+		for (int fila = 0; fila < FILAS; fila++) {
+			for (int columna = 0; columna < COLUMNAS; columna++) {
+				if (mundo[fila][columna] == 4) {
+					bocas[encontradas * 2] = fila;
+					bocas[encontradas * 2 + 1] = columna;
+					encontradas++;
+				}
+			}
+		}
+		return bocas;
+	}
+
+	private static int gallinaEn(int fila, int columna) {
+		return gallinaEn(fila, columna, -1);
+	}
+
+	private static int gallinaEn(int fila, int columna, int ignorar) {
+		for (int i = 0; i < gallinas.length; i++) {
+			if (i != ignorar && gallinaLibre[i]
+					&& gallinas[i][0] == fila && gallinas[i][1] == columna) {
+				return i;
+			}
+		}
+		return -1;
+	}
+}
