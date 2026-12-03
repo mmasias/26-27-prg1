@@ -96,6 +96,17 @@ public class chinchetas {
                 System.out.println();
             }
 
+            int fuera = 0;
+            for (int i = 0; i < numChinchetas; i++) {
+                if (Math.abs(pinFila[i] - filaCursor) > inicioFila
+                        || Math.abs(pinColumna[i] - columnaCursor) > inicioColumna) {
+                    fuera++;
+                }
+            }
+
+            System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ") | Chinchetas: "
+                    + numChinchetas + "/" + maxChinchetas + " | Fuera de la vista: " + fuera);
+
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
             String tecla = sc.nextLine().trim().toUpperCase();
 
