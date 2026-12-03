@@ -76,3 +76,49 @@ public class Gallinas {
 		}
 		System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/5");
 	}
+
+	private static void moverCampesino(char tecla) {
+		int nuevaFila = filaCampesino;
+		int nuevaColumna = columnaCampesino;
+		switch (tecla) {
+			case 'W': nuevaFila--; break;
+			case 'A': nuevaColumna--; break;
+			case 'S': nuevaFila++; break;
+			case 'D': nuevaColumna++; break;
+			default: return;
+		}
+
+		if (mundo[nuevaFila][nuevaColumna] == 0 || mundo[nuevaFila][nuevaColumna] == 4) {
+			filaCampesino = nuevaFila;
+			columnaCampesino = nuevaColumna;
+			int gallina = gallinaEn(filaCampesino, columnaCampesino);
+			if (gallina != -1) {
+				gallinaLibre[gallina] = false;
+				capturadas++;
+			}
+		}
+	}
+
+	private static void moverGallinas() {
+		int[] cambioFila = {-1, 1, 0, 0, 0};
+		int[] cambioColumna = {0, 0, -1, 1, 0};
+		int[] bocas = buscarBocas();
+
+		for (int i = 0; i < gallinas.length; i++) {
+			if (!gallinaLibre[i]) {
+				continue;
+			}
+
+			int opcion = (int) (Math.random() * 5);
+			int nuevaFila = gallinas[i][0] + cambioFila[opcion];
+			int nuevaColumna = gallinas[i][1] + cambioColumna[opcion];
+			int terreno = mundo[nuevaFila][nuevaColumna];
+			if (terreno != 0 && terreno != 3 && terreno != 4) {
+				continue;
+			}
+			if (nuevaFila == filaCampesino && nuevaColumna == columnaCampesino) {
+				continue;
+			}
+			if (gallinaEn(nuevaFila, nuevaColumna, i) != -1) {
+				continue;
+			}
