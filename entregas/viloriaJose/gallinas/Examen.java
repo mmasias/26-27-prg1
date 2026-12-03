@@ -31,20 +31,29 @@ public class Examen {
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
 
         int turnos = 0;
+        int capturadas = 0;
 
         do {
-            dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos);
+            dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos, capturadas);
             estaJugando = mover(posicionCampesino, mundo, estaJugando);
             if (estaJugando) {
                 turnos++;
+                capturadas = capturar(posicionCampesino, gallinas, capturadas);
+                if (capturadas == gallinas.length) {
+                    estaJugando = false;
+                }
             }
         } while (estaJugando);
 
-        dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos);
-        System.out.println("Partida abandonada.");
+        dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos, capturadas);
+        if (capturadas == gallinas.length) {
+            System.out.println("Todas las gallinas capturadas en " + turnos + " turnos.");
+        } else {
+            System.out.println("Partida abandonada.");
+        }
     }
 
-    static void dibujar(int[][] mundo, int filaCampesino, int columnaCampesino, String[] MOSAICOS, String PERSONAJE, String GALLINA, int[][] gallinas, int turnos) {
+    static void dibujar(int[][] mundo, int filaCampesino, int columnaCampesino, String[] MOSAICOS, String PERSONAJE, String GALLINA, int[][] gallinas, int turnos, int capturadas) {
 
         limpiarPantalla();
         for (int fila = 0; fila < 14; fila++) {
@@ -67,7 +76,7 @@ public class Examen {
             System.out.println();
         }
 
-        System.out.println("Turno " + turnos + " | Gallinas capturadas: 0/" + gallinas.length);
+        System.out.println("Turno " + turnos + " | Gallinas capturadas: " + capturadas + "/" + gallinas.length);
     }
 
     static boolean mover (int[] posicionCampesino, int[][] mundo, boolean estaJugando){
@@ -95,6 +104,17 @@ public class Examen {
             posicionCampesino[1] = columnaOriginal;
         }
         return estaJugando;
+    }
+
+    static int capturar(int[] posicionCampesino, int[][] gallinas, int capturadas) {
+        for (int i = 0; i < gallinas.length; i++) {
+            if (posicionCampesino[0] == gallinas[i][0] && posicionCampesino[1] == gallinas[i][1]) {
+                gallinas[i][0] = -1;
+                gallinas[i][1] = -1;
+                capturadas++;
+            }
+        }
+        return capturadas;
     }
 
     static void limpiarPantalla() {
