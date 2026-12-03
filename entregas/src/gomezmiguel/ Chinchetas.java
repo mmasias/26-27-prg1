@@ -70,6 +70,19 @@ public class Examen {
                 jugando = false;
             } else if (entrada.equalsIgnoreCase("w") || entrada.equalsIgnoreCase("a") || entrada.equalsIgnoreCase("s") || entrada.equalsIgnoreCase("d")) {
                 moverJugador(entrada, posicionJugador, limitesMapa);
+            } else if (entrada.equalsIgnoreCase("p")) {
+                int idx = obtenerIndiceChincheta(posicionJugador[0], posicionJugador[1], chinchetasPosicion, chinchetasColocadas);
+                if (idx != -1) {
+                    for (int i = idx; i < chinchetasColocadas - 1; i++) {
+                        chinchetasPosicion[i][0] = chinchetasPosicion[i + 1][0];
+                        chinchetasPosicion[i][1] = chinchetasPosicion[i + 1][1];
+                    }
+                    chinchetasColocadas--;
+                } else if (chinchetasColocadas < 5) {
+                    chinchetasPosicion[chinchetasColocadas][0] = posicionJugador[0];
+                    chinchetasPosicion[chinchetasColocadas][1] = posicionJugador[1];
+                    chinchetasColocadas++;
+                }
             }
         } while (jugando);
 
@@ -101,13 +114,13 @@ public class Examen {
         }
     }
 
-    static boolean hayChinchetaEn(int fila, int columna, int[][] chinchetasPosicion, int chinchetasColocadas) {
+    static int obtenerIndiceChincheta(int fila, int columna, int[][] chinchetasPosicion, int chinchetasColocadas) {
         for (int i = 0; i < chinchetasColocadas; i++) {
             if (chinchetasPosicion[i][0] == fila && chinchetasPosicion[i][1] == columna) {
-                return true;
+                return i;
             }
         }
-        return false;
+        return -1;
     }
 
     static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista, int[][] chinchetasPosicion, int chinchetasColocadas) {
@@ -123,7 +136,7 @@ public class Examen {
                 int c = colInicio + j;
                 if (f == posicionJugador[0] && c == posicionJugador[1]) {
                     System.out.print("<O>");
-                } else if (hayChinchetaEn(f, c, chinchetasPosicion, chinchetasColocadas)) {
+                } else if (obtenerIndiceChincheta(f, c, chinchetasPosicion, chinchetasColocadas) != -1) {
                     System.out.print("(P)");
                 } else {
                     System.out.print(mosaicos[mundo[f][c]]);
