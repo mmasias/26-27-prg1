@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Chinchetas {
+public class chinchetas {
     public static void main(String[] args) {
 
         int[][] mundo = {
@@ -54,6 +54,29 @@ public class Chinchetas {
         int altoVista = 11;
         int anchoVista = 11;
 
+        Scanner sc = new Scanner(System.in);
+
+        int inicioFila = altoVista / 2;
+        int inicioColumna = anchoVista / 2;
+
+        limpiarPantalla();
+
+        for (int f = 0; f < altoVista; f++) {
+
+            for (int c = 0; c < anchoVista; c++) {
+
+                int filaMundo = filaCursor - inicioFila + f;
+                int columnaMundo = columnaCursor - inicioColumna + c;
+
+                if (f == inicioFila && c == inicioColumna) {
+                    System.out.print("<O>");
+                } else {
+                    System.out.print(mosaicos[mundo[filaMundo][columnaMundo]]);
+                }
+            }
+
+            System.out.println();
+        }
     }
 
     static void limpiarPantalla() {
