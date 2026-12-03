@@ -103,7 +103,50 @@ public class Chinchetas {
                 continue;
             }
 
-          
+            if (tecla.equals("w")) {
+                if (filaCursor - 1 >= minFila) {
+                    filaCursor--;
+                }
+            } else if (tecla.equals("s")) {
+                if (filaCursor + 1 <= maxFila) {
+                    filaCursor++;
+                }
+            } else if (tecla.equals("a")) {
+                if (columnaCursor - 1 >= minCol) {
+                    columnaCursor--;
+                }
+            } else if (tecla.equals("d")) {
+                if (columnaCursor + 1 <= maxCol) {
+                    columnaCursor++;
+                }
+            } else if (tecla.equals("p")) {
+                int idx = buscar(pinF, pinC, num, filaCursor, columnaCursor);
+                if (idx >= 0) {
+                    for (int i = idx; i < num - 1; i++) {
+                        pinF[i] = pinF[i + 1];
+                        pinC[i] = pinC[i + 1];
+                    }
+                    num--;
+                    if (siguiente >= num) {
+                        siguiente = 0;
+                    }
+                } else if (num < MAX) {
+                    pinF[num] = filaCursor;
+                    pinC[num] = columnaCursor;
+                    num++;
+                }
+            } else if (tecla.equals("n")) {
+                if (num > 0) {
+                    filaCursor = pinF[siguiente];
+                    columnaCursor = pinC[siguiente];
+                    siguiente = (siguiente + 1) % num;
+                }
+            } else if (tecla.equals("q")) {
+                seguir = false;
+            }
+        }
+
+    }
 
     public static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
