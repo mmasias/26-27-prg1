@@ -34,10 +34,20 @@ public class Examen {
                 columnaCursor--;
             } else if (tecla.equals("D") && columnaCursor < columnas - 1) {
                 columnaCursor++;
+            } else if (esTeclaDeMaterial(tecla, materiales.length)) {
+                materialElegido = tecla.charAt(0) - '0';
+            } else if (tecla.equals("E")) {
+                mundo[filaCursor][columnaCursor] = materialElegido;
             } else if (tecla.equals("Q")) {
                 terminado = true;
             }
         } while (!terminado);
+    }
+
+    static boolean esTeclaDeMaterial(String tecla, int numeroDeMateriales) {
+        return tecla.length() == 1
+                && tecla.charAt(0) >= '0'
+                && tecla.charAt(0) < '0' + numeroDeMateriales;
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor) {
