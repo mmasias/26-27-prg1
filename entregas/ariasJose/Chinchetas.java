@@ -49,13 +49,17 @@ public class Chinchetas {
         String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
 
         int[] posicionCursor = {20, 40};
+        int chinchetas = 0;
+        int[][] posicionChinchetas = new int[5][2];
+        boolean[] chinchetasDisponibles = {true, true, true, true, true};
         boolean[] estaJugando = {true};
+        String[] eleccionUsuario = {""};
 
         do {
-
             imprimirMundo(mundo, mosaicos, posicionCursor);
             imprimirEstado(posicionCursor);
-            moverPersonaje(posicionCursor, mundo, scanner, estaJugando);
+            preguntarAccion(scanner, eleccionUsuario);
+            moverPersonaje(posicionCursor, mundo, scanner, estaJugando, eleccionUsuario);
         } while (estaJugando[0]);
 
 
@@ -85,29 +89,29 @@ public class Chinchetas {
         }
     }
 
-    static String preguntarAccion(Scanner scanner) {
+    static void preguntarAccion(Scanner scanner, String[] eleccionUsuario) {
         System.out.println("WASD mover · P chincheta · N siguiente · Q salir >");
-        return scanner.nextLine();
+        eleccionUsuario[0] = scanner.nextLine();
     }
 
-    static void moverPersonaje(int[] posicionCursor, int[][] mundo, Scanner scanner, boolean[] estaJugando) {
+    static void moverPersonaje(int[] posicionCursor, int[][] mundo, Scanner scanner, boolean[] estaJugando, String[] eleccionUsuario) {
         final int FILA = 0;
         final int COLUMNA = 1;
         final int VIEWPORT = 5;
-        String eleccionUsuario = preguntarAccion(scanner);
+        String inputUsuario = eleccionUsuario[0];
         int posicionFilaAntigua = posicionCursor[FILA];
         int posicionColumnaAntigua = posicionCursor[COLUMNA];
 
-        if (eleccionUsuario.equalsIgnoreCase("W")) {
+        if (inputUsuario.equalsIgnoreCase("W")) {
             posicionCursor[FILA]--;
-        } else if (eleccionUsuario.equalsIgnoreCase("A")) {
+        } else if (inputUsuario.equalsIgnoreCase("A")) {
             posicionCursor[COLUMNA]--;
-        } else if (eleccionUsuario.equalsIgnoreCase("S")) {
+        } else if (inputUsuario.equalsIgnoreCase("S")) {
             posicionCursor[FILA]++;
-        } else if (eleccionUsuario.equalsIgnoreCase("D")) {
+        } else if (inputUsuario.equalsIgnoreCase("D")) {
             posicionCursor[COLUMNA]++;
         } 
-        if (eleccionUsuario.equalsIgnoreCase("Q")) {
+        if (inputUsuario.equalsIgnoreCase("Q")) {
             estaJugando[0] = false;
         }
 
@@ -124,9 +128,41 @@ public class Chinchetas {
         System.out.println("Posicion (" + posicionCursor[FILA] + "," + posicionCursor[COLUMNA] + ")");
     }
 
-    static boolean ponerChincheta(int[] posicinCursor) {
-
-
-        return false;
+    static void ponerChincheta(int[] posicionCursor, int[][] posicionChinchetas, String[] eleccionUsuario, boolean[] chinchetasDisponibles) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        if (eleccionUsuario[0].equalsIgnoreCase("P")) {
+            for (int i=0 ; i < posicionChinchetas.length ; i++ ) {
+                if (chinchetasDisponibles[i] == true) {
+                    posicionChinchetas[i][FILA] = posicionCursor[FILA];
+                    posicionChinchetas[i][FILA] = posicionCursor[COLUMNA];
+                }
+            }
+        }
     }
+
+    static boolean colisionCursorChincheta(int[] posicionCursor, int[][] posicionChinchetas) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        boolean hayColision = false;
+        for (int i=0; i < posicionChinchetas.length ; i++) {
+            if (posicionCursor[FILA] == posicionChinchetas[i][FILA] && posicionCursor[COLUMNA] == posicionChinchetas[i][COLUMNA]) {
+                hayColision = true;
+            }
+        }
+        return hayColision;
+    }
+    static void quitarChincheta(int[] posicionCursor, int[][] posicionChinchetas, String[] eleccionUsuario, boolean[] chinchetasDisponibles) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        if (eleccionUsuario[0].equalsIgnoreCase("P") && colisionCursorChincheta(posicionCursor, posicionChinchetas)) {
+            for (int i=0 ; i < posicionChinchetas.length ; i++ ) {
+                if (chinchetasDisponibles[i] == true) {
+                    posicionChinchetas[i][FILA] = posicionCursor[FILA];
+                    posicionChinchetas[i][FILA] = posicionCursor[COLUMNA];
+                }
+            }
+        }
+    }
+
 }
