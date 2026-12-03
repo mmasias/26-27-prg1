@@ -1,3 +1,4 @@
+package evaluaciones.retos.cuevasruben.reto002;
 import java.util.Scanner;
 
 class DevolverCambio2 {

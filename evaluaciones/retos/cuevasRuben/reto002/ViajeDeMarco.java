@@ -1,4 +1,4 @@
-package evaluaciones.retos.cuevasRuben.reto002;
+package evaluaciones.retos.cuevasruben.reto002;
 public class  ViajeDeMarco {
     public static void main(String[] args) {
 
