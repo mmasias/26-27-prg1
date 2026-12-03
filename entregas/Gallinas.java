@@ -15,4 +15,31 @@ public class Gallinas {
 	private static int columnaCampesino = 1;
 	private static int capturadas;
 	private static int turno;
-}
+
+	public static void main(String[] args) {
+		prepararMundo();
+		Scanner entrada = new Scanner(System.in);
+		boolean abandonada = false;
+
+		while (capturadas < gallinas.length) {
+			dibujar();
+			String linea = entrada.nextLine();
+			char tecla = linea.isEmpty() ? '\0' : Character.toUpperCase(linea.charAt(0));
+			if (tecla == 'Q') {
+				abandonada = true;
+				break;
+			}
+			moverCampesino(tecla);
+			turno++;
+			if (capturadas < gallinas.length) {
+				moverGallinas();
+			}
+		}
+
+		dibujar();
+		if (abandonada) {
+			System.out.println("Partida abandonada.");
+		} else {
+			System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
+		}
+	}
