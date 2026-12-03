@@ -46,6 +46,34 @@ public class Gallinas {
                 jugando = false;
             } else {
                 turnos++;
+
+                int nuevaFila = filaCampesino;
+                int nuevaColumna = columnaCampesino;
+
+                if (tecla.equalsIgnoreCase("W")) {
+                    nuevaFila--;
+                } else if (tecla.equalsIgnoreCase("S")) {
+                    nuevaFila++;
+                } else if (tecla.equalsIgnoreCase("A")) {
+                    nuevaColumna--;
+                } else if (tecla.equalsIgnoreCase("D")) {
+                    nuevaColumna++;
+                }
+
+                if (puedePisarCampesino(mundo[nuevaFila][nuevaColumna])) {
+                    filaCampesino = nuevaFila;
+                    columnaCampesino = nuevaColumna;
+                }
+
+                int indiceCapturada = indiceGallinaEn(filaCampesino, columnaCampesino, gallinas, capturadas);
+                if (indiceCapturada != -1) {
+                    capturadas[indiceCapturada] = true;
+                    totalCapturadas++;
+                }
+
+                if (totalCapturadas == gallinas.length) {
+                    jugando = false;
+                }
             }
         }
 
@@ -56,14 +84,17 @@ public class Gallinas {
         } else {
             System.out.println("Todas las gallinas capturadas en " + turnos + " turnos.");
         }
+        scanner.close();
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCampesino, int columnaCampesino, int[][] gallinas, boolean[] capturadas, int turnos, int totalCapturadas) {
+        final int NO_ENCONTRADA = -1;
+
         for (int f = 0; f < mundo.length; f++) {
             for (int c = 0; c < mundo[f].length; c++) {
                 if (f == filaCampesino && c == columnaCampesino) {
                     System.out.print("_O_");
-                } else if (indiceGallinaEn(f, c, gallinas, capturadas) != -1) {
+                } else if (indiceGallinaEn(f, c, gallinas, capturadas) != NO_ENCONTRADA) {
                     System.out.print(" G ");
                 } else {
                     System.out.print(mosaicos[mundo[f][c]]);
@@ -75,12 +106,24 @@ public class Gallinas {
     }
 
     static int indiceGallinaEn(int fila, int columna, int[][] gallinas, boolean[] capturadas) {
-        for (int i = 0; i < gallinas.length; i++) {
-            if (!capturadas[i] && gallinas[i][0] == fila && gallinas[i][1] == columna) {
-                return i;
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        final int NO_ENCONTRADA = -1;
+
+        int indiceEncontrada = NO_ENCONTRADA;
+        for (int i = 0; i < gallinas.length && indiceEncontrada == NO_ENCONTRADA; i++) {
+            if (!capturadas[i] && gallinas[i][FILA] == fila && gallinas[i][COLUMNA] == columna) {
+                indiceEncontrada = i;
             }
         }
-        return -1;
+        return indiceEncontrada;
+    }
+
+    static boolean puedePisarCampesino(int terreno) {
+        final int HIERBA = 0;
+        final int BOCA_TOBOGAN = 4;
+
+        return terreno == HIERBA || terreno == BOCA_TOBOGAN;
     }
 
     static void limpiarPantalla() {
