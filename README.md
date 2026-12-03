@@ -1,6 +1,6 @@
-# Programación I
+# Programación I - Rama de entregas
 
-Repo de materiales y proyectos de la asignatura **PRG I** del [Grado de Ingeniería Informática](https://www.uneatlantico.es/escuela-politecnica-superior/estudios-grado-oficial-en-ingenieria-informatica) la [Universidad Europea del Atlántico](https://www.uneatlantico.es).
+Esta rama es la rama de partida desde la cual deberá trabajar las entregas.
 
 ## Curso *[26][27]*
 
@@ -31,3 +31,5 @@ NOTA: *Algunos enlaces podrían requerir **credenciales de acceso al campus** o 
 
 - [Hoja de asistencia et-al](https://docs.google.com/spreadsheets/d/1-5ZMY8Fma46Mbm-MItCj5Y5kDLqur-iFi7zJJCRlWWU/edit?usp=sharing)
 - Libro de la asignatura
+- [Carpeta de entregas](entregas/README.md): dentro de ella, cree su carpeta ***apellidoNombre*** y coloque allí todos los artefactos de su entrega.
+- [Plantillas](plantillas/README.md): archivos de partida (código Java y diagramas PlantUML) que puede copiar a su carpeta de entrega.
