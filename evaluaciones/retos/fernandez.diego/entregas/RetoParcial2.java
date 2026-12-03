@@ -24,6 +24,8 @@ public class RetoParcial2 {
                 System.out.print(mosaicos[mundo[i][j]]);
             }
         }
+        int MaterialElegido = 1;
+        System.out.println("El material elegido es: "+ materiales[MaterialElegido]);
 
     }
 
