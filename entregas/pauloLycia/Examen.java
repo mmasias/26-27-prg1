@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class Examen {
 
     static final int CAPTURADA = -1;
+    static final int BOCA = 4;
 
     public static void main(String[] args) {
 
@@ -31,6 +32,9 @@ public class Examen {
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
 
         Scanner entrada = new Scanner(System.in);
+
+        int[] bocaA = buscarBoca(mundo, 0);
+        int[] bocaB = buscarBoca(mundo, 1);
 
         int turno = 0;
         int capturadas = 0;
@@ -67,6 +71,8 @@ public class Examen {
                 }
 
                 capturadas = capturadas + capturarGallinas(gallinas, filaCampesino, columnaCampesino);
+
+                moverGallinas(mundo, gallinas, filaCampesino, columnaCampesino, bocaA, bocaB);
 
                 turno++;
 
@@ -110,6 +116,10 @@ public class Examen {
         return terreno == 0 || terreno == 4;
     }
 
+    static boolean gallinaPuedePisar(int terreno) {
+        return terreno == 0 || terreno == 3 || terreno == 4;
+    }
+
     static boolean hayGallina(int[][] gallinas, int fila, int columna) {
         for (int i = 0; i < gallinas.length; i++) {
             if (gallinas[i][0] == fila && gallinas[i][1] == columna) {
@@ -129,6 +139,70 @@ public class Examen {
             }
         }
         return nuevas;
+    }
+
+    static boolean casillaLibre(int[][] gallinas, int fila, int columna, int filaCampesino, int columnaCampesino) {
+        boolean estaElCampesino = fila == filaCampesino && columna == columnaCampesino;
+        return !estaElCampesino && !hayGallina(gallinas, fila, columna);
+    }
+
+    static void moverGallinas(int[][] mundo, int[][] gallinas, int filaCampesino, int columnaCampesino, int[] bocaA, int[] bocaB) {
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] != CAPTURADA) {
+                int direccion = (int) (Math.random() * 5);
+                int nuevaFila = gallinas[i][0];
+                int nuevaColumna = gallinas[i][1];
+
+                if (direccion == 1) {
+                    nuevaFila--;
+                } else if (direccion == 2) {
+                    nuevaFila++;
+                } else if (direccion == 3) {
+                    nuevaColumna--;
+                } else if (direccion == 4) {
+                    nuevaColumna++;
+                }
+
+                if (direccion != 0
+                        && gallinaPuedePisar(mundo[nuevaFila][nuevaColumna])
+                        && casillaLibre(gallinas, nuevaFila, nuevaColumna, filaCampesino, columnaCampesino)) {
+                    gallinas[i][0] = nuevaFila;
+                    gallinas[i][1] = nuevaColumna;
+
+                    if (mundo[nuevaFila][nuevaColumna] == BOCA) {
+                        usarTobogan(gallinas, i, filaCampesino, columnaCampesino, bocaA, bocaB);
+                    }
+                }
+            }
+        }
+    }
+
+    static void usarTobogan(int[][] gallinas, int i, int filaCampesino, int columnaCampesino, int[] bocaA, int[] bocaB) {
+        int[] salida = bocaA;
+        if (gallinas[i][0] == bocaA[0] && gallinas[i][1] == bocaA[1]) {
+            salida = bocaB;
+        }
+
+        if (casillaLibre(gallinas, salida[0], salida[1], filaCampesino, columnaCampesino)) {
+            gallinas[i][0] = salida[0];
+            gallinas[i][1] = salida[1];
+        }
+    }
+
+    static int[] buscarBoca(int[][] mundo, int numeroDeBoca) {
+        int encontradas = 0;
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (mundo[fila][columna] == BOCA) {
+                    if (encontradas == numeroDeBoca) {
+                        int[] posicion = { fila, columna };
+                        return posicion;
+                    }
+                    encontradas++;
+                }
+            }
+        }
+        return null;
     }
 
     static void limpiarPantalla() {
