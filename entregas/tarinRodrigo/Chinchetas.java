@@ -1,7 +1,16 @@
 import java.util.Scanner;
 
 public class Chinchetas {
+
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        final int FILA_INICIAL = 20;
+        final int COLUMNA_INICIAL = 40;
+        final int ALTO_VISTA = 11;
+        final int ANCHO_VISTA = 11;
+
+        final String TECLA_SALIR = "Q";
 
         int[][] mundo = {
                 { 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -47,16 +56,61 @@ public class Chinchetas {
         };
 
         String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
+        int[] posicionCursor = { FILA_INICIAL, COLUMNA_INICIAL };
 
-        int filaCursor = 20;
-        int columnaCursor = 40;
+        boolean enEjecucion = true;
 
-        int altoVista = 11;
-        int anchoVista = 11;
+        while (enEjecucion) {
+            limpiarPantalla();
+            mostrarVista(mundo, mosaicos, posicionCursor, ALTO_VISTA, ANCHO_VISTA);
 
+            String opcion = leerOpcion(scanner);
+
+            if (opcion.equalsIgnoreCase(TECLA_SALIR)) {
+                enEjecucion = false;
+            }
+        }
+
+        scanner.close();
     }
 
-    static void limpiarPantalla() {
+    private static void mostrarVista(
+            int[][] mundo,
+            String[] mosaicos,
+            int[] posicionCursor,
+            int altoVista,
+            int anchoVista) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        final String MOSAICO_CURSOR = "<O>";
+
+        int mitadAlto = altoVista / 2;
+        int mitadAncho = anchoVista / 2;
+
+        int filaInicio = posicionCursor[FILA] - mitadAlto;
+        int filaFin = posicionCursor[FILA] + mitadAlto;
+        int columnaInicio = posicionCursor[COLUMNA] - mitadAncho;
+        int columnaFin = posicionCursor[COLUMNA] + mitadAncho;
+
+        for (int fila = filaInicio; fila <= filaFin; fila++) {
+            for (int columna = columnaInicio; columna <= columnaFin; columna++) {
+                boolean hayCursor = fila == posicionCursor[FILA] && columna == posicionCursor[COLUMNA];
+                String casilla = mosaicos[mundo[fila][columna]];
+                if (hayCursor) {
+                    casilla = MOSAICO_CURSOR;
+                }
+                System.out.print(casilla);
+            }
+            System.out.println();
+        }
+    }
+
+    private static String leerOpcion(Scanner scanner) {
+        System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+        return scanner.nextLine();
+    }
+
+    private static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
