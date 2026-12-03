@@ -14,12 +14,30 @@ public class Examen {
 
         final int PARED = 1;
 
+        Scanner entrada = new Scanner(System.in);
         int[][] mundo = new int[filas][columnas];
         int materialElegido = PARED;
+        boolean terminado = false;
 
-        limpiarPantalla();
-        dibujarMundo(mundo, mosaicos, filaCursor, columnaCursor);
-        mostrarEstado(mundo, materiales, materialElegido);
+        do {
+            limpiarPantalla();
+            dibujarMundo(mundo, mosaicos, filaCursor, columnaCursor);
+            mostrarEstado(mundo, materiales, materialElegido);
+            System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+            String tecla = entrada.nextLine().trim().toUpperCase();
+
+            if (tecla.equals("W") && filaCursor > 0) {
+                filaCursor--;
+            } else if (tecla.equals("S") && filaCursor < filas - 1) {
+                filaCursor++;
+            } else if (tecla.equals("A") && columnaCursor > 0) {
+                columnaCursor--;
+            } else if (tecla.equals("D") && columnaCursor < columnas - 1) {
+                columnaCursor++;
+            } else if (tecla.equals("Q")) {
+                terminado = true;
+            }
+        } while (!terminado);
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor) {
