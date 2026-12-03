@@ -54,6 +54,16 @@ public class RetoParcial2 {
                 int nf = filaCampesino;
                 int nc = columnaCampesino;
 
+                if (tecla == 'W') {
+                    nf--;
+                } else if (tecla == 'S') {
+                    nf++;
+                } else if (tecla == 'A') {
+                    nc--;
+                } else if (tecla == 'D') {
+                    nc++;
+                }
+
 
 
             
