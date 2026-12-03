@@ -42,6 +42,28 @@ public class Examen {
                 terminado = true;
             }
         } while (!terminado);
+
+        imprimirMundoComoJava(mundo);
+    }
+
+    static void imprimirMundoComoJava(int[][] mundo) {
+        final String SANGRIA = "        ";
+        System.out.println("int[][] mundo = {");
+        for (int fila = 0; fila < mundo.length; fila++) {
+            System.out.print(SANGRIA + "{ ");
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (columna > 0) {
+                    System.out.print(", ");
+                }
+                System.out.print(mundo[fila][columna]);
+            }
+            System.out.print(" }");
+            if (fila < mundo.length - 1) {
+                System.out.print(",");
+            }
+            System.out.println();
+        }
+        System.out.println("};");
     }
 
     static boolean esTeclaDeMaterial(String tecla, int numeroDeMateriales) {
