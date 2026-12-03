@@ -68,4 +68,45 @@ public class Chinchetas {
         int num = 0;
         int siguiente = 0;
 
-        
+        boolean seguir = true;
+        while (seguir) {
+            limpiarPantalla();
+
+            for (int f = filaCursor - radioF; f <= filaCursor + radioF; f++) {
+                String linea = "";
+                for (int c = columnaCursor - radioC; c <= columnaCursor + radioC; c++) {
+                    if (f == filaCursor && c == columnaCursor) {
+                        linea += "<O>";
+                    } else if (buscar(pinF, pinC, num, f, c) >= 0) {
+                        linea += "(P)";
+                    } else {
+                        linea += mosaicos[mundo[f][c]];
+                    }
+                }
+                System.out.println(linea);
+            }
+
+            int fuera = 0;
+            for (int i = 0; i < num; i++) {
+                if (Math.abs(pinF[i] - filaCursor) > radioF
+                        || Math.abs(pinC[i] - columnaCursor) > radioC) {
+                    fuera++;
+                }
+            }
+
+            System.out.println("Posición (" + filaCursor + ", " + columnaCursor
+                    + ") | Chinchetas: " + num + "/" + MAX + " | Fuera de la vista: " + fuera);
+            System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+
+            String tecla = scanner.nextLine().trim().toLowerCase();
+            if (tecla.isEmpty()) {
+                continue;
+            }
+
+          
+
+    public static void limpiarPantalla() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+}
