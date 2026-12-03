@@ -1,7 +1,8 @@
 import java.util.Scanner;
 
-public class Examen {
+public class RetoParcial2 {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
 
         String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
         String[] materiales = { "suelo", "pared", "agua", "árbol" };
@@ -11,6 +12,18 @@ public class Examen {
 
         int filaCursor = 7;
         int columnaCursor = 15;
+
+        int[][] mundo = new int[filas][columnas];
+        for(int i = 0; i<filas ;i++){
+            for(int j = 0; j<columnas ; j++){
+                mundo[i][j]= 0;
+            }
+        }
+        for(int i=0; i<filas; i++){
+            for(int j=0; j<columnas; j++){
+                System.out.print(mosaicos[mundo[i][j]]);
+            }
+        }
 
     }
 
