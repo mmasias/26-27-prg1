@@ -85,6 +85,7 @@ public class Examen {
                 entradaValida = false;
             }
         } while (entradaValida == false);
+        // Usar un array para saber cuales elementos son permitidos (no paredes ni obstáculos), {true, false, false, false, true} que son hierba = 0, valla = 1, arbol = 2, Agua = 3 y asi cambiar la logica del movimiento para que sean validos o invalidos los movimientos
 
         if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]] % 2 != 0) {
             posicionPersonaje[FILA] = filaOriginal;
