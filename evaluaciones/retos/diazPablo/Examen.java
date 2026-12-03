@@ -27,6 +27,8 @@ public class Examen {
 
         int[][] gallinas = { { 3, 4 }, { 1, 19 }, { 10, 2 }, { 12, 15 }, { 9, 15 } };
 
+        
+
     }
 
     static void limpiarPantalla() {
