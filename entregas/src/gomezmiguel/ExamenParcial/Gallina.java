@@ -43,7 +43,7 @@ public class Examen {
         Scanner scanner = new Scanner(System.in);
         int turnos = 0;
         int capturadas = 0;
-        boolean jugando = true;
+        boolean abandonada = false;
 
         do {
             limpiarPantalla();
@@ -73,7 +73,7 @@ public class Examen {
             String entrada = scanner.nextLine();
 
             if (entrada.equalsIgnoreCase("Q")) {
-                jugando = false;
+                abandonada = true;
             } else {
                 int nuevaFila = filaCampesino;
                 int nuevaColumna = columnaCampesino;
@@ -101,57 +101,59 @@ public class Examen {
                     }
                 }
 
-                for (int g = 0; g < gallinas.length; g++) {
-                    if (gallinaLibre[g]) {
-                        int direccion = (int) (Math.random() * 5);
-                        int filaG = gallinas[g][0];
-                        int colG = gallinas[g][1];
+                if (capturadas < 5) {
+                    for (int g = 0; g < gallinas.length; g++) {
+                        if (gallinaLibre[g]) {
+                            int direccion = (int) (Math.random() * 5);
+                            int filaG = gallinas[g][0];
+                            int colG = gallinas[g][1];
 
-                        if (direccion == 0) {
-                            filaG--;
-                        } else if (direccion == 1) {
-                            filaG++;
-                        } else if (direccion == 2) {
-                            colG--;
-                        } else if (direccion == 3) {
-                            colG++;
-                        }
-
-                        if (direccion != 4) {
-                            int terrenoG = mundo[filaG][colG];
-                            boolean puedePisar = (terrenoG == 0 || terrenoG == 3 || terrenoG == 4);
-                            boolean ocupada = (filaG == filaCampesino && colG == columnaCampesino);
-
-                            for (int otra = 0; otra < gallinas.length; otra++) {
-                                if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == filaG && gallinas[otra][1] == colG) {
-                                    ocupada = true;
-                                }
+                            if (direccion == 0) {
+                                filaG--;
+                            } else if (direccion == 1) {
+                                filaG++;
+                            } else if (direccion == 2) {
+                                colG--;
+                            } else if (direccion == 3) {
+                                colG++;
                             }
 
-                            if (puedePisar && !ocupada) {
-                                if (terrenoG == 4) {
-                                    int otraBocaFila = bocas[0][0];
-                                    int otraBocaCol = bocas[0][1];
-                                    if (filaG == bocas[0][0] && colG == bocas[0][1]) {
-                                        otraBocaFila = bocas[1][0];
-                                        otraBocaCol = bocas[1][1];
-                                    }
+                            if (direccion != 4) {
+                                int terrenoG = mundo[filaG][colG];
+                                boolean puedePisar = (terrenoG == 0 || terrenoG == 3 || terrenoG == 4);
+                                boolean ocupada = (filaG == filaCampesino && colG == columnaCampesino);
 
-                                    boolean salidaOcupada = (otraBocaFila == filaCampesino && otraBocaCol == columnaCampesino);
-                                    for (int otra = 0; otra < gallinas.length; otra++) {
-                                        if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == otraBocaFila && gallinas[otra][1] == otraBocaCol) {
-                                            salidaOcupada = true;
+                                for (int otra = 0; otra < gallinas.length; otra++) {
+                                    if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == filaG && gallinas[otra][1] == colG) {
+                                        ocupada = true;
+                                    }
+                                }
+
+                                if (puedePisar && !ocupada) {
+                                    if (terrenoG == 4) {
+                                        int otraBocaFila = bocas[0][0];
+                                        int otraBocaCol = bocas[0][1];
+                                        if (filaG == bocas[0][0] && colG == bocas[0][1]) {
+                                            otraBocaFila = bocas[1][0];
+                                            otraBocaCol = bocas[1][1];
+                                        }
+
+                                        boolean salidaOcupada = (otraBocaFila == filaCampesino && otraBocaCol == columnaCampesino);
+                                        for (int otra = 0; otra < gallinas.length; otra++) {
+                                            if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == otraBocaFila && gallinas[otra][1] == otraBocaCol) {
+                                                salidaOcupada = true;
+                                            }
+                                        }
+
+                                        if (!salidaOcupada) {
+                                            filaG = otraBocaFila;
+                                            colG = otraBocaCol;
                                         }
                                     }
 
-                                    if (!salidaOcupada) {
-                                        filaG = otraBocaFila;
-                                        colG = otraBocaCol;
-                                    }
+                                    gallinas[g][0] = filaG;
+                                    gallinas[g][1] = colG;
                                 }
-
-                                gallinas[g][0] = filaG;
-                                gallinas[g][1] = colG;
                             }
                         }
                     }
@@ -159,7 +161,35 @@ public class Examen {
 
                 turnos++;
             }
-        } while (jugando);
+        } while (!abandonada && capturadas < 5);
+
+        limpiarPantalla();
+        for (int f = 0; f < mundo.length; f++) {
+            for (int c = 0; c < mundo[f].length; c++) {
+                if (f == filaCampesino && c == columnaCampesino) {
+                    System.out.print("_O_");
+                } else {
+                    boolean hayGallina = false;
+                    for (int g = 0; g < gallinas.length; g++) {
+                        if (gallinaLibre[g] && gallinas[g][0] == f && gallinas[g][1] == c) {
+                            hayGallina = true;
+                        }
+                    }
+                    if (hayGallina) {
+                        System.out.print(" G ");
+                    } else {
+                        System.out.print(mosaicos[mundo[f][c]]);
+                    }
+                }
+            }
+            System.out.println();
+        }
+
+        if (abandonada) {
+            System.out.println("Partida acabada .");
+        } else {
+            System.out.println("Todas las gallinas capturadas en " + turnos + " turnos.");
+        }
 
         scanner.close();
     }
