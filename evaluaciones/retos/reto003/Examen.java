@@ -62,13 +62,59 @@ public class Examen {
 
         Scanner teclado = new Scanner(System.in);
 
-        mostrarVista(
-                mundo, mosaicos,
-                filaCursor, columnaCursor,
-                altoVista, anchoVista,
-                filasChinchetas, columnasChinchetas,
-                numeroChinchetas
-        );
+        boolean salir = false;
+
+        while (!salir && teclado.hasNextLine()) {
+            limpiarPantalla();
+
+            mostrarVista(
+                    mundo, mosaicos,
+                    filaCursor, columnaCursor,
+                    altoVista, anchoVista,
+                    filasChinchetas, columnasChinchetas,
+                    numeroChinchetas
+            );
+
+            System.out.print("Movimiento (W/A/S/D), chincheta (P), siguiente (N) o salir (Q): ");
+
+            String entrada = teclado.nextLine().trim();
+
+            if (entrada.isEmpty()) {
+                continue;
+            }
+
+            char tecla = Character.toUpperCase(entrada.charAt(0));
+
+            switch (tecla) {
+                case 'W':
+                    if (filaCursor > 5) {
+                        filaCursor--;
+                    }
+                    break;
+                case 'A':
+                    if (columnaCursor > 5) {
+                        columnaCursor--;
+                    }
+                    break;
+                case 'S':
+                    if (filaCursor < 34) {
+                        filaCursor++;
+                    }
+                    break;
+                case 'D':
+                    if (columnaCursor < 74) {
+                        columnaCursor++;
+                    }
+                    break;
+                case 'Q':
+                    salir = true;
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        teclado.close();
     }
 
     static int buscarChincheta(int[] filasChinchetas, int[] columnasChinchetas,
