@@ -62,6 +62,25 @@ public class Examen {
             if (entrada.equalsIgnoreCase("Q")) {
                 jugando = false;
             } else {
+                int nuevaFila = filaCampesino;
+                int nuevaColumna = columnaCampesino;
+
+                if (entrada.equalsIgnoreCase("W")) {
+                    nuevaFila--;
+                } else if (entrada.equalsIgnoreCase("S")) {
+                    nuevaFila++;
+                } else if (entrada.equalsIgnoreCase("A")) {
+                    nuevaColumna--;
+                } else if (entrada.equalsIgnoreCase("D")) {
+                    nuevaColumna++;
+                }
+
+                int terrenoDestino = mundo[nuevaFila][nuevaColumna];
+                if (terrenoDestino == 0 || terrenoDestino == 4) {
+                    filaCampesino = nuevaFila;
+                    columnaCampesino = nuevaColumna;
+                }
+
                 turnos++;
             }
         } while (jugando);
