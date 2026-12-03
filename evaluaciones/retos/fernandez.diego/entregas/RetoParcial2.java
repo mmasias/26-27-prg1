@@ -21,7 +21,11 @@ public class RetoParcial2 {
         }
         for(int i=0; i<filas; i++){
             for(int j=0; j<columnas; j++){
+                if (i == filaCursor && j==columnaCursor){
+                    System.out.print("<0>");
+                }else{
                 System.out.print(mosaicos[mundo[i][j]]);
+                }
             }
         }
         int MaterialElegido = 1;
