@@ -126,6 +126,15 @@ public class Examen {
                     }
                     break;
                 }
+                case 'N':
+                    if (numeroChinchetas > 0) {
+                        filaCursor = filasChinchetas[indiceSiguienteChincheta];
+                        columnaCursor = columnasChinchetas[indiceSiguienteChincheta];
+
+                        indiceSiguienteChincheta =
+                                (indiceSiguienteChincheta + 1) % numeroChinchetas;
+                    }
+                    break;
                 case 'Q':
                     salir = true;
                     break;
