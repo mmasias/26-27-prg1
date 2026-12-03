@@ -1,4 +1,5 @@
-package llanosPablo;
+package entregas.llanosPablo;
+
 import java.util.Scanner;
 
 public class ChinchetasReto003 {
@@ -83,6 +84,9 @@ public class ChinchetasReto003 {
     static void moverCursor(Scanner scanner, int[][] mundo, String[] mosaicos,
                             int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
         int chinchetas = 0;
+        int[] filasChinchetas = new int[5];
+        int[] columnasChinchetas = new int[5];
+        int siguienteChincheta = 0;
 
         while (true) {
             limpiarPantalla();
@@ -93,6 +97,14 @@ public class ChinchetasReto003 {
                     mundo[0].length - anchoVista));
             int finFila = Math.min(mundo.length, inicioFila + altoVista);
             int finColumna = Math.min(mundo[0].length, inicioColumna + anchoVista);
+            int chinchetasFueraVista = 0;
+
+            for (int i = 0; i < chinchetas; i++) {
+                if (filasChinchetas[i] < inicioFila || filasChinchetas[i] >= finFila
+                        || columnasChinchetas[i] < inicioColumna || columnasChinchetas[i] >= finColumna) {
+                    chinchetasFueraVista++;
+                }
+            }
 
             for (int fila = inicioFila; fila < finFila; fila++) {
                 for (int columna = inicioColumna; columna < finColumna; columna++) {
@@ -106,8 +118,10 @@ public class ChinchetasReto003 {
             }
 
             System.out.println("Mover: w/a/s/d + Enter | p para colocar chincheta | q para salir");
+            System.out.println("N para ir a la siguiente chincheta");
             System.out.println("Posición: fila " + filaCursor + ", columna " + columnaCursor);
             System.out.println("Chinchetas: " + chinchetas + "/5");
+            System.out.println("Chinchetas fuera de la vista: " + chinchetasFueraVista);
             String tecla = scanner.nextLine().trim().toLowerCase();
             if (tecla.equals("q")) {
                 break;
@@ -115,12 +129,33 @@ public class ChinchetasReto003 {
             if (tecla.equals("p")) {
                 if (mundo[filaCursor][columnaCursor] == 6) {
                     mundo[filaCursor][columnaCursor] = 0;
+                    int indiceQuitada = 0;
+                    while (indiceQuitada < chinchetas
+                            && (filasChinchetas[indiceQuitada] != filaCursor
+                            || columnasChinchetas[indiceQuitada] != columnaCursor)) {
+                        indiceQuitada++;
+                    }
+                    for (int i = indiceQuitada; i < chinchetas - 1; i++) {
+                        filasChinchetas[i] = filasChinchetas[i + 1];
+                        columnasChinchetas[i] = columnasChinchetas[i + 1];
+                    }
                     chinchetas--;
+                    siguienteChincheta = 0;
                 } else if (chinchetas >= 5) {
                     System.out.println("No puedes colocar más de 5 chinchetas.");
                 } else {
                     mundo[filaCursor][columnaCursor] = 6;
+                    filasChinchetas[chinchetas] = filaCursor;
+                    columnasChinchetas[chinchetas] = columnaCursor;
                     chinchetas++;
+                }
+            }
+            if (tecla.equals("n") && chinchetas > 0) {
+                filaCursor = filasChinchetas[siguienteChincheta];
+                columnaCursor = columnasChinchetas[siguienteChincheta];
+                siguienteChincheta++;
+                if (siguienteChincheta >= chinchetas) {
+                    siguienteChincheta = 0;
                 }
             }
             if (tecla.equals("w")) {
