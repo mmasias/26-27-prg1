@@ -55,6 +55,16 @@ public class Examen {
                 if (columnaCursor < columnas - 1) {
                     columnaCursor++;
                 }
+            } else if (entrada.equals("0")) {
+                materialElegido = 0;
+            } else if (entrada.equals("1")) {
+                materialElegido = 1;
+            } else if (entrada.equals("2")) {
+                materialElegido = 2;
+            } else if (entrada.equals("3")) {
+                materialElegido = 3;
+            } else if (entrada.equalsIgnoreCase("E")) {
+                mundo[filaCursor][columnaCursor] = materialElegido;
             }
         } while (!saliendo);
 
