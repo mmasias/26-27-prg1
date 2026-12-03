@@ -106,6 +106,26 @@ public class Examen {
                         columnaCursor++;
                     }
                     break;
+                case 'P': {
+                    int posicion = buscarChincheta(
+                            filasChinchetas, columnasChinchetas,
+                            numeroChinchetas, filaCursor, columnaCursor
+                    );
+
+                    if (posicion != -1) {
+                        for (int i = posicion; i < numeroChinchetas - 1; i++) {
+                            filasChinchetas[i] = filasChinchetas[i + 1];
+                            columnasChinchetas[i] = columnasChinchetas[i + 1];
+                        }
+                        numeroChinchetas--;
+                        indiceSiguienteChincheta = 0;
+                    } else if (numeroChinchetas < filasChinchetas.length) {
+                        filasChinchetas[numeroChinchetas] = filaCursor;
+                        columnasChinchetas[numeroChinchetas] = columnaCursor;
+                        numeroChinchetas++;
+                    }
+                    break;
+                }
                 case 'Q':
                     salir = true;
                     break;
