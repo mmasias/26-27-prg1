@@ -54,6 +54,14 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
+        int[] filasChinchetas = new int[5];
+        int[] columnasChinchetas = new int[5];
+
+        int numeroChinchetas = 0;
+        int indiceSiguienteChincheta = 0;
+
+        Scanner teclado = new Scanner(System.in);
+
     }
 
     static void limpiarPantalla() {
