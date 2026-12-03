@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class RetoParcial2 {
+public class Reto003 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -19,21 +19,14 @@ public class RetoParcial2 {
                 mundo[i][j]= 0;
             }
         }
-        for(int i=0; i<filas; i++){
-            for(int j=0; j<columnas; j++){
-                if (i == filaCursor && j==columnaCursor){
-                    System.out.print("<0>");
-                }else{
-                System.out.print(mosaicos[mundo[i][j]]);
-                }
-            }
-        }
+        
         int MaterialElegido = 1;
         System.out.println("El material elegido es: "+ materiales[MaterialElegido]);
 
         boolean salir = false;
         while(!salir) {
             limpiarPantalla();
+
             for(int i=0; i<filas; i++){
                 for(int j=0; j<columnas; j++){
                     if (i == filaCursor && j==columnaCursor){
@@ -42,8 +35,9 @@ public class RetoParcial2 {
                     System.out.print(mosaicos[mundo[i][j]]);
                     }
                 }
+                System.out.println();
             }
-        }
+        
         System.out.println("Introduce una tecla: ");
         String tecla = scanner.nextLine().toUpperCase();
         switch (tecla) {
@@ -62,9 +56,14 @@ public class RetoParcial2 {
             case "D":
                 if (columnaCursor < columnas - 1) columnaCursor++;
                 break;
+            case "Q":
+                salir = true;
+                break;
         }
+    }
+        scanner.close();
 
-
+    
 
     }
 
