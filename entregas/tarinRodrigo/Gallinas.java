@@ -73,6 +73,8 @@ public class Gallinas {
 
                 if (totalCapturadas == gallinas.length) {
                     jugando = false;
+                } else {
+                    moverGallinas(mundo, gallinas, capturadas, filaCampesino, columnaCampesino);
                 }
             }
         }
@@ -124,6 +126,51 @@ public class Gallinas {
         final int BOCA_TOBOGAN = 4;
 
         return terreno == HIERBA || terreno == BOCA_TOBOGAN;
+    }
+
+    static boolean puedePisarGallina(int terreno) {
+        final int HIERBA = 0;
+        final int AGUA = 3;
+        final int BOCA_TOBOGAN = 4;
+
+        return terreno == HIERBA || terreno == AGUA || terreno == BOCA_TOBOGAN;
+    }
+
+    static void moverGallinas(int[][] mundo, int[][] gallinas, boolean[] capturadas, int filaCampesino, int columnaCampesino) {
+        final int FILA = 0;
+        final int COLUMNA = 1;
+        final int NO_ENCONTRADA = -1;
+        final int OPCIONES_MOVIMIENTO = 5;
+        final int QUIETA = 4;
+
+        for (int i = 0; i < gallinas.length; i++) {
+            if (!capturadas[i]) {
+                int direccion = (int) (Math.random() * OPCIONES_MOVIMIENTO);
+
+                if (direccion != QUIETA) {
+                    int destinoFila = gallinas[i][FILA];
+                    int destinoColumna = gallinas[i][COLUMNA];
+
+                    if (direccion == 0) {
+                        destinoFila--;
+                    } else if (direccion == 1) {
+                        destinoFila++;
+                    } else if (direccion == 2) {
+                        destinoColumna--;
+                    } else if (direccion == 3) {
+                        destinoColumna++;
+                    }
+
+                    boolean ocupadaPorCampesino = destinoFila == filaCampesino && destinoColumna == columnaCampesino;
+                    boolean ocupadaPorGallina = indiceGallinaEn(destinoFila, destinoColumna, gallinas, capturadas) != NO_ENCONTRADA;
+
+                    if (puedePisarGallina(mundo[destinoFila][destinoColumna]) && !ocupadaPorCampesino && !ocupadaPorGallina) {
+                        gallinas[i][FILA] = destinoFila;
+                        gallinas[i][COLUMNA] = destinoColumna;
+                    }
+                }
+            }
+        }
     }
 
     static void limpiarPantalla() {
