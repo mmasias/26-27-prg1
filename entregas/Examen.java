@@ -104,7 +104,7 @@ public class Examen {
             int nuevaFila = posicionesGallinas[i][FILA] + desplazamientos[movimiento_gallinas][FILA];
             int nuevaColumna = posicionesGallinas[i][COLUMNA] + desplazamientos[movimiento_gallinas][COLUMNA];
             
-            if (esMovimientoValido(nuevaFila, nuevaColumna, mundo)) {
+            if (esMovimientoValidoGallina(nuevaFila, nuevaColumna, mundo)) {
                 posicionesGallinas[i][FILA] = nuevaFila;
                 posicionesGallinas[i][COLUMNA] = nuevaColumna;
             }
@@ -113,6 +113,12 @@ public class Examen {
 
     static boolean esMovimientoValido(int fila, int columna, int[][] mundo) {
         boolean[] permitido = {true, false, false, false, true};
+        return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length &&
+               permitido[mundo[fila][columna]];
+    }
+
+    static boolean esMovimientoValidoGallina(int fila, int columna, int[][] mundo) {
+        boolean[] permitido = {true, false, false, true};
         return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length &&
                permitido[mundo[fila][columna]];
     }
