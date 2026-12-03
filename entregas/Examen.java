@@ -7,33 +7,35 @@ public class Examen {
 
         int[][] mundo = {
             {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-            {1, 0, 0, 0, 0, 4, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
             {1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1},
             {1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 0, 0, 1},
-            {1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 4, 1},
+            {1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1},
             {1, 0, 1, 1, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
             {1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1},
-            {1, 2, 0, 4, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1},
+            {1, 2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1},
             {1, 2, 2, 0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1},
             {1, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1},
-            {1, 0, 0, 0, 0, 3, 3, 0, 0, 0, 2, 0, 0, 1, 0, 0, 2, 2, 2, 0, 4, 1},
+            {1, 0, 0, 0, 0, 3, 3, 0, 0, 0, 2, 0, 0, 1, 0, 0, 2, 2, 2, 0, 0, 1},
             {1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1},
-            {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
             {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
         };
 
         int[] posicionPersonaje = {7, 11};
+        int[][] posicionesGallinas = {{1, 5}, {4, 20}, {7, 3}, {10, 20}, {12, 19}};
         int gallinasCapturadas = 0;
         int pasos = 0;
         boolean estaJugando = true;
 
         do {
-            imprimir(mundo, posicionPersonaje, gallinasCapturadas);
+            imprimir(mundo, posicionPersonaje, gallinasCapturadas, posicionesGallinas);
             estaJugando = mover(posicionPersonaje, mundo);
 
             if (estaJugando) {
                 pasos++;
-                gallinasCapturadas = capturarPollo(mundo, posicionPersonaje, gallinasCapturadas);
+                moverGallinas(posicionesGallinas, mundo);
+                gallinasCapturadas = capturarPollo(mundo, posicionPersonaje, gallinasCapturadas, posicionesGallinas);
 
                 if (gallinasCapturadas == 5) {
                     estaJugando = false;
@@ -58,7 +60,7 @@ public class Examen {
         int filaOriginal = posicionPersonaje[FILA];
         int columnaOriginal = posicionPersonaje[COLUMNA];
 
-        boolean entradaValida = false;
+        boolean entradaValida = true;
 
         do {
             System.out.print("WASD (Q para terminar) > ");
@@ -82,7 +84,7 @@ public class Examen {
                 System.out.println("Opcion invalida. Usa W, A, S, D o Q");
                 entradaValida = false;
             }
-        } while (!entradaValida);
+        } while (entradaValida == false);
 
         if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]] % 2 != 0) {
             posicionPersonaje[FILA] = filaOriginal;
@@ -92,18 +94,44 @@ public class Examen {
         return true;
     }
 
+    static void moverGallinas(int[][] posicionesGallinas, int[][] mundo) {
+        final int FILA = 0, COLUMNA = 1;
+        int[][] desplazamientos = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {0, 0}};
+        int movimiento_gallinas = (int) (Math.random() * 4);
+
+        for (int i = 0; i < posicionesGallinas.length; i++) {    
+            int nuevaFila = posicionesGallinas[i][FILA] + desplazamientos[movimiento_gallinas][FILA];
+            int nuevaColumna = posicionesGallinas[i][COLUMNA] + desplazamientos[movimiento_gallinas][COLUMNA];
+            
+            if (esMovimientoValido(nuevaFila, nuevaColumna, mundo)) {
+                posicionesGallinas[i][FILA] = nuevaFila;
+                posicionesGallinas[i][COLUMNA] = nuevaColumna;
+            }
+        }
+    }
+
+    static boolean esMovimientoValido(int fila, int columna, int[][] mundo) {
+        return fila >= 0 && fila < mundo.length && columna >= 0 && columna < mundo[0].length &&
+               mundo[fila][columna] != 1 && mundo[fila][columna] != 3;
+    }
+
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
 
-    static int capturarPollo(int[][] mundo, int[] posicionPersonaje, int gallinasCapturadas) {
+    static int capturarPollo(int[][] mundo, int[] posicionPersonaje, int gallinasCapturadas, int[][] posicionesGallinas) {
         final int FILA = 0, COLUMNA = 1;
 
-        if (mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]] == 4) {
-            mundo[posicionPersonaje[FILA]][posicionPersonaje[COLUMNA]] = 0;
-            gallinasCapturadas++;
-            System.out.println("GALLINAAAAA CAPTURADA, Gallinas capturadas: " + gallinasCapturadas);
+        for (int i = 0; i < posicionesGallinas.length && gallinasCapturadas < 5; i++) {
+            if (posicionPersonaje[FILA] == posicionesGallinas[i][FILA] && 
+                posicionPersonaje[COLUMNA] == posicionesGallinas[i][COLUMNA] &&
+                posicionesGallinas[i][FILA] != -1) {
+                posicionesGallinas[i][FILA] = -1;
+                posicionesGallinas[i][COLUMNA] = -1;
+                gallinasCapturadas++;
+                System.out.println("GALLINAAAAA CAPTURADA, Gallinas capturadas: " + gallinasCapturadas);
+            }
         }
 
         return gallinasCapturadas;
@@ -120,7 +148,7 @@ public class Examen {
         return puntuacion;
     }
 
-    static void imprimir(int[][] mundo, int[] posicionPersonaje, int gallinasCapturadas) {
+    static void imprimir(int[][] mundo, int[] posicionPersonaje, int gallinasCapturadas, int[][] posicionesGallinas) {
 
         final int FILA = 0, COLUMNA = 1;
         final String PERSONAJE = "_O_";
@@ -130,20 +158,33 @@ public class Examen {
         System.out.println("Gallinas capturadas: " + gallinasCapturadas + "/5");
         System.out.println();
 
-        int fila = 0;
+        int totalCeldas = mundo.length * mundo[0].length;
+        int posicion = 0;
+        int filaAnterior = 0;
         do {
-            int columna = 0;
-            do {
-                if (fila == posicionPersonaje[FILA] && columna == posicionPersonaje[COLUMNA]) {
-                    System.out.print(PERSONAJE);
-                } else {
+            int fila = posicion / mundo[0].length;
+            int columna = posicion % mundo[0].length;
+            boolean esGallina = false;
+
+            if (fila > filaAnterior) {
+                System.out.println();
+                filaAnterior = fila;
+            }
+
+            if (fila == posicionPersonaje[FILA] && columna == posicionPersonaje[COLUMNA]) {
+                System.out.print(PERSONAJE);
+            } else {
+                for (int i = 0; i < posicionesGallinas.length && !esGallina; i++) {
+                    if (fila == posicionesGallinas[i][FILA] && columna == posicionesGallinas[i][COLUMNA]) {
+                        System.out.print(mosaicos[4]);
+                        esGallina = true;
+                    }
+                }
+                if (esGallina == false) {
                     System.out.print(mosaicos[mundo[fila][columna]]);
                 }
-                columna++;
-            } while (columna < mundo[fila].length);
-            System.out.println();
-            fila++;
-        } while (fila < mundo.length);
+            } 
+            posicion++;
+        } while (posicion < totalCeldas);
     }
-
 }
