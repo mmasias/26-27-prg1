@@ -39,7 +39,9 @@ public class Examen {
             if (estaJugando) {
                 turnos++;
                 capturadas = capturar(posicionCampesino, gallinas, capturadas);
-                if (capturadas == gallinas.length) {
+                if (capturadas < gallinas.length) {
+                    moverAleatorio(mundo, posicionCampesino, gallinas);
+                } else {
                     estaJugando = false;
                 }
             }
@@ -115,6 +117,43 @@ public class Examen {
             }
         }
         return capturadas;
+    }
+
+    static void moverAleatorio(int[][] mundo, int[] posicionCampesino, int[][] gallinas) {
+        for (int i = 0; i < gallinas.length; i++) {
+            if (gallinas[i][0] != -1) {
+                int[] posicionGallina = { gallinas[i][0], gallinas[i][1] };
+                int numero = (int) (Math.random() * 5);
+
+                if (numero == 0) {
+                    posicionGallina[0]--;
+                } else if (numero == 1) {
+                    posicionGallina[0]++;
+                } else if (numero == 2) {
+                    posicionGallina[1]--;
+                } else if (numero == 3) {
+                    posicionGallina[1]++;
+                }
+
+                int terreno = mundo[posicionGallina[0]][posicionGallina[1]];
+                if ((terreno == 0 || terreno == 3 || terreno == 4) && !verificarPosicionOcupada(posicionGallina[0], posicionGallina[1], posicionCampesino, gallinas, i)) {
+                    gallinas[i][0] = posicionGallina[0];
+                    gallinas[i][1] = posicionGallina[1];
+                }
+            }
+        }
+    }
+
+    static boolean verificarPosicionOcupada(int fila, int columna, int[] posicionCampesino, int[][] gallinas, int indiceActual) {
+        if (fila == posicionCampesino[0] && columna == posicionCampesino[1]) {
+            return true;
+        }
+        for (int j = 0; j < gallinas.length; j++) {
+            if (j != indiceActual && gallinas[j][0] == fila && gallinas[j][1] == columna) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static void limpiarPantalla() {
