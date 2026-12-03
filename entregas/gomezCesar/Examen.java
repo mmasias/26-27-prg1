@@ -71,6 +71,7 @@ public class Examen {
         int[] filasChinchetas = new int[MAXIMO_CHINCHETAS];
         int[] columnasChinchetas = new int[MAXIMO_CHINCHETAS];
         int totalChinchetas = 0;
+        int indiceSiguienteChincheta = 0;
 
         Scanner entrada = new Scanner(System.in);
         boolean debeTerminar = false;
@@ -99,11 +100,19 @@ public class Examen {
                 if (indiceChincheta != NO_ENCONTRADA) {
                     quitarChincheta(indiceChincheta, filasChinchetas, columnasChinchetas, totalChinchetas);
                     totalChinchetas--;
+                    indiceSiguienteChincheta = 0;
                 } else if (totalChinchetas < MAXIMO_CHINCHETAS) {
                     filasChinchetas[totalChinchetas] = filaCursor;
                     columnasChinchetas[totalChinchetas] = columnaCursor;
                     totalChinchetas++;
                 }
+            } else if (tecla.equalsIgnoreCase("n") && totalChinchetas > 0) {
+                if (indiceSiguienteChincheta >= totalChinchetas) {
+                    indiceSiguienteChincheta = 0;
+                }
+                filaCursor = filasChinchetas[indiceSiguienteChincheta];
+                columnaCursor = columnasChinchetas[indiceSiguienteChincheta];
+                indiceSiguienteChincheta++;
             } else if (tecla.equalsIgnoreCase("q")) {
                 debeTerminar = true;
             }
