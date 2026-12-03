@@ -35,9 +35,13 @@ public class Examen {
         do {
             dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos);
             estaJugando = mover(posicionCampesino, mundo, estaJugando);
-            turnos++;
+            if (estaJugando) {
+                turnos++;
+            }
         } while (estaJugando);
 
+        dibujar(mundo, posicionCampesino[0], posicionCampesino[1], MOSAICOS, PERSONAJE, GALLINA, gallinas, turnos);
+        System.out.println("Partida abandonada.");
     }
 
     static void dibujar(int[][] mundo, int filaCampesino, int columnaCampesino, String[] MOSAICOS, String PERSONAJE, String GALLINA, int[][] gallinas, int turnos) {
@@ -47,11 +51,10 @@ public class Examen {
             for (int columna = 0; columna < 22; columna++) {
 
                 String dibujo = MOSAICOS[mundo[fila][columna]];
-    
-                for (int i = 0; i < 4; i++) {
+
+                for (int i = 0; i < gallinas.length; i++) {
                     if (fila == gallinas[i][0] && columna == gallinas[i][1]) {
                         dibujo = GALLINA;
-
                     }
                 }
 
@@ -63,9 +66,9 @@ public class Examen {
             }
             System.out.println();
         }
-    
-        System.out.println("Turno " + turnos + " | Gallinas capturadas: ");
-    }    
+
+        System.out.println("Turno " + turnos + " | Gallinas capturadas: 0/" + gallinas.length);
+    }
 
     static boolean mover (int[] posicionCampesino, int[][] mundo, boolean estaJugando){
         Scanner scanner = new Scanner(System.in);
