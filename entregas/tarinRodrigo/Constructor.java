@@ -1,20 +1,66 @@
 
 public class Constructor {
     public static void main(String[] args) {
+        final int FILAS = 15;
+        final int COLUMNAS = 30;
+        final int FILA_INICIAL = 7;
+        final int COLUMNA_INICIAL = 15;
+        final int MATERIAL_INICIAL = 1;
 
-        String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
-        String[] materiales = { "suelo", "pared", "agua", "árbol" };
+        int[][] mundo = new int[FILAS][COLUMNAS];
+        int[] posicionCursor = { FILA_INICIAL, COLUMNA_INICIAL };
+        int materialElegido = MATERIAL_INICIAL;
 
-        int filas = 15;
-        int columnas = 30;
-
-        int filaCursor = 7;
-        int columnaCursor = 15;
-
+        limpiarPantalla();
+        imprimirMundo(mundo, posicionCursor);
+        int[] contadores = contarMateriales(mundo);
+        imprimirEstado(contadores, materialElegido);
     }
 
-    static void limpiarPantalla() {
+    private static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    private static void imprimirMundo(int[][] mundo, int[] posicionCursor) {
+        final String[] MOSAICOS = { " . ", "[#]", "~~~", "^Y^" };
+        final String CURSOR = "<O>";
+        final int FILA = 0;
+        final int COLUMNA = 1;
+
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                boolean estaCursor = fila == posicionCursor[FILA] && columna == posicionCursor[COLUMNA];
+                if (estaCursor) {
+                    System.out.print(CURSOR);
+                } else {
+                    System.out.print(MOSAICOS[mundo[fila][columna]]);
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    private static int[] contarMateriales(int[][] mundo) {
+        final int CANTIDAD_MATERIALES = 4;
+
+        int[] contadores = new int[CANTIDAD_MATERIALES];
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                contadores[mundo[fila][columna]]++;
+            }
+        }
+        return contadores;
+    }
+
+    private static void imprimirEstado(int[] contadores, int materialElegido) {
+        final String[] MATERIALES = { "suelo", "pared", "agua", "árbol" };
+        final int SUELO = 0;
+        final int PARED = 1;
+        final int AGUA = 2;
+        final int ARBOL = 3;
+
+        System.out.println("Material: " + MATERIALES[materialElegido]);
+        System.out.println("suelo: " + contadores[SUELO] + " | pared: " + contadores[PARED] + " | agua: " + contadores[AGUA] + " | árbol: " + contadores[ARBOL]);
     }
 }
