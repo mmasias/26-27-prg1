@@ -68,6 +68,23 @@ public class Examen {
             }
         } while (!saliendo);
 
+        System.out.println("int[][] mundo = {");
+        for (int f = 0; f < filas; f++) {
+            System.out.print("        { ");
+            for (int c = 0; c < columnas; c++) {
+                System.out.print(mundo[f][c]);
+                if (c < columnas - 1) {
+                    System.out.print(", ");
+                }
+            }
+            if (f < filas - 1) {
+                System.out.println(" },");
+            } else {
+                System.out.println(" }");
+            }
+        }
+        System.out.println("};");
+
         scanner.close();
     }
 
