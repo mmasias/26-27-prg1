@@ -49,17 +49,14 @@ public class Chinchetas {
         String[] mosaicos = { " . ", "~~~", "^Y^", "/^\\", "[#]", " = " };
 
         int[] posicionCursor = {20, 40};
-
-        int altoVista = 11;
-        int anchoVista = 11;
-        boolean estaJugando = false;
+        boolean[] estaJugando = {true};
 
         do {
 
             imprimirMundo(mundo, mosaicos, posicionCursor);
             imprimirEstado(posicionCursor);
-            estaJugando = moverPersonaje(posicionCursor, mundo, scanner);
-        } while (!estaJugando);
+            moverPersonaje(posicionCursor, mundo, scanner, estaJugando);
+        } while (estaJugando[0]);
 
 
     }
@@ -74,13 +71,13 @@ public class Chinchetas {
         final int COLUMNA = 1;
         final int VIEWPORT = 5;
         final String CURSOR = "<0>";
+        limpiarPantalla();
 
-        for (int fila=posicionCursor[FILA] -VIEWPORT ; fila < mundo.length  ; fila++) {
-            for (int columna=posicionCursor[COLUMNA]  - VIEWPORT; columna< mundo[FILA].length ; columna++) {
+        for (int fila=posicionCursor[FILA] -VIEWPORT ; fila <= posicionCursor[FILA] + VIEWPORT  ; fila++) {
+            for (int columna=posicionCursor[COLUMNA]  - VIEWPORT; columna <= posicionCursor[COLUMNA] + VIEWPORT ; columna++) {
                 if (posicionCursor[FILA] == fila && posicionCursor[COLUMNA] == columna) {
                     System.out.print(CURSOR);
                 } else {
-
                     System.out.print(mosaicos[mundo[fila][columna]]);
                 }
             }
@@ -93,9 +90,10 @@ public class Chinchetas {
         return scanner.nextLine();
     }
 
-    static boolean moverPersonaje(int[] posicionCursor, int[][] mundo, Scanner scanner) {
+    static void moverPersonaje(int[] posicionCursor, int[][] mundo, Scanner scanner, boolean[] estaJugando) {
         final int FILA = 0;
         final int COLUMNA = 1;
+        final int VIEWPORT = 5;
         String eleccionUsuario = preguntarAccion(scanner);
         int posicionFilaAntigua = posicionCursor[FILA];
         int posicionColumnaAntigua = posicionCursor[COLUMNA];
@@ -109,12 +107,20 @@ public class Chinchetas {
         } else if (eleccionUsuario.equalsIgnoreCase("D")) {
             posicionCursor[COLUMNA]++;
         } 
-        return eleccionUsuario.equalsIgnoreCase("Q");
+        if (eleccionUsuario.equalsIgnoreCase("Q")) {
+            estaJugando[0] = false;
+        }
+
+        if (posicionCursor[FILA] + VIEWPORT >= mundo.length || posicionCursor[FILA] - VIEWPORT <= 0) {
+            posicionCursor[FILA] = posicionFilaAntigua;
+        } else if (posicionCursor[COLUMNA] + VIEWPORT >= mundo[posicionCursor[FILA]].length || posicionCursor[COLUMNA] - VIEWPORT <= 0) {
+            posicionCursor[COLUMNA] = posicionColumnaAntigua;
+        }
     }
 
     static void imprimirEstado(int[] posicionCursor) {
         final int FILA = 0;
-        final int COLUMNA = 0;
+        final int COLUMNA = 1;
         System.out.println("Posicion (" + posicionCursor[FILA] + "," + posicionCursor[COLUMNA] + ")");
     }
 
