@@ -83,7 +83,7 @@ public class gallinass {
 
                         System.out.print("_O_");
                     } else if (hayGallina) {
-                        
+
                         System.out.print(" G ");
                     } else {
                         System.out.print(mosaicos[mundo[f][c]]);
@@ -91,10 +91,13 @@ public class gallinass {
                 }
                 System.out.println();
             }
-            System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
+            System.out.println(
+                    "Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
 
             System.out.print("Pulsa WASD (pincha en Q para salir): ");
+
             String tecla = sc.nextLine();
+
             if (tecla.equalsIgnoreCase("W")) {
 
                 filaCampesino--;
@@ -110,14 +113,25 @@ public class gallinass {
             } else if (tecla.equalsIgnoreCase("Q")) {
                 seguir = false;
             }
-        
+
+           // falta mover int[] nuevaPosicion =  mover ( tecla, filaCampesino, columnaCampesino);
+            int nuevafila = nuevaPosicion[0];
+            int nuevacolumna = nuevaPosicion[1];
+
+            if (mundo[nuevafila][nuevacolumna] == 0 || mundo[nuevafila][nuevacolumna] == 4) {
+                filaCampesino = nuevafila;
+                columnaCampesino = nuevacolumna;
+            }
         }
 
     }
+
+    }
+
+    // Puedo hacer método para pintar el mundo
 
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
     }
 }
-
