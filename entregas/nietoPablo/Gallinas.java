@@ -151,6 +151,29 @@ public class Gallinas {
                     && !casillaOcupada(gallinas, fila, columna, filaCampesino, columnaCampesino)) {
                 gallinas[i][0] = fila;
                 gallinas[i][1] = columna;
+
+                if (terreno == 4) {
+                    usarTobogan(mundo, gallinas, i, filaCampesino, columnaCampesino);
+                }
+            }
+        }
+    }
+
+    static void usarTobogan(int[][] mundo, int[][] gallinas, int indice,
+            int filaCampesino, int columnaCampesino) {
+        int filaEntrada = gallinas[indice][0];
+        int columnaEntrada = gallinas[indice][1];
+
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (mundo[fila][columna] == 4
+                        && (fila != filaEntrada || columna != columnaEntrada)) {
+                    if (!casillaOcupada(gallinas, fila, columna, filaCampesino, columnaCampesino)) {
+                        gallinas[indice][0] = fila;
+                        gallinas[indice][1] = columna;
+                    }
+                    return;
+                }
             }
         }
     }
