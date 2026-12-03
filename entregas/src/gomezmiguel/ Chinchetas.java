@@ -62,7 +62,8 @@ public class Examen {
         do {
             limpiarPantalla();
             dibujarMapa(mundo, mosaicos, posicionJugador, altoVista, anchoVista, chinchetasPosicion, chinchetasColocadas);
-            System.out.println("Posición (" + posicionJugador[0] + ", " + posicionJugador[1] + ") | Chinchetas: " + chinchetasColocadas + "/5 | Fuera de la vista: 0");
+            int fueraVista = contarFueraDeVista(posicionJugador, altoVista, anchoVista, chinchetasPosicion, chinchetasColocadas);
+            System.out.println("Posición (" + posicionJugador[0] + ", " + posicionJugador[1] + ") | Chinchetas: " + chinchetasColocadas + "/5 | Fuera de la vista: " + fueraVista);
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
             String entrada = usuario.nextLine();
 
@@ -121,6 +122,21 @@ public class Examen {
             }
         }
         return -1;
+    }
+
+    static int contarFueraDeVista(int[] posicionJugador, int altoVista, int anchoVista, int[][] chinchetasPosicion, int chinchetasColocadas) {
+        int mitadAlto = altoVista / 2;
+        int mitadAncho = anchoVista / 2;
+        int fuera = 0;
+
+        for (int i = 0; i < chinchetasColocadas; i++) {
+            int f = chinchetasPosicion[i][0];
+            int c = chinchetasPosicion[i][1];
+            if (f < posicionJugador[0] - mitadAlto || f > posicionJugador[0] + mitadAlto || c < posicionJugador[1] - mitadAncho || c > posicionJugador[1] + mitadAncho) {
+                fuera++;
+            }
+        }
+        return fuera;
     }
 
     static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista, int[][] chinchetasPosicion, int chinchetasColocadas) {
