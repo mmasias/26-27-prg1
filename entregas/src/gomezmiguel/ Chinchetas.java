@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Examen {
+public class Chinchetas {
     public static void main(String[] args) {
         Scanner usuario = new Scanner(System.in);
 
@@ -58,6 +58,7 @@ public class Examen {
 
         do {
             limpiarPantalla();
+            dibujarMapa(mundo, mosaicos, posicionJugador, altoVista, anchoVista);
             System.out.println("Posición (" + posicionJugador[0] + ", " + posicionJugador[1] + ") | Chinchetas: 0/5 | Fuera de la vista: 0");
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
             String entrada = usuario.nextLine();
@@ -73,5 +74,26 @@ public class Examen {
     static void limpiarPantalla() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
+    }
+
+    static void dibujarMapa(int[][] mundo, String[] mosaicos, int[] posicionJugador, int altoVista, int anchoVista) {
+        int mitadAlto = altoVista / 2;
+        int mitadAncho = anchoVista / 2;
+
+        int filaInicio = posicionJugador[0] - mitadAlto;
+        int colInicio = posicionJugador[1] - mitadAncho;
+
+        for (int i = 0; i < altoVista; i++) {
+            int f = filaInicio + i;
+            for (int j = 0; j < anchoVista; j++) {
+                int c = colInicio + j;
+                if (f == posicionJugador[0] && c == posicionJugador[1]) {
+                    System.out.print("<O>");
+                } else {
+                    System.out.print(mosaicos[mundo[f][c]]);
+                }
+            }
+            System.out.println();
+        }
     }
 }
