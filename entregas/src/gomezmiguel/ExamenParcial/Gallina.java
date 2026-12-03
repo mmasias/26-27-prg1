@@ -89,6 +89,41 @@ public class Examen {
                     }
                 }
 
+                for (int g = 0; g < gallinas.length; g++) {
+                    if (gallinaLibre[g]) {
+                        int direccion = (int) (Math.random() * 5);
+                        int filaG = gallinas[g][0];
+                        int colG = gallinas[g][1];
+
+                        if (direccion == 0) {
+                            filaG--;
+                        } else if (direccion == 1) {
+                            filaG++;
+                        } else if (direccion == 2) {
+                            colG--;
+                        } else if (direccion == 3) {
+                            colG++;
+                        }
+
+                        if (direccion != 4) {
+                            int terrenoG = mundo[filaG][colG];
+                            boolean puedePisar = (terrenoG == 0 || terrenoG == 3 || terrenoG == 4);
+                            boolean ocupada = (filaG == filaCampesino && colG == columnaCampesino);
+
+                            for (int otra = 0; otra < gallinas.length; otra++) {
+                                if (otra != g && gallinaLibre[otra] && gallinas[otra][0] == filaG && gallinas[otra][1] == colG) {
+                                    ocupada = true;
+                                }
+                            }
+
+                            if (puedePisar && !ocupada) {
+                                gallinas[g][0] = filaG;
+                                gallinas[g][1] = colG;
+                            }
+                        }
+                    }
+                }
+
                 turnos++;
             }
         } while (jugando);
