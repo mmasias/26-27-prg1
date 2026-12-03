@@ -31,6 +31,41 @@ public class RetoParcial2 {
         int MaterialElegido = 1;
         System.out.println("El material elegido es: "+ materiales[MaterialElegido]);
 
+        boolean salir = false;
+        while(!salir) {
+            limpiarPantalla();
+            for(int i=0; i<filas; i++){
+                for(int j=0; j<columnas; j++){
+                    if (i == filaCursor && j==columnaCursor){
+                        System.out.print("<0>");
+                    }else{
+                    System.out.print(mosaicos[mundo[i][j]]);
+                    }
+                }
+            }
+        }
+        System.out.println("Introduce una tecla: ");
+        String tecla = scanner.nextLine().toUpperCase();
+        switch (tecla) {
+            case "W":
+                if (filaCursor > 0) filaCursor--;
+                break;
+    
+            case "A":
+                if (columnaCursor > 0) columnaCursor--;
+                break;
+    
+            case "S":
+                if (filaCursor < filas - 1) filaCursor++;
+                break;
+    
+            case "D":
+                if (columnaCursor < columnas - 1) columnaCursor++;
+                break;
+        }
+
+
+
     }
 
     static void limpiarPantalla() {
