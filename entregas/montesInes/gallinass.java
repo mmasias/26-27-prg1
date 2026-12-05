@@ -41,7 +41,7 @@ public class gallinass {
 
         while (numGaCapturadas < posicionGallinas.length && !partidaAbandonada) {
 
-            turno++;
+           
 
             for (int fila = 0; fila < mundo.length; fila++) {
 
@@ -77,6 +77,12 @@ public class gallinass {
 
             System.out.println("Usa WASD para moverte, Q para salir");
             respuesta = sc.nextLine();
+
+
+            if (!respuesta.equalsIgnoreCase("q")) {
+                turno++;
+                }
+
             int nuevaFilaCampesino = filaCampesino;
             int nuevaColumnaCampesino = columnaCampesino;
 
