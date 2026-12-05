@@ -101,10 +101,49 @@ public class gallinass {
                 for (int i = 0; i < posicionGallinas.length; i++) {
                     if (!gCapturadas[i] && posicionGallinas[i][0] == filaCampesino && posicionGallinas[i][1] == columnaCampesino) {
                         gCapturadas[i] = true; 
-                        
+
                         capturadas++;
                     }
                 }
+
+
+                for (int i = 0; i < posicionGallinas.length; i++) {
+
+                if (!gCapturadas[i]) {
+
+                 int numero = (int) (Math.random() * 5); 
+
+                int nuevaFilaGallina = posicionGallinas[i][0];
+
+                int nuevaColumnaGallina = posicionGallinas[i][1];
+
+                 if (numero == 0) {
+                    nuevaFilaGallina--;
+                } else if (numero == 1) {
+                    nuevaFilaGallina++;
+                } else if (numero    == 2) {
+                    nuevaColumnaGallina--;
+                } else if (numero == 3) {
+                    nuevaColumnaGallina++;
+                }
+                int terreno = mundo[nuevaFilaGallina][nuevaColumnaGallina];
+
+                boolean terrenoValido = (terreno == 0 || terreno == 3 || terreno == 4);
+               
+                boolean ocupada = (nuevaFilaGallina == filaCampesino && nuevaColumnaGallina == columnaCampesino);
+
+
+                for (int j = 0; j < posicionGallinas.length; j++) {
+                    if (j != i && !gCapturadas[j]&& posicionGallinas[j][0] == nuevaFilaGallina&& posicionGallinas[j][1] == nuevaColumnaGallina) {
+                        ocupada = true;
+                    }
+                }
+                if (numero != 4 && terrenoValido && !ocupada) {
+                    posicionGallinas[i][0] = nuevaFilaGallina;
+                    posicionGallinas[i][1] = nuevaColumnaGallina;
+                 }
+             }
+        }
             } else {
 
     
@@ -114,9 +153,9 @@ public class gallinass {
                 limpiarPantalla();
 
             }
+    }
 
-        }
-
+        sc.close();
     }
 
     // Puedo hacer método para pintar el mundo
