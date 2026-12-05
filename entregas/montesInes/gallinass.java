@@ -33,87 +33,89 @@ public class gallinass {
         int turno = 0;
         int capturadas = 0;
 
-        Scanner sc = new Scanner (System.in);
+        Scanner sc = new Scanner(System.in);
         boolean[] gCapturadas = new boolean[5];
         int turnos = 0;
         int numGaCapturadas = 0;
         boolean partidaAbandonada = false;
 
-        while (numGaCapturadas<posicionGallinas.length && !partidaAbandonada){
+        while (numGaCapturadas < posicionGallinas.length && !partidaAbandonada) {
 
-       turno ++;
+            turno++;
 
-        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int fila = 0; fila < mundo.length; fila++) {
 
-            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                for (int columna = 0; columna < mundo[fila].length; columna++) {
 
-                boolean hayGallina = false;
+                    boolean hayGallina = false;
 
-                for (int i = 0; i < posicionGallinas.length; i++) {
-                    if (!gCapturadas[i] && fila == posicionGallinas[i][0] && columna == posicionGallinas[i][1]) {
+                    for (int i = 0; i < posicionGallinas.length; i++) {
+                        if (!gCapturadas[i] && fila == posicionGallinas[i][0] && columna == posicionGallinas[i][1]) {
 
-                        hayGallina = true; 
+                            hayGallina = true;
+                        }
+                    }
+
+                    if (fila == filaCampesino && columna == columnaCampesino) {
+
+                        System.out.print("_O_");
+
+                    } else if (hayGallina) {
+
+                        System.out.print(" G ");
+
+                    } else {
+                        System.out.print(mosaicos[mundo[fila][columna]]);
                     }
                 }
-
-                if (fila == filaCampesino && columna == columnaCampesino) {
-
-                    System.out.print("_O_");
-
-                } else if (hayGallina) {
-
-                    System.out.print(" G "); 
-
-                } else {
-                    System.out.print(mosaicos[mundo[fila][columna]]);
-                }
+                System.out.println();
             }
-            System.out.println();
-        }
 
-        String respuesta;
-        System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
+            String respuesta;
 
-        System.out.println("Usa WASD para moverte, Q para salir");
-        respuesta = sc.nextLine();
-        int nuevaFilaCampesino=filaCampesino;
-        int nuevaColumnaCampesino=columnaCampesino;
+            System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
 
-        if (respuesta.equalsIgnoreCase ("w")){
-            nuevaFilaCampesino--;
-        } else if (respuesta.equalsIgnoreCase ("s")){
-            nuevaFilaCampesino ++;
-        } else if (respuesta.equalsIgnoreCase ("d")){
-            nuevaColumnaCampesino ++;
-        }else if (respuesta.equalsIgnoreCase("a")){
-            nuevaColumnaCampesino --;
-        
-        }else if (respuesta.equalsIgnoreCase("q")){
-            partidaAbandonada=true;
-        }
+            System.out.println("Usa WASD para moverte, Q para salir");
+            respuesta = sc.nextLine();
+            int nuevaFilaCampesino = filaCampesino;
+            int nuevaColumnaCampesino = columnaCampesino;
 
-        if (mundo[nuevaFilaCampesino][nuevaColumnaCampesino] ==0 ||  mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 4) {
-            filaCampesino = nuevaFilaCampesino;
-            columnaCampesino = nuevaColumnaCampesino;
+            if (respuesta.equalsIgnoreCase("w")) {
+                nuevaFilaCampesino--;
+            } else if (respuesta.equalsIgnoreCase("s")) {
+                nuevaFilaCampesino++;
+            } else if (respuesta.equalsIgnoreCase("d")) {
+                nuevaColumnaCampesino++;
+            } else if (respuesta.equalsIgnoreCase("a")) {
+                nuevaColumnaCampesino--;
 
-        } else {
+            } else if (respuesta.equalsIgnoreCase("q")) {
+                partidaAbandonada = true;
+            }
 
+            if (mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 0
+                    || mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 4) {
+                filaCampesino = nuevaFilaCampesino;
+                columnaCampesino = nuevaColumnaCampesino;
+                
+                for (int i = 0; i < posicionGallinas.length; i++) {
+                    if (!gCapturadas[i] && posicionGallinas[i][0] == filaCampesino && posicionGallinas[i][1] == columnaCampesino) {
+                        gCapturadas[i] = true; 
+                        
+                        capturadas++;
+                    }
+                }
+            } else {
 
-
-        boolean seguir = true;
-
-
-
-
-
-
-        limpiarPantalla();
     
-}
 
-     
+                boolean seguir = true;
 
-    }
+                limpiarPantalla();
+
+            }
+
+        }
 
     }
 
