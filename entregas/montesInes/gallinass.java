@@ -33,7 +33,16 @@ public class gallinass {
         int turno = 0;
         int capturadas = 0;
 
-        limpiarPantalla();
+        Scanner sc = new Scanner (System.in);
+        boolean[] gCapturadas = new boolean[5];
+        int turnos = 0;
+        int numGaCapturadas = 0;
+        boolean partidaAbandonada = false;
+
+        while (numGaCapturadas<posicionGallinas.length && !partidaAbandonada){
+
+       turno ++;
+
         for (int fila = 0; fila < mundo.length; fila++) {
 
             for (int columna = 0; columna < mundo[fila].length; columna++) {
@@ -41,90 +50,57 @@ public class gallinass {
                 boolean hayGallina = false;
 
                 for (int i = 0; i < posicionGallinas.length; i++) {
+                    if (!gCapturadas[i] && fila == posicionGallinas[i][0] && columna == posicionGallinas[i][1]) {
 
-                    if (posicionGallinas[i][0] == fila && posicionGallinas[i][1] == columna) {
-                        hayGallina = true;
+                        hayGallina = true; 
                     }
                 }
 
                 if (fila == filaCampesino && columna == columnaCampesino) {
+
                     System.out.print("_O_");
 
                 } else if (hayGallina) {
 
-                    System.out.print(" G ");
-                } else {
+                    System.out.print(" G "); 
 
+                } else {
                     System.out.print(mosaicos[mundo[fila][columna]]);
                 }
             }
             System.out.println();
         }
+
+        String respuesta;
         System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
 
-        Scanner sc = new Scanner(System.in);
-        boolean seguir = true;
+        System.out.println("Usa WASD para moverte, Q para salir");
+        respuesta = sc.nextLine();
 
-        while (seguir) {
-
-            limpiarPantalla();
-            for (int f = 0; f < mundo.length; f++) {
-                for (int c = 0; c < mundo[f].length; c++) {
-
-                    boolean hayGallina = false;
-                    for (int i = 0; i < posicionGallinas.length; i++) {
-
-                        if (posicionGallinas[i][0] == f && posicionGallinas[i][1] == c) {
-                            hayGallina = true;
-                        }
-                    }
-
-                    if (f == filaCampesino && c == columnaCampesino) {
-
-                        System.out.print("_O_");
-                    } else if (hayGallina) {
-
-                        System.out.print(" G ");
-                    } else {
-                        System.out.print(mosaicos[mundo[f][c]]);
-                    }
-                }
-                System.out.println();
-            }
-            System.out.println(
-                    "Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
-
-            System.out.print("Pulsa WASD (pincha en Q para salir): ");
-
-            String tecla = sc.nextLine();
-
-            if (tecla.equalsIgnoreCase("W")) {
-
-                filaCampesino--;
-            } else if (tecla.equalsIgnoreCase("S")) {
-
-                filaCampesino++;
-            } else if (tecla.equalsIgnoreCase("A")) {
-
-                columnaCampesino--;
-            } else if (tecla.equalsIgnoreCase("D")) {
-
-                columnaCampesino++;
-            } else if (tecla.equalsIgnoreCase("Q")) {
-                seguir = false;
-            }
-
-           // falta mover int[] nuevaPosicion =  mover ( tecla, filaCampesino, columnaCampesino);
-            int nuevafila = nuevaPosicion[0];
-            int nuevacolumna = nuevaPosicion[1];
-
-            if (mundo[nuevafila][nuevacolumna] == 0 || mundo[nuevafila][nuevacolumna] == 4) {
-                filaCampesino = nuevafila;
-                columnaCampesino = nuevacolumna;
-            }
+        if (respuesta.equalsIgnoreCase ("w")){
+            filaCampesino --;
+        } else if (respuesta.equalsIgnoreCase ("s")){
+            filaCampesino ++;
+        } else if (respuesta.equalsIgnoreCase ("d")){
+            columnaCampesino ++;
+        }else if (respuesta.equalsIgnoreCase("a")){
+            columnaCampesino --;
+        
+        }else if (respuesta.equalsIgnoreCase("q")){
+            partidaAbandonada=true;
         }
 
-    }
+
+        boolean seguir = true;
+
+
+
+
+
+
+        limpiarPantalla();
+
+     }
 
     }
 
