@@ -76,19 +76,28 @@ public class gallinass {
 
         System.out.println("Usa WASD para moverte, Q para salir");
         respuesta = sc.nextLine();
+        int nuevaFilaCampesino=filaCampesino;
+        int nuevaColumnaCampesino=columnaCampesino;
 
         if (respuesta.equalsIgnoreCase ("w")){
-            filaCampesino --;
+            nuevaFilaCampesino--;
         } else if (respuesta.equalsIgnoreCase ("s")){
-            filaCampesino ++;
+            nuevaFilaCampesino ++;
         } else if (respuesta.equalsIgnoreCase ("d")){
-            columnaCampesino ++;
+            nuevaColumnaCampesino ++;
         }else if (respuesta.equalsIgnoreCase("a")){
-            columnaCampesino --;
+            nuevaColumnaCampesino --;
         
         }else if (respuesta.equalsIgnoreCase("q")){
             partidaAbandonada=true;
         }
+
+        if (mundo[nuevaFilaCampesino][nuevaColumnaCampesino] ==0 ||  mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 4) {
+            filaCampesino = nuevaFilaCampesino;
+            columnaCampesino = nuevaColumnaCampesino;
+
+        } else {
+
 
 
         boolean seguir = true;
@@ -99,8 +108,12 @@ public class gallinass {
 
 
         limpiarPantalla();
+    
+}
 
-     }
+     
+
+    }
 
     }
 
