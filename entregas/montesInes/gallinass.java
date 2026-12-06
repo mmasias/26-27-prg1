@@ -35,8 +35,26 @@ public class gallinass {
 
         Scanner sc = new Scanner(System.in);
         boolean[] gCapturadas = new boolean[5];
-        
+
         boolean partidaAbandonada = false;
+
+        int[][] bocasTob = new int[2][2];
+        int contadorBocasTobogan = 0;
+
+        for (int fila = 0; fila < mundo.length; fila++) {
+
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+
+                if (mundo[fila][columna] == 4) {
+
+                    bocasTob[contadorBocasTobogan][0] = fila;
+                    bocasTob[contadorBocasTobogan][1] = columna;
+                    contadorBocasTobogan++;
+
+                }
+            }
+
+        }
 
         while (capturadas < posicionGallinas.length && !partidaAbandonada) {
 
@@ -72,15 +90,15 @@ public class gallinass {
 
             String respuesta;
 
-            System.out.println("Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
+            System.out.println(
+                    "Turno " + turno + " | Gallinas capturadas: " + capturadas + "/" + posicionGallinas.length);
 
             System.out.println("Usa WASD para moverte, Q para salir");
             respuesta = sc.nextLine();
 
-
             if (!respuesta.equalsIgnoreCase("q")) {
                 turno++;
-                }
+            }
 
             int nuevaFilaCampesino = filaCampesino;
             int nuevaColumnaCampesino = columnaCampesino;
@@ -98,93 +116,125 @@ public class gallinass {
                 partidaAbandonada = true;
             }
 
-            if (mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 0 || mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 4) {
+            if (mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 0
+                    || mundo[nuevaFilaCampesino][nuevaColumnaCampesino] == 4) {
                 filaCampesino = nuevaFilaCampesino;
                 columnaCampesino = nuevaColumnaCampesino;
 
                 for (int i = 0; i < posicionGallinas.length; i++) {
 
-                    if (!gCapturadas[i] && posicionGallinas[i][0] == filaCampesino && posicionGallinas[i][1] == columnaCampesino) {
+                    if (!gCapturadas[i] && posicionGallinas[i][0] == filaCampesino
+                            && posicionGallinas[i][1] == columnaCampesino) {
                         gCapturadas[i] = true;
                         capturadas++;
                     }
                 }
-            } 
-
+            }
 
             if (!partidaAbandonada) {
                 for (int i = 0; i < posicionGallinas.length; i++) {
 
-                if (!gCapturadas[i]) {
+                    if (!gCapturadas[i]) {
 
-                 int numero = (int) (Math.random() * 5); 
+                        int numero = (int) (Math.random() * 5);
 
-                int nuevaFilaGallina = posicionGallinas[i][0];
+                        int nuevaFilaGallina = posicionGallinas[i][0];
 
-                int nuevaColumnaGallina = posicionGallinas[i][1];
+                        int nuevaColumnaGallina = posicionGallinas[i][1];
 
-                 if (numero == 0) {
-                    nuevaFilaGallina--;
-                } else if (numero == 1) {
-                    nuevaFilaGallina++;
-                } else if (numero    == 2) {
-                    nuevaColumnaGallina--;
-                } else if (numero == 3) {
-                    nuevaColumnaGallina++;
-                }
-                int terreno = mundo[nuevaFilaGallina][nuevaColumnaGallina];
+                        if (numero == 0) {
+                            nuevaFilaGallina--;
+                        } else if (numero == 1) {
+                            nuevaFilaGallina++;
+                        } else if (numero == 2) {
+                            nuevaColumnaGallina--;
+                        } else if (numero == 3) {
+                            nuevaColumnaGallina++;
+                        }
+                        int terreno = mundo[nuevaFilaGallina][nuevaColumnaGallina];
 
-                boolean terrenoValido = (terreno == 0 || terreno == 3 || terreno == 4);
-               
-                boolean ocupada = (nuevaFilaGallina == filaCampesino && nuevaColumnaGallina == columnaCampesino);
+                        boolean terrenoValido = (terreno == 0 || terreno == 3 || terreno == 4);
 
+                        boolean ocupada = (nuevaFilaGallina == filaCampesino
+                                && nuevaColumnaGallina == columnaCampesino);
 
-                for (int j = 0; j < posicionGallinas.length; j++) {
-                    if (j != i && !gCapturadas[j]&& posicionGallinas[j][0] == nuevaFilaGallina&& posicionGallinas[j][1] == nuevaColumnaGallina) {
-                        ocupada = true;
+                        for (int j = 0; j < posicionGallinas.length; j++) {
+                            if (j != i && !gCapturadas[j] && posicionGallinas[j][0] == nuevaFilaGallina
+                                    && posicionGallinas[j][1] == nuevaColumnaGallina) {
+                                ocupada = true;
+                            }
+                        }
+                        if (numero != 4 && terrenoValido && !ocupada) {
+                            posicionGallinas[i][0] = nuevaFilaGallina;
+                            posicionGallinas[i][1] = nuevaColumnaGallina;
+
+                            if (terreno == 4) {
+
+                                int otraFila;
+                                int otraColumna;
+
+                                if (nuevaFilaGallina == bocasTob[0][0] && nuevaColumnaGallina == bocasTob[0][1]) {
+
+                                    otraFila = bocasTob[1][0];
+                                    otraColumna = bocasTob[1][1];
+
+                                } else {
+
+                                    otraFila = bocasTob[0][0];
+                                    otraColumna = bocasTob[0][1];
+                                }
+
+                                boolean otraOcupada = (otraFila == filaCampesino && otraColumna == columnaCampesino);
+
+                                for (int j = 0; j < posicionGallinas.length; j++) {
+
+                                    if (j != i && !gCapturadas[j] && posicionGallinas[j][0] == otraFila
+                                            && posicionGallinas[j][1] == otraColumna) {
+                                        otraOcupada = true;
+                                    }
+                                }
+
+                                if (!otraOcupada) {
+                                    posicionGallinas[i][0] = otraFila;
+                                    posicionGallinas[i][1] = otraColumna;
+                                }
+                            }
+                        }
                     }
                 }
-                if (numero != 4 && terrenoValido && !ocupada) {
-                    posicionGallinas[i][0] = nuevaFilaGallina;
-                    posicionGallinas[i][1] = nuevaColumnaGallina;
-                 }
-             }
+            }
         }
-    }
-    }
 
         limpiarPantalla();
 
-            for (int fila = 0; fila < mundo.length; fila++) {
+        for (int fila = 0; fila < mundo.length; fila++) {
 
-                for (int columna = 0; columna < mundo[fila].length; columna++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
 
-                     boolean hayGallina = false;
+                boolean hayGallina = false;
 
-                        for (int i = 0; i < posicionGallinas.length; i++) {
-                            if (!gCapturadas[i] && fila == posicionGallinas[i][0] && columna == posicionGallinas[i][1]) {
-                                hayGallina = true;
-                            }
-                     }
-
-                    if (fila == filaCampesino && columna == columnaCampesino) {
-                        System.out.print("_O_");
-                    } else if (hayGallina) {
-                        System.out.print(" G ");
-                    } else {
-                        System.out.print(mosaicos[mundo[fila][columna]]);
+                for (int i = 0; i < posicionGallinas.length; i++) {
+                    if (!gCapturadas[i] && fila == posicionGallinas[i][0] && columna == posicionGallinas[i][1]) {
+                        hayGallina = true;
                     }
                 }
-                System.out.println();
-            }
 
-            if (partidaAbandonada) {
-                System.out.println("Partida abandonada.");
-            } else {
-                System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
+                if (fila == filaCampesino && columna == columnaCampesino) {
+                    System.out.print("_O_");
+                } else if (hayGallina) {
+                    System.out.print(" G ");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
             }
+            System.out.println();
+        }
 
-        sc.close();
+        if (partidaAbandonada) {
+            System.out.println("Partida abandonada.");
+        } else {
+            System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
+        }
     }
 
     // Puedo hacer método para pintar el mundo
