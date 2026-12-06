@@ -1,6 +1,10 @@
 import java.util.Scanner;
 
 public class Examen {
+
+    static final int MAX_CHINCHETAS = 5;
+    static final int NO_ENCONTRADA = -1;
+
     public static void main(String[] args) {
 
         int[][] mundo = {
@@ -54,6 +58,83 @@ public class Examen {
         int altoVista = 11;
         int anchoVista = 11;
 
+        Scanner entrada = new Scanner(System.in);
+
+        int filaMinima = altoVista / 2;
+        int filaMaxima = mundo.length - 1 - altoVista / 2;
+        int columnaMinima = anchoVista / 2;
+        int columnaMaxima = mundo[0].length - 1 - anchoVista / 2;
+
+        int[][] chinchetas = new int[MAX_CHINCHETAS][2];
+        int puestas = 0;
+        boolean activo = true;
+
+        while (activo) {
+            limpiarPantalla();
+            dibujarVista(mundo, mosaicos, filaCursor, columnaCursor, altoVista, anchoVista, chinchetas, puestas);
+            int fuera = contarFuera(chinchetas, puestas, filaCursor, columnaCursor, altoVista, anchoVista);
+            System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ") | Chinchetas: " + puestas + "/" + MAX_CHINCHETAS + " | Fuera de la vista: " + fuera);
+            System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
+            String tecla = entrada.nextLine().toLowerCase();
+
+            if (tecla.equals("q")) {
+                activo = false;
+            } else if (tecla.equals("w")) {
+                if (filaCursor - 1 >= filaMinima) {
+                    filaCursor--;
+                }
+            } else if (tecla.equals("s")) {
+                if (filaCursor + 1 <= filaMaxima) {
+                    filaCursor++;
+                }
+            } else if (tecla.equals("a")) {
+                if (columnaCursor - 1 >= columnaMinima) {
+                    columnaCursor--;
+                }
+            } else if (tecla.equals("d")) {
+                if (columnaCursor + 1 <= columnaMaxima) {
+                    columnaCursor++;
+                }
+            }
+        }
+    }
+
+    static void dibujarVista(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor, int altoVista, int anchoVista, int[][] chinchetas, int puestas) {
+        int primeraFila = filaCursor - altoVista / 2;
+        int primeraColumna = columnaCursor - anchoVista / 2;
+        for (int fila = primeraFila; fila < primeraFila + altoVista; fila++) {
+            for (int columna = primeraColumna; columna < primeraColumna + anchoVista; columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<O>");
+                } else if (buscarChincheta(chinchetas, puestas, fila, columna) != NO_ENCONTRADA) {
+                    System.out.print("(P)");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    static int buscarChincheta(int[][] chinchetas, int puestas, int fila, int columna) {
+        for (int i = 0; i < puestas; i++) {
+            if (chinchetas[i][0] == fila && chinchetas[i][1] == columna) {
+                return i;
+            }
+        }
+        return NO_ENCONTRADA;
+    }
+
+    static int contarFuera(int[][] chinchetas, int puestas, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
+        int fuera = 0;
+        for (int i = 0; i < puestas; i++) {
+            boolean filaFuera = Math.abs(chinchetas[i][0] - filaCursor) > altoVista / 2;
+            boolean columnaFuera = Math.abs(chinchetas[i][1] - columnaCursor) > anchoVista / 2;
+            if (filaFuera || columnaFuera) {
+                fuera++;
+            }
+        }
+        return fuera;
     }
 
     static void limpiarPantalla() {
