@@ -207,6 +207,23 @@ public class gallinass {
 
         limpiarPantalla();
 
+        dibujarMundo(mundo, mosaicos, posicionGallinas, gCapturadas, filaCampesino, columnaCampesino);
+
+        if (partidaAbandonada) {
+            System.out.println("Partida abandonada");
+        } else {
+            System.out.println("Has capturado todas las gallinas en " + turno + " turnos.");
+        }
+    }
+
+    static void limpiarPantalla() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
+    static void dibujarMundo(int[][] mundo, String[] mosaicos, int[][] posicionGallinas,
+            boolean[] gCapturadas, int filaCampesino, int columnaCampesino) {
+
         for (int fila = 0; fila < mundo.length; fila++) {
 
             for (int columna = 0; columna < mundo[fila].length; columna++) {
@@ -229,18 +246,6 @@ public class gallinass {
             }
             System.out.println();
         }
-
-        if (partidaAbandonada) {
-            System.out.println("Partida abandonada.");
-        } else {
-            System.out.println("Todas las gallinas capturadas en " + turno + " turnos.");
-        }
     }
 
-    // Puedo hacer método para pintar el mundo
-
-    static void limpiarPantalla() {
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-    }
 }
