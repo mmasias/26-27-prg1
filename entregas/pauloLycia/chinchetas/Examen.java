@@ -67,6 +67,7 @@ public class Examen {
 
         int[][] chinchetas = new int[MAX_CHINCHETAS][2];
         int puestas = 0;
+        int siguiente = 0;
         boolean activo = true;
 
         while (activo) {
@@ -94,6 +95,26 @@ public class Examen {
             } else if (tecla.equals("d")) {
                 if (columnaCursor + 1 <= columnaMaxima) {
                     columnaCursor++;
+                }
+            } else if (tecla.equals("p")) {
+                int posicion = buscarChincheta(chinchetas, puestas, filaCursor, columnaCursor);
+                if (posicion != NO_ENCONTRADA) {
+                    quitarChincheta(chinchetas, puestas, posicion);
+                    puestas--;
+                    siguiente = 0;
+                } else if (puestas < MAX_CHINCHETAS) {
+                    chinchetas[puestas][0] = filaCursor;
+                    chinchetas[puestas][1] = columnaCursor;
+                    puestas++;
+                }
+            } else if (tecla.equals("n")) {
+                if (puestas > 0) {
+                    if (siguiente >= puestas) {
+                        siguiente = 0;
+                    }
+                    filaCursor = chinchetas[siguiente][0];
+                    columnaCursor = chinchetas[siguiente][1];
+                    siguiente++;
                 }
             }
         }
@@ -123,6 +144,13 @@ public class Examen {
             }
         }
         return NO_ENCONTRADA;
+    }
+
+    static void quitarChincheta(int[][] chinchetas, int puestas, int posicion) {
+        for (int i = posicion; i < puestas - 1; i++) {
+            chinchetas[i][0] = chinchetas[i + 1][0];
+            chinchetas[i][1] = chinchetas[i + 1][1];
+        }
     }
 
     static int contarFuera(int[][] chinchetas, int puestas, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
