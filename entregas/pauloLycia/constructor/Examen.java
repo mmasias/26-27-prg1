@@ -44,9 +44,18 @@ public class Examen {
                 if (columnaCursor < columnas - 1) {
                     columnaCursor++;
                 }
+            } else if (tecla.equals("e")) {
+                mundo[filaCursor][columnaCursor] = material;
+            } else {
+                for (int i = 0; i < materiales.length; i++) {
+                    if (tecla.equals("" + i)) {
+                        material = i;
+                    }
+                }
             }
         }
 
+        imprimirMundo(mundo);
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor) {
@@ -76,6 +85,25 @@ public class Examen {
             }
         }
         System.out.println();
+    }
+
+    static void imprimirMundo(int[][] mundo) {
+        System.out.println("int[][] mundo = {");
+        for (int fila = 0; fila < mundo.length; fila++) {
+            System.out.print("        { ");
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                System.out.print(mundo[fila][columna]);
+                if (columna < mundo[fila].length - 1) {
+                    System.out.print(", ");
+                }
+            }
+            System.out.print(" }");
+            if (fila < mundo.length - 1) {
+                System.out.print(",");
+            }
+            System.out.println();
+        }
+        System.out.println("};");
     }
 
     static void limpiarPantalla() {
