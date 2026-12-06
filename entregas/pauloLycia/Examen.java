@@ -46,22 +46,22 @@ public class Examen {
             dibujarMundo(mundo, mosaicos, filaCampesino, columnaCampesino, gallinas);
             mostrarEstado(turno, capturadas, gallinas.length);
             System.out.print("WASD (Q para salir) > ");
-            String tecla = entrada.nextLine().toLowerCase();
+            String tecla = entrada.nextLine();
 
-            if (tecla.equals("q")) {
+            if (tecla.equalsIgnoreCase("q")) {
                 abandonada = true;
                 jugando = false;
             } else {
                 int nuevaFila = filaCampesino;
                 int nuevaColumna = columnaCampesino;
 
-                if (tecla.equals("w")) {
+                if (tecla.equalsIgnoreCase("w")) {
                     nuevaFila--;
-                } else if (tecla.equals("s")) {
+                } else if (tecla.equalsIgnoreCase("s")) {
                     nuevaFila++;
-                } else if (tecla.equals("a")) {
+                } else if (tecla.equalsIgnoreCase("a")) {
                     nuevaColumna--;
-                } else if (tecla.equals("d")) {
+                } else if (tecla.equalsIgnoreCase("d")) {
                     nuevaColumna++;
                 }
 

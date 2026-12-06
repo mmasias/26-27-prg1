@@ -24,31 +24,31 @@ public class Examen {
             System.out.println("Material: " + materiales[material]);
             mostrarConteo(mundo, materiales);
             System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
-            String tecla = entrada.nextLine().toLowerCase();
+            String tecla = entrada.nextLine();
 
-            if (tecla.equals("q")) {
+            if (tecla.equalsIgnoreCase("q")) {
                 editando = false;
-            } else if (tecla.equals("w")) {
+            } else if (tecla.equalsIgnoreCase("w")) {
                 if (filaCursor > 0) {
                     filaCursor--;
                 }
-            } else if (tecla.equals("s")) {
+            } else if (tecla.equalsIgnoreCase("s")) {
                 if (filaCursor < filas - 1) {
                     filaCursor++;
                 }
-            } else if (tecla.equals("a")) {
+            } else if (tecla.equalsIgnoreCase("a")) {
                 if (columnaCursor > 0) {
                     columnaCursor--;
                 }
-            } else if (tecla.equals("d")) {
+            } else if (tecla.equalsIgnoreCase("d")) {
                 if (columnaCursor < columnas - 1) {
                     columnaCursor++;
                 }
-            } else if (tecla.equals("e")) {
+            } else if (tecla.equalsIgnoreCase("e")) {
                 mundo[filaCursor][columnaCursor] = material;
             } else {
                 for (int i = 0; i < materiales.length; i++) {
-                    if (tecla.equals("" + i)) {
+                    if (tecla.equalsIgnoreCase("" + i)) {
                         material = i;
                     }
                 }

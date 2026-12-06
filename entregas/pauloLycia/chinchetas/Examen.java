@@ -76,27 +76,27 @@ public class Examen {
             int fuera = contarFuera(chinchetas, puestas, filaCursor, columnaCursor, altoVista, anchoVista);
             System.out.println("Posición (" + filaCursor + ", " + columnaCursor + ") | Chinchetas: " + puestas + "/" + MAX_CHINCHETAS + " | Fuera de la vista: " + fuera);
             System.out.print("WASD mover · P chincheta · N siguiente · Q salir > ");
-            String tecla = entrada.nextLine().toLowerCase();
+            String tecla = entrada.nextLine();
 
-            if (tecla.equals("q")) {
+            if (tecla.equalsIgnoreCase("q")) {
                 activo = false;
-            } else if (tecla.equals("w")) {
+            } else if (tecla.equalsIgnoreCase("w")) {
                 if (filaCursor - 1 >= filaMinima) {
                     filaCursor--;
                 }
-            } else if (tecla.equals("s")) {
+            } else if (tecla.equalsIgnoreCase("s")) {
                 if (filaCursor + 1 <= filaMaxima) {
                     filaCursor++;
                 }
-            } else if (tecla.equals("a")) {
+            } else if (tecla.equalsIgnoreCase("a")) {
                 if (columnaCursor - 1 >= columnaMinima) {
                     columnaCursor--;
                 }
-            } else if (tecla.equals("d")) {
+            } else if (tecla.equalsIgnoreCase("d")) {
                 if (columnaCursor + 1 <= columnaMaxima) {
                     columnaCursor++;
                 }
-            } else if (tecla.equals("p")) {
+            } else if (tecla.equalsIgnoreCase("p")) {
                 int posicion = buscarChincheta(chinchetas, puestas, filaCursor, columnaCursor);
                 if (posicion != NO_ENCONTRADA) {
                     quitarChincheta(chinchetas, puestas, posicion);
@@ -107,7 +107,7 @@ public class Examen {
                     chinchetas[puestas][1] = columnaCursor;
                     puestas++;
                 }
-            } else if (tecla.equals("n")) {
+            } else if (tecla.equalsIgnoreCase("n")) {
                 if (puestas > 0) {
                     if (siguiente >= puestas) {
                         siguiente = 0;
