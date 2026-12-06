@@ -12,6 +12,70 @@ public class Examen {
         int filaCursor = 7;
         int columnaCursor = 15;
 
+        Scanner entrada = new Scanner(System.in);
+
+        int[][] mundo = new int[filas][columnas];
+        int material = 1;
+        boolean editando = true;
+
+        while (editando) {
+            limpiarPantalla();
+            dibujarMundo(mundo, mosaicos, filaCursor, columnaCursor);
+            System.out.println("Material: " + materiales[material]);
+            mostrarConteo(mundo, materiales);
+            System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+            String tecla = entrada.nextLine().toLowerCase();
+
+            if (tecla.equals("q")) {
+                editando = false;
+            } else if (tecla.equals("w")) {
+                if (filaCursor > 0) {
+                    filaCursor--;
+                }
+            } else if (tecla.equals("s")) {
+                if (filaCursor < filas - 1) {
+                    filaCursor++;
+                }
+            } else if (tecla.equals("a")) {
+                if (columnaCursor > 0) {
+                    columnaCursor--;
+                }
+            } else if (tecla.equals("d")) {
+                if (columnaCursor < columnas - 1) {
+                    columnaCursor++;
+                }
+            }
+        }
+
+    }
+
+    static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor) {
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                if (fila == filaCursor && columna == columnaCursor) {
+                    System.out.print("<O>");
+                } else {
+                    System.out.print(mosaicos[mundo[fila][columna]]);
+                }
+            }
+            System.out.println();
+        }
+    }
+
+    static void mostrarConteo(int[][] mundo, String[] materiales) {
+        int[] cantidades = new int[materiales.length];
+        for (int fila = 0; fila < mundo.length; fila++) {
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+                cantidades[mundo[fila][columna]]++;
+            }
+        }
+        for (int i = 0; i < materiales.length; i++) {
+            System.out.print(materiales[i] + ": " + cantidades[i]);
+            if (i < materiales.length - 1) {
+                System.out.print(" | ");
+            }
+        }
+        System.out.println();
     }
 
     static void limpiarPantalla() {
