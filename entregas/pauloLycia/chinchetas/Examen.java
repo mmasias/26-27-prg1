@@ -156,8 +156,8 @@ public class Examen {
     static int contarFuera(int[][] chinchetas, int puestas, int filaCursor, int columnaCursor, int altoVista, int anchoVista) {
         int fuera = 0;
         for (int i = 0; i < puestas; i++) {
-            boolean filaFuera = Math.abs(chinchetas[i][0] - filaCursor) > altoVista / 2;
-            boolean columnaFuera = Math.abs(chinchetas[i][1] - columnaCursor) > anchoVista / 2;
+            boolean filaFuera = chinchetas[i][0] < filaCursor - altoVista / 2 || chinchetas[i][0] > filaCursor + altoVista / 2;
+            boolean columnaFuera = chinchetas[i][1] < columnaCursor - anchoVista / 2 || chinchetas[i][1] > columnaCursor + anchoVista / 2;
             if (filaFuera || columnaFuera) {
                 fuera++;
             }
