@@ -9,6 +9,9 @@ public class Constructor {
 
         int filaCursor = 7;
         int ColumnaCursor = 15;
+
+        int[][]  mundo = new int[filas][columnas];
+        int materialElegido = 1;
     }
 
     static void limpiarPantalla() {
