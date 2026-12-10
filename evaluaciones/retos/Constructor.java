@@ -40,6 +40,8 @@ public class Constructor {
             materialElegido = 2;
         } else if (tecla.equals("3")) {
             materialElegido = 3;
+        } else if (tecla.equalsIgnoreCase("e")) {
+            mundo[filaCursor][columnaCursor] = materialElegido;
         }
         } while (!tecla.equalsIgnoreCase("q"));
 
