@@ -1,7 +1,7 @@
 
 public class Constructor {
     public static void main(String[] args) {
-        String[] mosaico = { " . ", "[#]", "~~~", "^Y^" };
+        String[] mosaicos = { " . ", "[#]", "~~~", "^Y^" };
         String[] materiales = { "suelo", "pared", "agua", "arbol"};
 
         int filas = 15;
@@ -12,7 +12,18 @@ public class Constructor {
 
         int[][]  mundo = new int[filas][columnas];
         int materialElegido = 1;
+
+        dibujarMundo(mundo, mosaicos);
     }
+
+    static void dibujarMundo(int[][] mundo, String[] mosaicos) {
+    for (int f = 0; f < mundo.length; f++) {
+        for (int c = 0; c < mundo[f].length; c++) {
+            System.out.print(mosaicos[mundo[f][c]]);
+        }
+        System.out.println();
+    }
+}
 
     static void limpiarPantalla() {
         System.out.println("\033[H\033[2J");
