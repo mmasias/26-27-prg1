@@ -9,7 +9,7 @@ public class Constructor {
         int columnas = 30;
 
         int filaCursor = 7;
-        int ColumnaCursor = 15;
+        int columnaCursor = 15;
 
         int[][]  mundo = new int[filas][columnas];
         int materialElegido = 1;
@@ -19,9 +19,10 @@ public class Constructor {
 
         do {
             limpiarPantalla();
-            dibujarMundo(mundo, mosaicos);
+            dibujarMundo(mundo, mosaicos, filaCursor, columnaCursor);
+            mostrarEstado(mundo, materiales, materialElegido);
 
-            SSystem.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+            System.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
             tecla = teclado.nextLine().trim();
 
             if (tecla.equalsIgnoreCase("w")) {
@@ -61,6 +62,24 @@ public class Constructor {
         System.out.println();
     }
 }
+
+    static int contarMaterial(int[][] mundo, int material) {
+    int total = 0;
+    for (int f = 0; f < mundo.length; f++) {
+        for (int c = 0; c < mundo[f].length; c++) {
+            if (mundo[f][c] == material) total++;
+        }
+    }
+    return total;
+}
+
+    static void mostrarEstado(int[][] mundo, String[] materiales, int materialElegido) {
+        System.out.println("Material: " + materiales[materialElegido]);
+        System.out.println("suelo: " + contarMaterial(mundo, 0)
+                + " | pared: " + contarMaterial(mundo, 1)
+                + " | agua: " + contarMaterial(mundo, 2)
+                + " | árbol: " + contarMaterial(mundo, 3));
+    }
 
     static void limpiarPantalla() {
         System.out.println("\033[H\033[2J");
