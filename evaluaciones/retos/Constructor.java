@@ -23,16 +23,30 @@ public class Constructor {
 
             SSystem.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
             tecla = teclado.nextLine().trim();
+
+            if (tecla.equalsIgnoreCase("w")) {
+            if (filaCursor > 0) filaCursor--;
+        } else if (tecla.equalsIgnoreCase("s")) {
+            if (filaCursor < filas - 1) filaCursor++;
+        } else if (tecla.equalsIgnoreCase("a")) {
+            if (columnaCursor > 0) columnaCursor--;
+        } else if (tecla.equalsIgnoreCase("d")) {
+            if (columnaCursor < columnas - 1) columnaCursor++;
+        }
         } while (!tecla.equalsIgnoreCase("q"));
 
         teclado.close();
 
     }
 
-    static void dibujarMundo(int[][] mundo, String[] mosaicos) {
+    static void dibujarMundo(int[][] mundo, String[] mosaicos, int filaCursor, int columnaCursor) {
     for (int f = 0; f < mundo.length; f++) {
         for (int c = 0; c < mundo[f].length; c++) {
-            System.out.print(mosaicos[mundo[f][c]]);
+            if (f == filaCursor && c == columnaCursor) {
+                System.out.print("<O>");
+            } else {
+                System.out.print(mosaicos[mundo[f][c]]);
+            }
         }
         System.out.println();
     }
