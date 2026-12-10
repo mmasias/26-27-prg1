@@ -54,16 +54,21 @@ public class chinchetas {
         int altoVista = 11;
         int anchoVista = 11;
 
-        for (int fila =0; fila<=11;fila++){
-            for (int columna =0; columna<=11;columna++){
+        String cursor ="<O>";
+        String chincheta ="(P)";
+
+
+        for (int fila =0; fila<=altoVista;fila++){
+            for (int columna =0; columna<=anchoVista;columna++){
                 if (fila==filaCursor && columna==columnaCursor){
-                    System.out.print(" X ");
+                    System.out.print(cursor);
                 } else {
                     System.out.print(mosaicos[mundo[fila][columna]]);
                 }
             }
             System.out.println();
         }
+
 
 
     }
