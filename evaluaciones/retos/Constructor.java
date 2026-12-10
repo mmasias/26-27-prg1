@@ -32,6 +32,14 @@ public class Constructor {
             if (columnaCursor > 0) columnaCursor--;
         } else if (tecla.equalsIgnoreCase("d")) {
             if (columnaCursor < columnas - 1) columnaCursor++;
+        } else if (tecla.equals("0")) {
+            materialElegido = 0;
+        } else if (tecla.equals("1")) {
+            materialElegido = 1;
+        } else if (tecla.equals("2")) {
+            materialElegido = 2;
+        } else if (tecla.equals("3")) {
+            materialElegido = 3;
         }
         } while (!tecla.equalsIgnoreCase("q"));
 
