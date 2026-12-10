@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 public class Constructor {
     public static void main(String[] args) {
@@ -13,7 +14,19 @@ public class Constructor {
         int[][]  mundo = new int[filas][columnas];
         int materialElegido = 1;
 
-        dibujarMundo(mundo, mosaicos);
+        Scanner teclado = new Scanner(System.in);
+        String tecla;
+
+        do {
+            limpiarPantalla();
+            dibujarMundo(mundo, mosaicos);
+
+            SSystem.out.print("WASD mover · 0-3 material · E poner · Q salir > ");
+            tecla = teclado.nextLine().trim();
+        } while (!tecla.equalsIgnoreCase("q"));
+
+        teclado.close();
+
     }
 
     static void dibujarMundo(int[][] mundo, String[] mosaicos) {
