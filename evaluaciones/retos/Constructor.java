@@ -46,6 +46,7 @@ public class Constructor {
         }
         } while (!tecla.equalsIgnoreCase("q"));
 
+        escribirMundo(mundo);
         teclado.close();
 
     }
@@ -80,6 +81,21 @@ public class Constructor {
                 + " | agua: " + contarMaterial(mundo, 2)
                 + " | árbol: " + contarMaterial(mundo, 3));
     }
+
+    static void escribirMundo(int[][] mundo) {
+    System.out.println("int[][] mundo = {");
+    for (int f = 0; f < mundo.length; f++) {
+        System.out.print("        { ");
+        for (int c = 0; c < mundo[f].length; c++) {
+            System.out.print(mundo[f][c]);
+            if (c < mundo[f].length - 1) System.out.print(", ");
+        }
+        System.out.print(" }");
+        if (f < mundo.length - 1) System.out.print(",");
+        System.out.println();
+    }
+    System.out.println("};");
+}
 
     static void limpiarPantalla() {
         System.out.println("\033[H\033[2J");
