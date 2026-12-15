@@ -26,6 +26,8 @@ public class ejercicioFinal{
             "A) Isla  B) Ciudad  C) Mundo  D) Territorio",
             "A) Carreras  B) Battle Royale  C) Simulación  D) Deportes"
         };
+        int aciertos = 0;
+
          String[] respuestasCorrectas = {
             "A", "B", "A", "C", "A",
             "B", "B", "B", "A", "B"
@@ -38,6 +40,9 @@ public class ejercicioFinal{
 
             System.out.print("Tu respuesta: ");
             respuestasUsuario[i] = scanner.nextLine();
+            if (respuestasUsuario[i] == respuestasCorrectas[i]) {
+                aciertos++;
+            }
         }
     }
 }
