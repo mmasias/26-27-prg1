@@ -1,4 +1,4 @@
-import java.util.Scanner
+import java.util.Scanner;
 public class ejercicioFinal{
     public static void main (String[] args){
         Scanner scanner = new Scanner(System.in);
@@ -41,7 +41,7 @@ public class ejercicioFinal{
             System.out.print("Tu respuesta: ");
             respuestasUsuario[i] = scanner.nextLine();
             if (respuestasUsuario[i].equals(respuestasCorrectas[i])) {
-                aciertos++;
+                aciertos = aciertos + 1;
             }
         }
         System.out.println("Número de aciertos: " + aciertos + " de " + preguntas.length);
