@@ -32,6 +32,7 @@ public class ClaseJava {
 
         int[] respuestasCorrectas = { 3, 4, 2, 3, 1, 4, 2, 1, 3, 4 };
         int[] respuestas = new int[preguntas.length];
+        int aciertos = 0;
 
         System.out.println("CUESTIONARIO DE MINECRAFT");
         System.out.println("=========================");
@@ -48,6 +49,20 @@ public class ClaseJava {
             respuestas[i] = scanner.nextInt();
             System.out.println("- - - - - - - - - - - - -");
         }
+
+        System.out.println("RESULTADOS");
+        System.out.println("=========================");
+
+        for (int i = 0; i < preguntas.length; i++) {
+            if (respuestas[i] == respuestasCorrectas[i]) {
+                System.out.println("Pregunta " + (i + 1) + ": Bien!!");
+                aciertos++;
+            } else {
+                System.out.println("Pregunta " + (i + 1) + ": Mal, era la " + respuestasCorrectas[i]);
+            }
+        }
+
+        System.out.println("Aciertos: " + aciertos + " de " + preguntas.length);
 
         scanner.close();
     }
