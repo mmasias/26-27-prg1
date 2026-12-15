@@ -41,7 +41,7 @@ public class ejercicioFinal {
 
         for (int numeroDePregunta = 0; numeroDePregunta < preguntas.length; numeroDePregunta++) {
 
-            enseñarPregunta ( numeroDePregunta + 1, + preguntas [numeroDePregunta], opcionesPosibles [numeroDePregunta] ):
+            enseñarPregunta ( numeroDePregunta + 1,  preguntas [numeroDePregunta], opcionesPosibles [numeroDePregunta] );
             
             System.out.print("Elije el numero de tu respuesta: ");
             int respuestasUsuario = scanner.nextInt();
@@ -64,7 +64,7 @@ public class ejercicioFinal {
         System.out.println();
 
 
-        for (int opcion = 0; j < opcionesPregunta.length; j++) {
+        for (int opcion = 0; opcion < opcionesPosibles.length; opcion++) {
             System.out.println(opcionesPosibles[opcion]);
         }
         System.out.println();
