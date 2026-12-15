@@ -26,5 +26,9 @@ public class ejercicioFinal{
             "A) Isla  B) Ciudad  C) Mundo  D) Territorio",
             "A) Carreras  B) Battle Royale  C) Simulación  D) Deportes"
         };
+         String[] respuestasCorrectas = {
+            "A", "B", "A", "C", "A",
+            "B", "B", "B", "A", "B"
+        };
     }
 }
