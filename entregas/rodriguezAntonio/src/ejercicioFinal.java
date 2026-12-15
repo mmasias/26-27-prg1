@@ -36,10 +36,10 @@ public class ejercicioFinal {
         };
 
         int aciertos = aplicarFormulario(preguntas, respuestas, respuestasCorrectas, sc);
-        System.out.println("Número de aciertos: " + aciertos);
-        sc.close();
+        mostrarResultado(aciertos, preguntas.length);
 
-        
+
+
 
     }
 
@@ -51,13 +51,14 @@ public class ejercicioFinal {
                 System.out.println(respuestas[i][j]);
             }
             System.out.print("Respuesta: ");
-            String respuesta = sc.next();
+            String respuesta = verificarSiRespuestaValida(sc);
             if (respuesta.equalsIgnoreCase(respuestasCorrectas[i])) {
                 aciertos++;
             }
         }
         return aciertos;
     }
+
     public static String verificarSiRespuestaValida(Scanner sc) {
         String entrada;
         do {
@@ -77,4 +78,13 @@ public class ejercicioFinal {
 
         return entrada;
     }
+
+    public static void mostrarResultado(int aciertos, int total) {
+        System.out.println("\n===============================");
+        System.out.println("FORMULARIO FINALIZADO");
+        System.out.println("Respuestas correctas: " + aciertos + " de " + total);
+        System.out.println("===============================");
+    }
+
 }
+
