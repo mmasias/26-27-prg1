@@ -18,10 +18,27 @@ public class Examen {
         String[] preguntas = seleccionarPreguntas(bancoPreguntas, limite);
         String[][] opciones = seleccionarOpciones(bancoOpciones, limite);
         String[] respuestasCorrectas = seleccionarPreguntas(bancoRespuestas, limite);
+        String[] respuestasUsuario = new String[preguntas.length];
 
-        mostrarPregunta(0, preguntas, opciones);
-        String respuesta = leerRespuesta(scanner, incisosValidos);
+        int i = 0;
+        while (i < preguntas.length) {
+            mostrarPregunta(i, preguntas, opciones);
+            respuestasUsuario[i] = leerRespuesta(scanner, incisosValidos);
+            evaluarRespuesta(respuestasUsuario[i], respuestasCorrectas[i]);
+            i++;
+        }
+
         scanner.close();
+        System.exit(0);
+    }
+
+    public static void evaluarRespuesta(String respuestaUsuario, String respuestaCorrecta) {
+        if (respuestaUsuario.equals(respuestaCorrecta)) {
+            System.out.println("Correcta");
+        } else {
+            System.out.println("Incorrecta");
+        }
+        System.out.println();
     }
 
     public static String leerRespuesta(Scanner scanner, String[] incisosValidos) {
