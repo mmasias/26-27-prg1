@@ -40,9 +40,10 @@ public class ejercicioFinal{
 
             System.out.print("Tu respuesta: ");
             respuestasUsuario[i] = scanner.nextLine();
-            if (respuestasUsuario[i] == respuestasCorrectas[i]) {
+            if (respuestasUsuario[i].equals(respuestasCorrectas[i])) {
                 aciertos++;
             }
         }
+        System.out.println("Número de aciertos: " + aciertos + " de " + preguntas.length);
     }
 }
