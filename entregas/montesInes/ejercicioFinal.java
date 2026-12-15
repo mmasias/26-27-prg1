@@ -21,7 +21,7 @@ public class ejercicioFinal {
             
         };
 
-        String [] posiblesRespuestas ={
+        String [][] opcionesPosibles ={
 
             {"1) Marte", "2) Júpiter", "3) Saturno", "4) Neptuno"},
             {"1) Venus", "2) Tierra", "3) Mercurio", "4) Marte"},
@@ -34,7 +34,41 @@ public class ejercicioFinal {
             {"1) 7", "2) 8", "3) 9", "4) 10"},
             {"1) Eclipse lunar", "2) Lluvia de estrellas", "3) Eclipse solar", "4) Aurora boreal"}
 
-        }
-   
+        };
+
+        int [] respuestasCorrectas= {2, 3, 2, 4, 1, 3, 3, 2, 2, 3};
+        int aciertos =0;
+
+        for (int numeroDePregunta = 0; numeroDePregunta < preguntas.length; numeroDePregunta++) {
+
+            enseñarPregunta ( numeroDePregunta + 1, + preguntas [numeroDePregunta], opcionesPosibles [numeroDePregunta] ):
+            
+            System.out.print("Elije el numero de tu respuesta: ");
+            int respuestasUsuario = scanner.nextInt();
+
+
+            if (respuestasUsuario == respuestasCorrectas[numeroDePregunta]) {
+                aciertos++;
+            }
+        };
+
+        System.out.println("Examen finalizado. Has acertado " + aciertos + " de " + preguntas.length + " preguntas.");
     }
+
+    public static void enseñarPregunta(int numero, String preguntas, String[] opcionesPosibles) {
+       
+        System.out.println("Pregunta " + numero);
+
+        System.out.println(preguntas);
+
+        System.out.println();
+
+
+        for (int opcion = 0; j < opcionesPregunta.length; j++) {
+            System.out.println(opcionesPosibles[opcion]);
+        }
+        System.out.println();
+
+    }
+
 }
