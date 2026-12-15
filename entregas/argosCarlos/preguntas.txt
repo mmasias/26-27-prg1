@@ -1,0 +1,10 @@
+¿Qué tipo de dato almacena números enteros?;String;int;boolean;double;2
+¿Qué instrucción muestra texto por pantalla?;Scanner;System.in;System.out.println;int;3
+¿Qué símbolo se utiliza para sumar?;+;-;*;/;1
+¿Qué estructura permite repetir instrucciones?;if;else;Scanner;for;4
+¿Qué palabra declara una constante?;static;final;int;void;2
+¿Qué estructura permite tomar decisiones?;if;for;Scanner;array;1
+¿Qué método permite obtener datos del teclado?;println;main;nextInt;static;3
+¿Cómo se declara un array de enteros?;int array;;int[] numeros;;array int;;numeros int;;2
+¿Qué estructura se ejecuta al menos una vez?;for;if;while;do-while;4
+¿Qué posición ocupa el primer elemento de un array?;1;-1;0;2;3
