@@ -34,7 +34,37 @@ public class ejercicioFinal {
 
     public static void main(String[] args) {
         System.out.println("===CUESTIONARIO===");
+        Cuestionario app = new Cuestionario();
+        app.menu();
+    }
 
+        void menu() {
+        String opcion;
+        do {
+            System.out.println("\n=== MENÚ ===");
+            System.out.println("1. Agregar   (escribe: agregar)");
+            System.out.println("2. Ver       (escribe: ver)");
+            System.out.println("3. Eliminar  (escribe: eliminar)");
+            System.out.println("4. Resolver  (escribe: resolver)");
+            System.out.println("5. Salir     (escribe: salir)");
+            System.out.print("Elige una opción: ");
+            opcion = sc.nextLine().trim();
+
+            if (opcion.equalsIgnoreCase("1") || opcion.equalsIgnoreCase("agregar")) {
+                agregarPregunta();
+            } else if (opcion.equalsIgnoreCase("2") || opcion.equalsIgnoreCase("ver")) {
+                verPreguntas();
+            } else if (opcion.equalsIgnoreCase("3") || opcion.equalsIgnoreCase("eliminar")) {
+                eliminarPregunta();
+            } else if (opcion.equalsIgnoreCase("4") || opcion.equalsIgnoreCase("resolver")) {
+                resolver();
+            } else if (opcion.equalsIgnoreCase("5") || opcion.equalsIgnoreCase("salir")) {
+                System.out.println("¡Hasta luego!");
+            } else {
+                System.out.println("Opción no válida, intenta de nuevo.");
+            }
+        } while (!(opcion.equalsIgnoreCase("5") || opcion.equalsIgnoreCase("salir")));
+        sc.close();
     }
 
         void agregarPregunta() {
