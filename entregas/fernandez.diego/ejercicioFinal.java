@@ -30,5 +30,14 @@ public class ejercicioFinal{
             "A", "B", "A", "C", "A",
             "B", "B", "B", "A", "B"
         };
+        String[] respuestasUsuario = new String[preguntas.length];
+        for (int i = 0; i < preguntas.length; i++) {
+
+            System.out.println("\n" + preguntas[i]);
+            System.out.println(opciones[i]);
+
+            System.out.print("Tu respuesta: ");
+            respuestasUsuario[i] = scanner.nextLine();
+        }
     }
 }
