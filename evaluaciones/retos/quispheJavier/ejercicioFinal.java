@@ -9,7 +9,7 @@ public class ejercicioFinal {
     int totalPreguntas = 0;
     Scanner sc = new Scanner(System.in);
 
-    String class Pregunta {
+    static class Pregunta {
         String enunciado;
         String[] opciones;
         int correcta;
