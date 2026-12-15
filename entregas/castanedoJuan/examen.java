@@ -17,3 +17,17 @@ public class examen {
             "¿Cuál es el elemento químico cuyo símbolo es Au?",
             "¿En qué país se encuentra la Torre de Pisa?"
         };    
+
+        
+        String[][] respuestas = {
+            {"A) Sídney", "B) Melbourne", "C) Canberra", "D) Brisbane"},
+            {"A) Asia", "B) África", "C) Europa", "D) América"},
+            {"A) Picasso", "B) Van Gogh", "C) Miguel Ángel", "D) Leonardo da Vinci"},
+            {"A) Saturno", "B) Júpiter", "C) Neptuno", "D) Marte"},
+            {"A) 1965", "B) 1972", "C) 1969", "D) 1959"},
+            {"A) Atlántico", "B) Índico", "C) Ártico", "D) Pacífico"},
+            {"A) Federico García Lorca", "B) Miguel de Cervantes", "C) Lope de Vega", "D) Quevedo"},
+            {"A) Cinco", "B) Siete", "C) Seis", "D) Ocho"},
+            {"A) Plata", "B) Oro", "C) Hierro", "D) Cobre"},
+            {"A) Grecia", "B) Francia", "C) Italia", "D) Portugal"}
+        };
