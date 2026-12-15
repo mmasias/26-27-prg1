@@ -1,5 +1,9 @@
+import java.util.Scanner;
+
 public class ClaseJava {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
         String[] preguntas = {
                 "¿Qué mob explota cuando se te acerca?",
                 "¿Con qué pico se puede picar obsidiana?",
@@ -27,6 +31,7 @@ public class ClaseJava {
         };
 
         int[] respuestasCorrectas = { 3, 4, 2, 3, 1, 4, 2, 1, 3, 4 };
+        int[] respuestas = new int[preguntas.length];
 
         System.out.println("CUESTIONARIO DE MINECRAFT");
         System.out.println("=========================");
@@ -38,7 +43,12 @@ public class ClaseJava {
             for (int j = 0; j < opciones[i].length; j++) {
                 System.out.println((j + 1) + ") " + opciones[i][j]);
             }
+
+            System.out.print("Elija la respuesta: ");
+            respuestas[i] = scanner.nextInt();
             System.out.println("- - - - - - - - - - - - -");
         }
+
+        scanner.close();
     }
 }
