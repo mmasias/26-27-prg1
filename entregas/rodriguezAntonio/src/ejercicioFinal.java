@@ -35,7 +35,19 @@ public class ejercicioFinal {
             "D", "A", "B", "A", "A", "B", "B", "B", "A", "A"
         };
 
-        
+        int aciertos = aplicarFormulario(preguntas, respuestas, respuestasCorrectas, sc);
+        System.out.println("Número de aciertos: " + aciertos);
+        sc.close();
 
     }
+
+    public static int aplicarFormulario(String[] preguntas, String[][] respuestas, String[] respuestasCorrectas, Scanner sc) {
+        int aciertos = 0;
+        for (int i = 0; i < preguntas.length; i++) {
+            System.out.println(preguntas[i]);
+            for (int j = 0; j < respuestas[i].length; j++) {
+                System.out.println(respuestas[i][j]);
+            }
+            System.out.print("Respuesta: ");
+            String respuesta = 
 }
