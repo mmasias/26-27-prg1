@@ -30,5 +30,15 @@ public class ClaseJava {
 
         System.out.println("CUESTIONARIO DE MINECRAFT");
         System.out.println("=========================");
+
+        for (int i = 0; i < preguntas.length; i++) {
+            System.out.println("PREGUNTA " + (i + 1));
+            System.out.println(preguntas[i]);
+
+            for (int j = 0; j < opciones[i].length; j++) {
+                System.out.println((j + 1) + ") " + opciones[i][j]);
+            }
+            System.out.println("- - - - - - - - - - - - -")
+        }
     }
 }
