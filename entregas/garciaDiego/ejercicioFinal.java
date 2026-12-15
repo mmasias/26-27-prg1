@@ -5,7 +5,6 @@ public class ejercicioFinal {
     static final int POSICION_ENUNCIADO = 0;
     static final int PRIMERA_OPCION = 1;
     static final int INICIO_NUMERACION = 1;
-    static final int RESPUESTA_NO_NUMERICA = 0;
     static final double NOTA_MAXIMA = 10;
     public static void main(String[] args) {
         int aciertos = 0;
@@ -42,34 +41,26 @@ public class ejercicioFinal {
         }
     }
 
-    static int pedirRespuesta(String[] pregunta) {
-        int respuesta;
-        boolean respuestaValida;
-        do {
-            System.out.print("Elija la respuesta: ");
-            respuesta = leerNumero();
-            respuestaValida = respuesta >= PRIMERA_OPCION && respuesta < pregunta.length;
-            if (!respuestaValida) {
-                System.out.println("Respuesta no válida.");
-            }
-        } while (!respuestaValida);
-        return respuesta;
-    }
-
     static final Scanner scanner = new Scanner(System.in);
-
-    static int leerNumero() {
-        try {
-            return Integer.parseInt(scanner.next());
-        } catch (NumberFormatException textoNoNumerico) {
-            return RESPUESTA_NO_NUMERICA;
+    
+    static int pedirRespuesta(String[] pregunta) {
+        System.out.print("Elija la respuesta: ");
+        while (true) {
+            if (scanner.hasNextInt()) {
+                int respuesta = scanner.nextInt();
+                if (respuesta >= PRIMERA_OPCION && respuesta < pregunta.length) {
+                    return respuesta;
+                }
+            } else {
+                scanner.next();
+            }
+            System.out.print("Respuesta no válida, elija uno de los números de las opciones: ");
         }
     }
 
     static void mostrarCalificacion(int aciertos) {
         double nota = NOTA_MAXIMA * aciertos / PREGUNTAS.length;
         System.out.println("\nHa terminado de responder el test.");
-        System.out.println("Aciertos: " + aciertos + " de " + PREGUNTAS.length);
-        System.out.printf("Calificación: %.1f sobre %.0f%n", nota, NOTA_MAXIMA);
+        System.out.printf("Aciertos: %d de %d. Calificación: %.2f sobre %.0f%n", aciertos, PREGUNTAS.length, nota, NOTA_MAXIMA);
     }
 }
