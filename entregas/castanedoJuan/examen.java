@@ -39,3 +39,33 @@ public class examen {
 
         int aciertos = 0;
         String respuesta;
+
+                for (int i = 0; i < 10; i++) {
+
+            System.out.println("\nPregunta " + (i + 1));
+            System.out.println(preguntas[i]);
+
+            for (int j = 0; j < 4; j++) {
+                System.out.println(respuestas[i][j]);
+            }
+
+            System.out.print("Introduce tu respuesta: ");
+            respuesta = sc.nextLine().toUpperCase();
+
+            if (respuesta.equals(soluciones[i])) {
+                System.out.println("Correcto");
+                aciertos++;
+            } else {
+                System.out.println("Incorrecto");
+                System.out.println("La respuesta correcta era: " + soluciones[i]);
+            }
+        }
+
+        System.out.println("\nRESULTADOS FINALES");
+        System.out.println("Aciertos: " + aciertos);
+        System.out.println("Fallos: " + (10 - aciertos));
+        System.out.println("Nota final: " + aciertos + "/10");
+
+        sc.close();
+    }
+}
