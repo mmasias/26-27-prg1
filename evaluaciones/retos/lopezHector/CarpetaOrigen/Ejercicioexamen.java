@@ -32,24 +32,38 @@ public class Ejercicioexamen {
             {"1) Gema del Poder", "2) Gema del Tiempo", "3) Gema de la Mente", "4) Gema del Espacio"}
         };
 
-        String[] respuestas = {"2", "1", "1", "3", "3", "4", "2", "1", "2", "3"};
+        String[] respuestasCorrectas = {"2", "1", "1", "3", "3", "34", "2", "1", "2", "3"};
 
         for (int numPregunta = 0; numPregunta < preguntas.length; numPregunta++) {
-            System.out.println("\n" + (numPregunta + 1) + ". " + preguntas[numPregunta]);
+            mostrarPregunta(numPregunta + 1, preguntas[numPregunta], opciones[numPregunta]);
+            String respuestaUsuario = leerRespuesta(scanner);
 
-            for (int numRespuesta = 0; numRespuesta < opciones[numPregunta].length; numRespuesta++) {
-                System.out.println(opciones[numPregunta][numRespuesta]);
-            }
-
-            System.out.print("Tu respuesta (si hay varias, juntas y en orden, ej: 12): ");
-            String respuesta = scanner.nextLine();
-
-            if (respuesta.equals(respuestas[numPregunta])) {
+            if (comprobarRespuesta(respuestaUsuario, respuestasCorrectas[numPregunta])) {
                 acertadas++;
             }
         }
 
         System.out.println("\nResultado: " + acertadas + "/" + preguntas.length);
         scanner.close();
+    }
+
+    public static void mostrarPregunta(int numero, String pregunta, String[] opcionesPregunta) {
+        System.out.println("\n" + numero + ". " + pregunta);
+
+        for (int numOpcion = 0; numOpcion < opcionesPregunta.length; numOpcion++) {
+            System.out.println(opcionesPregunta[numOpcion]);
+        }
+    }
+
+    public static String leerRespuesta(Scanner scanner) {
+        System.out.print("Tu respuesta : ");
+        return scanner.nextLine();
+    }
+
+    public static boolean comprobarRespuesta(String respuestaUsuario, String respuestaCorrecta) {
+        if (respuestaUsuario.equals(respuestaCorrecta)) {
+            return true;
+        }
+        return false;
     }
 }
