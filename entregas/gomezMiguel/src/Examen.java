@@ -28,8 +28,30 @@ public class Examen {
             i++;
         }
 
+        int buenas = contarBuenas(respuestasUsuario, respuestasCorrectas);
+        int malas = preguntas.length - buenas;
+        mostrarResultados(buenas, malas);
+
         scanner.close();
         System.exit(0);
+    }
+
+    public static int contarBuenas(String[] respuestasUsuario, String[] respuestasCorrectas) {
+        int buenas = 0;
+        int i = 0;
+        while (i < respuestasUsuario.length) {
+            if (respuestasUsuario[i].equals(respuestasCorrectas[i])) {
+                buenas++;
+            }
+            i++;
+        }
+        return buenas;
+    }
+
+    public static void mostrarResultados(int buenas, int malas) {
+        System.out.println("Resultados del examen:");
+        System.out.println("Respuestas buenas: " + buenas);
+        System.out.println("Respuestas malas: " + malas);
     }
 
     public static void evaluarRespuesta(String respuestaUsuario, String respuestaCorrecta) {
