@@ -18,7 +18,7 @@ public class examen {
             "¿En qué país se encuentra la Torre de Pisa?"
         };    
 
-        
+
         String[][] respuestas = {
             {"A) Sídney", "B) Melbourne", "C) Canberra", "D) Brisbane"},
             {"A) Asia", "B) África", "C) Europa", "D) América"},
@@ -31,3 +31,11 @@ public class examen {
             {"A) Plata", "B) Oro", "C) Hierro", "D) Cobre"},
             {"A) Grecia", "B) Francia", "C) Italia", "D) Portugal"}
         };
+
+        String[] soluciones = {
+            "C", "B", "D", "B", "C",
+            "D", "B", "C", "B", "C"
+        };
+
+        int aciertos = 0;
+        String respuesta;
