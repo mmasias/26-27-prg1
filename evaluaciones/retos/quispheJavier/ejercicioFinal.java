@@ -36,4 +36,17 @@ public class ejercicioFinal {
         System.out.println("===CUESTIONARIO===");
 
     }
+
+    String leerTexto(String mensaje) {
+        while(true) {
+            System.out.print(mensaje);
+            try {
+                int n = Integer.parseInt(sc.nextLine().trim());
+                if (n >= min && n <= max) return n;
+            } catch (NumberFormatException e) {
+
+            }
+            System.out.println("Opcion no valida, intenta de nuevo");
+        }
+    }
 }
