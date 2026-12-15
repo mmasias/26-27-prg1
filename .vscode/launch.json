@@ -6,9 +6,16 @@
     "configurations": [
         {
             "type": "java",
+            "name": "examen",
+            "request": "launch",
+            "mainClass": "examen",
+            "projectName": "26-27-prg1_9e24ed27"
+        },
+        {
+            "type": "java",
             "request": "launch",
             "name": "Debug Intento",
-            "mainClass": "Intento",
+            "mainClass": "IntentoMundo",
             "console": "integratedTerminal"
         }
     ]
