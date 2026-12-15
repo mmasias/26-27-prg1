@@ -12,7 +12,47 @@ public class Examen {
         String[] bancoPreguntas = obtenerBancoPreguntas();
         String[][] bancoOpciones = obtenerBancoOpciones();
         String[] bancoRespuestas = obtenerBancoRespuestas();
+
+        int limite = ajustarCantidad(cantidadPreguntas, bancoPreguntas.length);
+        String[] preguntas = seleccionarPreguntas(bancoPreguntas, limite);
+        String[][] opciones = seleccionarOpciones(bancoOpciones, limite);
+        String[] respuestasCorrectas = seleccionarPreguntas(bancoRespuestas, limite);
+
         scanner.close();
+    }
+
+    public static int ajustarCantidad(int solicitada, int disponible) {
+        if (solicitada > disponible) {
+            return disponible;
+        } else if (solicitada <= 0) {
+            return 1;
+        } else {
+            return solicitada;
+        }
+    }
+
+    public static String[] seleccionarPreguntas(String[] origen, int cantidad) {
+        String[] seleccion = new String[cantidad];
+        int i = 0;
+        while (i < cantidad) {
+            seleccion[i] = origen[i];
+            i++;
+        }
+        return seleccion;
+    }
+
+    public static String[][] seleccionarOpciones(String[][] origen, int cantidad) {
+        String[][] seleccion = new String[cantidad][4];
+        int i = 0;
+        while (i < cantidad) {
+            int j = 0;
+            while (j < 4) {
+                seleccion[i][j] = origen[i][j];
+                j++;
+            }
+            i++;
+        }
+        return seleccion;
     }
 
     public static String[] obtenerBancoPreguntas() {
@@ -57,4 +97,5 @@ public class Examen {
         };
         return respuestas;
     }
+}
 }
