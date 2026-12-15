@@ -4,6 +4,9 @@ public class ClaseJava {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        final int ACIERTOS_NETHERITA = 10;
+        final int ACIERTOS_DIAMANTE = 5;
+
         String[] preguntas = {
                 "¿Qué mob explota cuando se te acerca?",
                 "¿Con qué pico se puede picar obsidiana?",
@@ -63,6 +66,14 @@ public class ClaseJava {
         }
 
         System.out.println("Aciertos: " + aciertos + " de " + preguntas.length);
+
+        if (aciertos >= ACIERTOS_NETHERITA) {
+            System.out.println("Nivel netherita!!!");
+        } else if (aciertos >= ACIERTOS_DIAMANTE) {
+            System.out.println("Nivel diamante!!");
+        } else {
+            System.out.println("Nivel madera, toca jugar mas");
+        }
 
         scanner.close();
     }
