@@ -49,5 +49,11 @@ public class ejercicioFinal {
                 System.out.println(respuestas[i][j]);
             }
             System.out.print("Respuesta: ");
-            String respuesta = 
+            String respuesta = sc.next();
+            if (respuesta.equalsIgnoreCase(respuestasCorrectas[i])) {
+                aciertos++;
+            }
+        }
+        return aciertos;
+    }
 }
