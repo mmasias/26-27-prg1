@@ -12,6 +12,7 @@ public class Examen {
         String[] bancoPreguntas = obtenerBancoPreguntas();
         String[][] bancoOpciones = obtenerBancoOpciones();
         String[] bancoRespuestas = obtenerBancoRespuestas();
+        String[] incisosValidos = {"a", "b", "c", "d"};
 
         int limite = ajustarCantidad(cantidadPreguntas, bancoPreguntas.length);
         String[] preguntas = seleccionarPreguntas(bancoPreguntas, limite);
@@ -19,7 +20,33 @@ public class Examen {
         String[] respuestasCorrectas = seleccionarPreguntas(bancoRespuestas, limite);
 
         mostrarPregunta(0, preguntas, opciones);
+        String respuesta = leerRespuesta(scanner, incisosValidos);
         scanner.close();
+    }
+
+    public static String leerRespuesta(Scanner scanner, String[] incisosValidos) {
+        String respuesta;
+        boolean esValida;
+        do {
+            System.out.print("Elija la respuesta: ");
+            respuesta = scanner.nextLine().trim().toLowerCase();
+            esValida = validarInciso(respuesta, incisosValidos);
+            if (!esValida) {
+                System.out.println("Inciso no válido. Ingrese a, b, c o d.");
+            }
+        } while (!esValida);
+        return respuesta;
+    }
+
+    public static boolean validarInciso(String respuesta, String[] incisosValidos) {
+        int i = 0;
+        while (i < incisosValidos.length) {
+            if (respuesta.equals(incisosValidos[i])) {
+                return true;
+            }
+            i++;
+        }
+        return false;
     }
 
     public static void mostrarPregunta(int indice, String[] preguntas, String[][] opciones) {
