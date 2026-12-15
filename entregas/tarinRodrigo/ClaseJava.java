@@ -38,7 +38,7 @@ public class ClaseJava {
             for (int j = 0; j < opciones[i].length; j++) {
                 System.out.println((j + 1) + ") " + opciones[i][j]);
             }
-            System.out.println("- - - - - - - - - - - - -")
+            System.out.println("- - - - - - - - - - - - -");
         }
     }
 }
