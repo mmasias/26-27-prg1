@@ -1,6 +1,6 @@
-# Programación I
+# Programación I - Rama de entregas
 
-Repo de materiales y proyectos de la asignatura **PRG I** del [Grado de Ingeniería Informática](https://www.uneatlantico.es/escuela-politecnica-superior/estudios-grado-oficial-en-ingenieria-informatica) la [Universidad Europea del Atlántico](https://www.uneatlantico.es).
+Esta rama es la rama de partida desde la cual deberá trabajar las entregas.
 
 ## Curso *[26][27]*
 
