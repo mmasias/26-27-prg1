@@ -57,7 +57,7 @@ public class ejercicioFinal {
 
         preguntas[totalPreguntas] = new Pregunta(enunciado, opciones, correcta - 1);
         totalPreguntas++;
-        System.out.println("✔ Pregunta agregada.");
+        System.out.println("Pregunta agregada.");
     }
 
     void verPreguntas() {
@@ -71,6 +71,22 @@ public class ejercicioFinal {
             preguntas[i].mostrar();
             System.out.println("   Correcta: " + preguntas[i].getTextoCorrecta());
         }
+    }
+
+        void eliminarPregunta() {
+        if (totalPreguntas == 0) {
+            System.out.println("\nNo hay preguntas para eliminar.");
+            return;
+        }
+        verPreguntas();
+        int n = leerEntero("Número de la pregunta a eliminar: ", 1, totalPreguntas);
+
+        for (int i = n - 1; i < totalPreguntas - 1; i++) {
+            preguntas[i] = preguntas[i + 1];
+        }
+        totalPreguntas--;
+        preguntas[totalPreguntas] = null;
+        System.out.println("Pregunta eliminada.");
     }
 
     String leerTexto(String mensaje) {
