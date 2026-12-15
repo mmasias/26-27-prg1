@@ -43,5 +43,10 @@ public class ejercicioFinal {
             {"1. Switch", "2. Xbox", "3. PlayStation", "4. Mega Drive"},
             {"1. Oxigeno", "2. Nitrogeno", "3. Dioxido de carbono", "4. Helio"}
         };
+        int[] respuestasCorrectas = {3, 1, 1, 3, 2, 1, 1, 1, 3, 1, 1, 3, 2, 1, 1, 3};
+        int[] indices = new int[preguntas.length];
+        
+
+        
 
         
