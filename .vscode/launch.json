@@ -14,8 +14,13 @@
         {
             "type": "java",
             "request": "launch",
+<<<<<<< HEAD
             "name": "Debug Intento",
             "mainClass": "IntentoMundo",
+=======
+            "name": "Java (archivo actual)",
+            "mainClass": "${file}",
+>>>>>>> d0f0c52f25d6c0efa22acf4add2108054a3b0875
             "console": "integratedTerminal"
         }
     ]
