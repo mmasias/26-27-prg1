@@ -50,4 +50,4 @@ public class Formulario {
 
         System.out.println("\nPuntaje final: " + puntaje + "/" + preguntas.length);
     }
-}x
+}
