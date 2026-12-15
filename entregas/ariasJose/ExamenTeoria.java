@@ -4,7 +4,7 @@ class ExamenTeoria {
         Scanner scanner = new Scanner(System.in);
 
 
-        String[] preguntas = {"¿Quién no aparece en Doomsday?", "¿Voy a aprobar programación 1?"};
+        String[] preguntas = {"1. ¿Quién no aparece en Doomsday?", "2. ¿Voy a aprobar programación 1?"};
         String[][] respuestas = {
             {"1. Tony Stark", "2. Peter Parker", "3. Stan Lee", "4. Mi mamá"},
             {"1. Sí", "2. No", "No sé", "Por favor"}
@@ -18,9 +18,24 @@ class ExamenTeoria {
         boolean estaEnExamen = true;
 
         do {
-            for (int pregunta=0 ; pregunta < preguntas.length ; pregunta++) {
-                System.out.println(preguntas[pregunta]);
-            }
+            hacerPregunta(preguntas, respuestas, scanner);
         } while (estaEnExamen == true);
     }
+
+    static void hacerPregunta(String[] preguntas, String[][] respuestas, Scanner scanner) {
+        for (int pregunta=0 ; pregunta < preguntas.length ; pregunta++) {
+            System.out.println(preguntas[pregunta]);
+            for (int respuesta=0 ; respuesta < respuestas[pregunta].length ; respuesta++) {
+                System.out.println(respuestas[pregunta][respuesta]);
+            } 
+            int eleccionUsuario = preguntarRespuesta(scanner);
+            System.out.println(eleccionUsuario);
+        }
+    }
+
+    static int preguntarRespuesta(Scanner scanner) {
+        int eleccionUsuario = scanner.nextInt();
+        return eleccionUsuario;
+    }
+    
 }
