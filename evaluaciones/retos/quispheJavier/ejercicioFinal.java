@@ -1,9 +1,9 @@
 import java.util.Scanner;
 
 public class ejercicioFinal {
-    FINAL int MAX_OPCIONES = 4;
-    FINAL int MIN_OPCIONES = 2;
-    FINAL int MAX_PREGUNTAS = 50;
+    static final int MAX_OPCIONES = 4;
+    static final int MIN_OPCIONES = 2;
+    static final int MAX_PREGUNTAS = 50;
 
     Preguta[] preguntas = new Pregunta[MAX_PREGUNTAS];
     int totalPreguntas = 0;
