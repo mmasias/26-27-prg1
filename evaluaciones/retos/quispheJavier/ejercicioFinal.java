@@ -37,6 +37,42 @@ public class ejercicioFinal {
 
     }
 
+        void agregarPregunta() {
+        if (totalPreguntas == MAX_PREGUNTAS) {
+            System.out.println("\nSe alcanzó el máximo de " + MAX_PREGUNTAS + " preguntas.");
+            return;
+        }
+
+        System.out.println("\n--- Nueva pregunta ---");
+        String enunciado = leerTexto("Enunciado: ");
+        int cantidad = leerEntero("¿Cuántas opciones tendrá? (" + MIN_OPCIONES
+                + "-" + MAX_OPCIONES + "): ", MIN_OPCIONES, MAX_OPCIONES);
+
+        String[] opciones = new String[cantidad];
+        for (int i = 0; i < cantidad; i++) {
+            opciones[i] = leerTexto("Opción " + (i + 1) + ": ");
+        }
+
+        int correcta = leerEntero("¿Cuál es la opción correcta? (1-" + cantidad + "): ", 1, cantidad);
+
+        preguntas[totalPreguntas] = new Pregunta(enunciado, opciones, correcta - 1);
+        totalPreguntas++;
+        System.out.println("✔ Pregunta agregada.");
+    }
+
+    void verPreguntas() {
+        if (totalPreguntas == 0) {
+            System.out.println("\nNo hay preguntas todavía.");
+            return;
+        }
+        System.out.println("\n--- Preguntas ---");
+        for (int i = 0; i < totalPreguntas; i++) {
+            System.out.print((i + 1) + ". ");
+            preguntas[i].mostrar();
+            System.out.println("   Correcta: " + preguntas[i].getTextoCorrecta());
+        }
+    }
+
     String leerTexto(String mensaje) {
         while(true) {
             System.out.print(mensaje);
