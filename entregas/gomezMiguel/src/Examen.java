@@ -18,7 +18,20 @@ public class Examen {
         String[][] opciones = seleccionarOpciones(bancoOpciones, limite);
         String[] respuestasCorrectas = seleccionarPreguntas(bancoRespuestas, limite);
 
+        mostrarPregunta(0, preguntas, opciones);
         scanner.close();
+    }
+
+    public static void mostrarPregunta(int indice, String[] preguntas, String[][] opciones) {
+        System.out.println("Pregunta " + (indice + 1));
+        System.out.println(preguntas[indice]);
+        System.out.println();
+        int j = 0;
+        while (j < opciones[indice].length) {
+            System.out.println(opciones[indice][j]);
+            j++;
+        }
+        System.out.println();
     }
 
     public static int ajustarCantidad(int solicitada, int disponible) {
@@ -42,11 +55,12 @@ public class Examen {
     }
 
     public static String[][] seleccionarOpciones(String[][] origen, int cantidad) {
-        String[][] seleccion = new String[cantidad][4];
+        int columnas = origen[0].length;
+        String[][] seleccion = new String[cantidad][columnas];
         int i = 0;
         while (i < cantidad) {
             int j = 0;
-            while (j < 4) {
+            while (j < columnas) {
                 seleccion[i][j] = origen[i][j];
                 j++;
             }
@@ -97,5 +111,4 @@ public class Examen {
         };
         return respuestas;
     }
-}
 }
