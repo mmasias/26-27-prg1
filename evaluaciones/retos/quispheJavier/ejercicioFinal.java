@@ -89,6 +89,36 @@ public class ejercicioFinal {
         System.out.println("Pregunta eliminada.");
     }
 
+        void resolver() {
+        if (totalPreguntas == 0) {
+            System.out.println("\nPrimero debes agregar al menos una pregunta.");
+            return;
+        }
+
+        System.out.println("\n=== CUESTIONARIO ===\n");
+        int aciertos = 0;
+
+        for (int i = 0; i < totalPreguntas; i++) {
+            Pregunta p = preguntas[i];
+            System.out.print((i + 1) + ". ");
+            p.mostrar();
+
+            int eleccion = leerEntero("Tu respuesta (1-" + p.getCantidadOpciones() + "): ",
+                    1, p.getCantidadOpciones());
+
+            if (p.esCorrecta(eleccion - 1)) {
+                System.out.println("¡Correcto!\n");
+                aciertos++;
+            } else {
+                System.out.println("Incorrecto. La respuesta correcta era: "
+                        + p.getTextoCorrecta() + "\n");
+            }
+        }
+
+        System.out.println("=== RESULTADO ===");
+        System.out.println("Aciertos: " + aciertos + " de " + totalPreguntas);
+    }
+
     String leerTexto(String mensaje) {
         while(true) {
             System.out.print(mensaje);
