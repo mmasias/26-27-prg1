@@ -54,28 +54,44 @@ public class EjercicioFinal {
         System.out.println("Pregunta " + (pregunta + 1));
         System.out.println(PREGUNTAS[pregunta]);
 
-        for (int opcion = 0; opcion < 4; opcion++) {
+        for (int opcion = 0; opcion < OPCIONES[pregunta].length; opcion++) {
             System.out.println((opcion + 1) + ") " + OPCIONES[pregunta][opcion]);
         }
     }
 
     static String pedirRespuesta(Scanner teclado) {
-        String respuesta;
+        System.out.print("Tu respuesta: ");
+        String respuesta = teclado.nextLine();
 
-        do {
-            System.out.print("Tu respuesta (1-4): ");
+        while (!esOpcionValida(respuesta)) {
+            System.out.println("Opción no válida. Escribe 1, 2, 3 o 4.");
+            System.out.print("Tu respuesta: ");
             respuesta = teclado.nextLine();
-        } while (!esOpcionValida(respuesta));
+        }
 
         return respuesta;
     }
 
     static boolean esOpcionValida(String respuesta) {
-        return respuesta.equals("1") || respuesta.equals("2") || respuesta.equals("3") || respuesta.equals("4");
+        return respuesta.equals("1") || respuesta.equals("2")
+                || respuesta.equals("3") || respuesta.equals("4");
+    }
+
+    static double calcularNota(int aciertos) {
+        return aciertos * 10.0 / PREGUNTAS.length;
     }
 
     static void mostrarResultado(int aciertos) {
+        double nota = calcularNota(aciertos);
+
         System.out.println();
-        System.out.println("Has acertado " + aciertos + " de " + PREGUNTAS.length + " preguntas.");
+        System.out.println("Aciertos: " + aciertos + " de " + PREGUNTAS.length);
+        System.out.println("Nota: " + nota + " / 10");
+
+        if (nota >= 5) {
+            System.out.println("Aprobado");
+        } else {
+            System.out.println("Suspenso");
+        }
     }
 }
