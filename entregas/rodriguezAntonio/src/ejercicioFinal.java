@@ -38,19 +38,17 @@ public class ejercicioFinal {
         String[] respuestasUsuario = new String[preguntas.length];
         int aciertos = aplicarFormulario(preguntas, respuestas, respuestasCorrectas, respuestasUsuario, sc);
         mostrarResultado(aciertos, preguntas.length, preguntas, respuestas, respuestasCorrectas, respuestasUsuario);
-
-
-
-
     }
 
     public static int aplicarFormulario(String[] preguntas, String[][] respuestas, String[] respuestasCorrectas, String[] respuestasUsuario, Scanner sc) {
         int aciertos = 0;
         for (int i = 0; i < preguntas.length; i++) {
+            System.out.println();
             System.out.println(preguntas[i]);
             for (int j = 0; j < respuestas[i].length; j++) {
                 System.out.println(respuestas[i][j]);
             }
+            System.out.println();
             System.out.print("Respuesta: ");
             String respuesta = verificarSiRespuestaValida(sc);
             respuestasUsuario[i] = respuesta;
@@ -82,19 +80,22 @@ public class ejercicioFinal {
     }
 
     public static void mostrarResultado(int aciertos, int total, String[] preguntas, String[][] respuestas,
-            String[] respuestasCorrectas, String[] respuestasUsuario) {
+        String[] respuestasCorrectas, String[] respuestasUsuario) {
+        System.out.println();
         System.out.println("===============================");
         System.out.println("FORMULARIO FINALIZADO");
         System.out.println("Respuestas correctas: " + aciertos + " de " + total);
-        System.out.println("Respuestas incorrectas: " + (total - aciertos));
         System.out.println("===============================");
+        System.out.println();
 
         if (aciertos < preguntas.length) {
+            System.out.println("Respuestas incorrectas: " + (total - aciertos));
             System.out.println("DETALLE DE ERRORES:");
             for (int i = 0; i < preguntas.length; i++) {
                 if (!respuestasUsuario[i].equalsIgnoreCase(respuestasCorrectas[i])) {
                     System.out.println("- " + preguntas[i]);
                     System.out.println("  Tu respuesta: " + respuestasUsuario[i]);
+                    System.out.println("  Respuesta correcta: " + respuestasCorrectas[i]);
                 }
             }
         } else {
