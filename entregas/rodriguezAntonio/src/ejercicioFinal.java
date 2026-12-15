@@ -39,6 +39,8 @@ public class ejercicioFinal {
         System.out.println("Número de aciertos: " + aciertos);
         sc.close();
 
+        
+
     }
 
     public static int aplicarFormulario(String[] preguntas, String[][] respuestas, String[] respuestasCorrectas, Scanner sc) {
@@ -55,5 +57,24 @@ public class ejercicioFinal {
             }
         }
         return aciertos;
+    }
+    public static String verificarSiRespuestaValida(Scanner sc) {
+        String entrada;
+        do {
+            System.out.print("Tu respuesta (A, B, C o D): ");
+            entrada = sc.next();
+
+            if (!entrada.equalsIgnoreCase("A")
+                    && !entrada.equalsIgnoreCase("B")
+                    && !entrada.equalsIgnoreCase("C")
+                    && !entrada.equalsIgnoreCase("D")) {
+                System.out.println("Opción no válida. Intenta de nuevo.");
+            }
+        } while (!entrada.equalsIgnoreCase("A")
+                && !entrada.equalsIgnoreCase("B")
+                && !entrada.equalsIgnoreCase("C")
+                && !entrada.equalsIgnoreCase("D"));
+
+        return entrada;
     }
 }
