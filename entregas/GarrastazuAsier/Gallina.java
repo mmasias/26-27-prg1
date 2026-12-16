@@ -171,5 +171,37 @@ public class Gallina {
         }
     }
 
+    static boolean puedePasarGallina(int fila, int columna) {
+
+    if (fila < 0 || fila >= mundo.length ||
+        columna < 0 || columna >= mundo[0].length) {
+
+        return false;
+    }
+    int terreno = mundo[fila][columna];
+    return terreno == 0 || terreno == 3 || terreno == 4;
+    }
+
+    
+    static boolean ocupadaPorCampesino(int fila, int columna) {
+    return fila == filaCampesino &&
+        columna == columnaCampesino;
+    }
+
+
+    static boolean ocupadaPorOtraGallina(int fila, int columna, int indice) {
+    for (int i = 0; i < gallinas.length; i++) {
+
+        if (i != indice &&
+            gallinas[i][0] == fila &&
+            gallinas[i][1] == columna) {
+
+            return true;
+        }
+    }
+
+    return false;
+    }
+
 
 }
