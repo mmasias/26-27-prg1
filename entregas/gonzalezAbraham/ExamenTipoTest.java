@@ -53,6 +53,8 @@ public class ExamenTipoTest {
         } else {
             System.out.println("Suspenso");
         }
+
+        mostrarFallos(preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
     }
 
     static int contarAciertos(int[] respuestasDelUsuario, int[] respuestasCorrectas) {
@@ -63,6 +65,20 @@ public class ExamenTipoTest {
             }
         }
         return aciertos;
+    }
+
+    static void mostrarFallos(String[] preguntas, String[][] opciones, int[] respuestasDelUsuario,
+            int[] respuestasCorrectas) {
+        for (int pregunta = 0; pregunta < preguntas.length; pregunta++) {
+            int respondida = respuestasDelUsuario[pregunta];
+            int correcta = respuestasCorrectas[pregunta];
+            if (respondida != correcta) {
+                System.out.println();
+                System.out.println("Fallo en la pregunta " + (pregunta + 1) + ": " + preguntas[pregunta]);
+                System.out.println("  Su respuesta: " + opciones[pregunta][respondida - 1]);
+                System.out.println("  Correcta:     " + opciones[pregunta][correcta - 1]);
+            }
+        }
     }
 
     static void mostrarPregunta(int pregunta, String enunciado, String[] opciones) {
