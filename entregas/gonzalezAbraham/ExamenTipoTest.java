@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class ExamenTipoTest {
     public static void main(String[] args) {
 
@@ -27,9 +29,29 @@ public class ExamenTipoTest {
                 { "Da el último elemento", "Da 0", "El programa falla", "Da el primero" }
         };
 
+        int[] respuestasCorrectas = { 2, 1, 3, 3, 4, 1, 3, 2, 4, 3 };
+
+        Scanner entrada = new Scanner(System.in);
+        int[] respuestasDelUsuario = new int[preguntas.length];
+
         for (int pregunta = 0; pregunta < preguntas.length; pregunta++) {
             mostrarPregunta(pregunta, preguntas[pregunta], opciones[pregunta]);
+            respuestasDelUsuario[pregunta] = pedirRespuesta(entrada, opciones[pregunta].length);
         }
+
+        int aciertos = contarAciertos(respuestasDelUsuario, respuestasCorrectas);
+        System.out.println();
+        System.out.println("Aciertos: " + aciertos + "/" + preguntas.length);
+    }
+
+    static int contarAciertos(int[] respuestasDelUsuario, int[] respuestasCorrectas) {
+        int aciertos = 0;
+        for (int pregunta = 0; pregunta < respuestasCorrectas.length; pregunta++) {
+            if (respuestasDelUsuario[pregunta] == respuestasCorrectas[pregunta]) {
+                aciertos++;
+            }
+        }
+        return aciertos;
     }
 
     static void mostrarPregunta(int pregunta, String enunciado, String[] opciones) {
@@ -38,5 +60,25 @@ public class ExamenTipoTest {
         for (int opcion = 0; opcion < opciones.length; opcion++) {
             System.out.println("  " + (opcion + 1) + ") " + opciones[opcion]);
         }
+    }
+
+    static int pedirRespuesta(Scanner entrada, int numeroDeOpciones) {
+        String respuesta;
+        boolean esValida;
+        do {
+            System.out.print("Respuesta (1-" + numeroDeOpciones + ") > ");
+            respuesta = entrada.nextLine().trim();
+            esValida = esOpcionValida(respuesta, numeroDeOpciones);
+            if (!esValida) {
+                System.out.println("Escriba un número entre 1 y " + numeroDeOpciones);
+            }
+        } while (!esValida);
+        return respuesta.charAt(0) - '0';
+    }
+
+    static boolean esOpcionValida(String respuesta, int numeroDeOpciones) {
+        return respuesta.length() == 1
+                && respuesta.charAt(0) >= '1'
+                && respuesta.charAt(0) <= '0' + numeroDeOpciones;
     }
 }
