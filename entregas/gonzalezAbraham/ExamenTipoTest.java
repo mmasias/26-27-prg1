@@ -56,17 +56,28 @@ public class ExamenTipoTest {
 
     static void mostrarResultado(int aciertos, int numeroDePreguntas) {
         final double NOTA_MAXIMA = 10;
-        final double NOTA_APROBADO = 5;
 
         double nota = aciertos * NOTA_MAXIMA / numeroDePreguntas;
         System.out.println();
         System.out.println("Aciertos: " + aciertos + "/" + numeroDePreguntas);
         System.out.println("Nota: " + nota);
-        if (nota >= NOTA_APROBADO) {
-            System.out.println("Aprobado");
-        } else {
-            System.out.println("Suspenso");
+        System.out.println("Calificación: " + calificar(nota));
+    }
+
+    static String calificar(double nota) {
+        final double NOTA_APROBADO = 5;
+        final double NOTA_NOTABLE = 7;
+        final double NOTA_SOBRESALIENTE = 9;
+
+        String calificacion = "Suspenso";
+        if (nota >= NOTA_SOBRESALIENTE) {
+            calificacion = "Sobresaliente";
+        } else if (nota >= NOTA_NOTABLE) {
+            calificacion = "Notable";
+        } else if (nota >= NOTA_APROBADO) {
+            calificacion = "Aprobado";
         }
+        return calificacion;
     }
 
     static void mostrarFallos(String[] preguntas, String[][] opciones, int[] respuestasDelUsuario,
