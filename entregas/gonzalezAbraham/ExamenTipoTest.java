@@ -33,15 +33,31 @@ public class ExamenTipoTest {
 
         Scanner entrada = new Scanner(System.in);
         int[] respuestasDelUsuario = new int[preguntas.length];
+        int[] orden = barajarPreguntas(preguntas.length);
 
-        for (int pregunta = 0; pregunta < preguntas.length; pregunta++) {
-            mostrarPregunta(pregunta, preguntas[pregunta], opciones[pregunta]);
+        for (int posicion = 0; posicion < orden.length; posicion++) {
+            int pregunta = orden[posicion];
+            mostrarPregunta(posicion, preguntas[pregunta], opciones[pregunta]);
             respuestasDelUsuario[pregunta] = pedirRespuesta(entrada, opciones[pregunta].length);
         }
 
         int aciertos = contarAciertos(respuestasDelUsuario, respuestasCorrectas);
         mostrarResultado(aciertos, preguntas.length);
-        mostrarFallos(preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
+        mostrarFallos(orden, preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
+    }
+
+    static int[] barajarPreguntas(int numeroDePreguntas) {
+        int[] orden = new int[numeroDePreguntas];
+        for (int posicion = 0; posicion < orden.length; posicion++) {
+            orden[posicion] = posicion;
+        }
+        for (int posicion = orden.length - 1; posicion > 0; posicion--) {
+            int elegida = (int) (Math.random() * (posicion + 1));
+            int preguntaGuardada = orden[posicion];
+            orden[posicion] = orden[elegida];
+            orden[elegida] = preguntaGuardada;
+        }
+        return orden;
     }
 
     static int contarAciertos(int[] respuestasDelUsuario, int[] respuestasCorrectas) {
@@ -80,23 +96,24 @@ public class ExamenTipoTest {
         return calificacion;
     }
 
-    static void mostrarFallos(String[] preguntas, String[][] opciones, int[] respuestasDelUsuario,
+    static void mostrarFallos(int[] orden, String[] preguntas, String[][] opciones, int[] respuestasDelUsuario,
             int[] respuestasCorrectas) {
-        for (int pregunta = 0; pregunta < preguntas.length; pregunta++) {
+        for (int posicion = 0; posicion < orden.length; posicion++) {
+            int pregunta = orden[posicion];
             int respondida = respuestasDelUsuario[pregunta];
             int correcta = respuestasCorrectas[pregunta];
             if (respondida != correcta) {
                 System.out.println();
-                System.out.println("Fallo en la pregunta " + (pregunta + 1) + ": " + preguntas[pregunta]);
+                System.out.println("Fallo en la pregunta " + (posicion + 1) + ": " + preguntas[pregunta]);
                 System.out.println("  Su respuesta: " + opciones[pregunta][respondida - 1]);
                 System.out.println("  Correcta:     " + opciones[pregunta][correcta - 1]);
             }
         }
     }
 
-    static void mostrarPregunta(int pregunta, String enunciado, String[] opciones) {
+    static void mostrarPregunta(int posicion, String enunciado, String[] opciones) {
         System.out.println();
-        System.out.println("Pregunta " + (pregunta + 1) + ": " + enunciado);
+        System.out.println("Pregunta " + (posicion + 1) + ": " + enunciado);
         for (int opcion = 0; opcion < opciones.length; opcion++) {
             System.out.println("  " + (opcion + 1) + ") " + opciones[opcion]);
         }
