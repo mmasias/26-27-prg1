@@ -32,6 +32,8 @@ public class ExamenTipoTest {
         int[] respuestasCorrectas = { 2, 1, 3, 3, 4, 1, 3, 2, 4, 3 };
 
         Scanner entrada = new Scanner(System.in);
+        mostrarBienvenida(preguntas.length);
+
         do {
             int[] respuestasDelUsuario = new int[preguntas.length];
             int[] orden = barajarPreguntas(preguntas.length);
@@ -46,6 +48,13 @@ public class ExamenTipoTest {
             mostrarResultado(aciertos, preguntas.length);
             mostrarFallos(orden, preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
         } while (quiereRepetir(entrada));
+    }
+
+    static void mostrarBienvenida(int numeroDePreguntas) {
+        System.out.println("EXAMEN TIPO TEST DE PROGRAMACIÓN I");
+        System.out.println("==================================");
+        System.out.println("Son " + numeroDePreguntas + " preguntas con una sola respuesta correcta.");
+        System.out.println("Escriba el número de la opción y pulse Enter.");
     }
 
     static int[] barajarPreguntas(int numeroDePreguntas) {
