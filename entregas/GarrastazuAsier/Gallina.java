@@ -33,5 +33,16 @@ public class Gallina {
 
     System.out.println("Turno " + turno +
             " | Gallinas capturadas: " + capturadas + "/5");
-}
+    }
+
+    static boolean hayGallina(int fila, int columna) {
+
+    for (int i = 0; i < gallinas.length; i++) {
+        if (gallinas[i][0] == fila &&
+            gallinas[i][1] == columna) {
+            return true;
+        }
+    }
+    return false;
+    }
 }
