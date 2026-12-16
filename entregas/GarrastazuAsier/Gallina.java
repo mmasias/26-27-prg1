@@ -67,6 +67,47 @@ public class Gallina {
         case 4:
             System.out.print("(U)");
             break;
+        }
     }
-}
+
+    static boolean puedePasarCampesino(int fila, int columna) {
+    int terreno = mundo[fila][columna];
+    return terreno == 0 || terreno == 4;
+    }
+
+    
+    static void moverCampesino(char tecla) {
+
+    int nuevaFila = filaCampesino;
+    int nuevaColumna = columnaCampesino;
+
+    switch (Character.toUpperCase(tecla)) {
+
+        case 'W':
+            nuevaFila--;
+            break;
+
+        case 'S':
+            nuevaFila++;
+            break;
+
+        case 'A':
+            nuevaColumna--;
+            break;
+
+        case 'D':
+            nuevaColumna++;
+            break;
+    }
+
+    if (puedePasarCampesino(nuevaFila, nuevaColumna)) {
+
+        filaCampesino = nuevaFila;
+        columnaCampesino = nuevaColumna;
+
+        capturarGallina();
+        }
+    }
+
+
 }
