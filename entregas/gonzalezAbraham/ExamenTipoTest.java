@@ -3,9 +3,6 @@ import java.util.Scanner;
 public class ExamenTipoTest {
     public static void main(String[] args) {
 
-        final double NOTA_MAXIMA = 10;
-        final double NOTA_APROBADO = 5;
-
         String[] preguntas = {
                 "¿Qué devuelve 5 / 2 si los dos números son int?",
                 "¿Cuál es el índice del primer elemento de un array?",
@@ -43,17 +40,7 @@ public class ExamenTipoTest {
         }
 
         int aciertos = contarAciertos(respuestasDelUsuario, respuestasCorrectas);
-        System.out.println();
-        System.out.println("Aciertos: " + aciertos + "/" + preguntas.length);
-
-        double nota = aciertos * NOTA_MAXIMA / preguntas.length;
-        System.out.println("Nota: " + nota);
-        if (nota >= NOTA_APROBADO) {
-            System.out.println("Aprobado");
-        } else {
-            System.out.println("Suspenso");
-        }
-
+        mostrarResultado(aciertos, preguntas.length);
         mostrarFallos(preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
     }
 
@@ -65,6 +52,21 @@ public class ExamenTipoTest {
             }
         }
         return aciertos;
+    }
+
+    static void mostrarResultado(int aciertos, int numeroDePreguntas) {
+        final double NOTA_MAXIMA = 10;
+        final double NOTA_APROBADO = 5;
+
+        double nota = aciertos * NOTA_MAXIMA / numeroDePreguntas;
+        System.out.println();
+        System.out.println("Aciertos: " + aciertos + "/" + numeroDePreguntas);
+        System.out.println("Nota: " + nota);
+        if (nota >= NOTA_APROBADO) {
+            System.out.println("Aprobado");
+        } else {
+            System.out.println("Suspenso");
+        }
     }
 
     static void mostrarFallos(String[] preguntas, String[][] opciones, int[] respuestasDelUsuario,
