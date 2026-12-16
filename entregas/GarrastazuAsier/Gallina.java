@@ -182,7 +182,7 @@ public class Gallina {
     return terreno == 0 || terreno == 3 || terreno == 4;
     }
 
-    
+
     static boolean ocupadaPorCampesino(int fila, int columna) {
     return fila == filaCampesino &&
         columna == columnaCampesino;
@@ -201,6 +201,41 @@ public class Gallina {
     }
 
     return false;
+    }
+
+    static int[] buscarOtraBoca(int filaActual, int columnaActual) {
+    for (int fila = 0; fila < mundo.length; fila++) {
+
+        for (int columna = 0; columna < mundo[fila].length; columna++) {
+
+            if (mundo[fila][columna] == 4 &&
+                (fila != filaActual || columna != columnaActual)) {
+
+                return new int[]{fila, columna};
+            }
+        }
+    }
+    return null;
+    }
+
+    static void usarTobogan(int indice) {
+    int fila = gallinas[indice][0];
+    int columna = gallinas[indice][1];
+
+    if (mundo[fila][columna] == 4) {
+
+        int[] otraBoca = buscarOtraBoca(fila, columna);
+
+        int otraFila = otraBoca[0];
+        int otraColumna = otraBoca[1];
+
+        if (!ocupadaPorCampesino(otraFila, otraColumna)
+                && !ocupadaPorOtraGallina(otraFila, otraColumna, indice)) {
+
+            gallinas[indice][0] = otraFila;
+            gallinas[indice][1] = otraColumna;
+        }
+    }
     }
 
 
