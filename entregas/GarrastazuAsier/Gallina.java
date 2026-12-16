@@ -109,5 +109,67 @@ public class Gallina {
         }
     }
 
+    static void capturarGallina() {
+
+    for (int i = 0; i < gallinas.length; i++) {
+
+        if (gallinas[i][0] == filaCampesino &&
+            gallinas[i][1] == columnaCampesino) {
+
+            gallinas[i][0] = -1;
+            gallinas[i][1] = -1;
+
+            capturadas++;
+            }
+        }
+    }
+
+    static void moverGallinas() {
+
+    for (int i = 0; i < gallinas.length; i++) {
+
+        if (gallinas[i][0] == -1) {
+            continue;
+        }
+
+        int nuevaFila = gallinas[i][0];
+        int nuevaColumna = gallinas[i][1];
+
+        int movimiento = (int) (Math.random() * 5);
+
+        switch (movimiento) {
+
+            case 0:
+                nuevaFila--;
+                break;
+
+            case 1:
+                nuevaFila++;
+                break;
+
+            case 2:
+                nuevaColumna--;
+                break;
+
+            case 3:
+                nuevaColumna++;
+                break;
+
+            case 4:
+                break;
+        }
+
+        if (puedePasarGallina(nuevaFila, nuevaColumna)
+                && !ocupadaPorCampesino(nuevaFila, nuevaColumna)
+                && !ocupadaPorOtraGallina(nuevaFila, nuevaColumna, i)) {
+
+            gallinas[i][0] = nuevaFila;
+            gallinas[i][1] = nuevaColumna;
+
+            usarTobogan(i);
+            }
+        }
+    }
+
 
 }
