@@ -45,4 +45,28 @@ public class Gallina {
     }
     return false;
     }
+
+    static void dibujarTerreno(int terreno) {
+    switch (terreno) {
+        case 0:
+            System.out.print(" . ");
+            break;
+
+        case 1:
+            System.out.print("[#]");
+            break;
+
+        case 2:
+            System.out.print("^Y^");
+            break;
+
+        case 3:
+            System.out.print("~~~");
+            break;
+
+        case 4:
+            System.out.print("(U)");
+            break;
+    }
+}
 }
