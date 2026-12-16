@@ -2,9 +2,36 @@ public class Gallina {
 
     static int filaCampesino;
     static int columnaCampesino;
-
     static int[][] gallinas;
-
     static int capturadas = 0;
     static int turno = 0;
+    static int[][] mundo = new int[14][22];
+
+    
+    static void dibujarMundo() {
+    for (int fila = 0; fila < mundo.length; fila++) {
+
+        for (int columna = 0; columna < mundo[fila].length; columna++) {
+
+            if (fila == filaCampesino &&
+                columna == columnaCampesino) {
+
+                System.out.print("_O_");
+
+            } else if (hayGallina(fila, columna)) {
+
+                System.out.print(" G ");
+
+            } else {
+
+                dibujarTerreno(mundo[fila][columna]);
+            }
+        }
+
+        System.out.println();
+    }
+
+    System.out.println("Turno " + turno +
+            " | Gallinas capturadas: " + capturadas + "/5");
+}
 }
