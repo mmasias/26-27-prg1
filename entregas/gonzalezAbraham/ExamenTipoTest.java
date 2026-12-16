@@ -32,18 +32,20 @@ public class ExamenTipoTest {
         int[] respuestasCorrectas = { 2, 1, 3, 3, 4, 1, 3, 2, 4, 3 };
 
         Scanner entrada = new Scanner(System.in);
-        int[] respuestasDelUsuario = new int[preguntas.length];
-        int[] orden = barajarPreguntas(preguntas.length);
+        do {
+            int[] respuestasDelUsuario = new int[preguntas.length];
+            int[] orden = barajarPreguntas(preguntas.length);
 
-        for (int posicion = 0; posicion < orden.length; posicion++) {
-            int pregunta = orden[posicion];
-            mostrarPregunta(posicion, preguntas[pregunta], opciones[pregunta]);
-            respuestasDelUsuario[pregunta] = pedirRespuesta(entrada, opciones[pregunta].length);
-        }
+            for (int posicion = 0; posicion < orden.length; posicion++) {
+                int pregunta = orden[posicion];
+                mostrarPregunta(posicion, preguntas[pregunta], opciones[pregunta]);
+                respuestasDelUsuario[pregunta] = pedirRespuesta(entrada, opciones[pregunta].length);
+            }
 
-        int aciertos = contarAciertos(respuestasDelUsuario, respuestasCorrectas);
-        mostrarResultado(aciertos, preguntas.length);
-        mostrarFallos(orden, preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
+            int aciertos = contarAciertos(respuestasDelUsuario, respuestasCorrectas);
+            mostrarResultado(aciertos, preguntas.length);
+            mostrarFallos(orden, preguntas, opciones, respuestasDelUsuario, respuestasCorrectas);
+        } while (quiereRepetir(entrada));
     }
 
     static int[] barajarPreguntas(int numeroDePreguntas) {
@@ -137,5 +139,15 @@ public class ExamenTipoTest {
         return respuesta.length() == 1
                 && respuesta.charAt(0) >= '1'
                 && respuesta.charAt(0) <= '0' + numeroDeOpciones;
+    }
+
+    static boolean quiereRepetir(Scanner entrada) {
+        String respuesta;
+        do {
+            System.out.println();
+            System.out.print("¿Repetir el examen? (S/N) > ");
+            respuesta = entrada.nextLine().trim().toUpperCase();
+        } while (!respuesta.equals("S") && !respuesta.equals("N"));
+        return respuesta.equals("S");
     }
 }
