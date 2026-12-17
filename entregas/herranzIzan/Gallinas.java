@@ -11,7 +11,7 @@ public class Gallinas {
             { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
             { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
             { 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1 },
-            { 1, 0, 1, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 0, 0, 1 },
+            { 1, 0, 1, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 1 },
             { 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1 },
             { 1, 0, 1, 1, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
             { 1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1 },
@@ -133,6 +133,70 @@ public class Gallinas {
                     }
                 }
 
+                if (gallinasCapturadas < 5) {
+
+                    int gallinaActual = 0;
+
+                    while (gallinaActual < gallinas.length) {
+
+                        if (gallinas[gallinaActual][0] != -1) {
+
+                            int nuevaFilaGallina = gallinas[gallinaActual][0];
+                            int nuevaColumnaGallina = gallinas[gallinaActual][1];
+
+                            int movimiento = (int) (Math.random() * 5);
+
+                            if (movimiento == 0) {
+                                nuevaFilaGallina--;
+                            } else if (movimiento == 1) {
+                                nuevaFilaGallina++;
+                            } else if (movimiento == 2) {
+                                nuevaColumnaGallina--;
+                            } else if (movimiento == 3) {
+                                nuevaColumnaGallina++;
+                            }
+
+                            if (nuevaFilaGallina >= 0
+                                    && nuevaFilaGallina < mundo.length
+                                    && nuevaColumnaGallina >= 0
+                                    && nuevaColumnaGallina < mundo[0].length) {
+
+                                if (mundo[nuevaFilaGallina][nuevaColumnaGallina] != 1
+                                        && mundo[nuevaFilaGallina][nuevaColumnaGallina] != 2) {
+
+                                    boolean posicionOcupada = false;
+
+                                    if (nuevaFilaGallina == filaCampesino
+                                            && nuevaColumnaGallina == columnaCampesino) {
+                                        posicionOcupada = true;
+                                    }
+
+                                    int otraGallina = 0;
+
+                                    while (otraGallina < gallinas.length) {
+
+                                        if (otraGallina != gallinaActual
+                                                && gallinas[otraGallina][0] == nuevaFilaGallina
+                                                && gallinas[otraGallina][1] == nuevaColumnaGallina) {
+
+                                            posicionOcupada = true;
+                                        }
+
+                                        otraGallina++;
+                                    }
+
+                                    if (posicionOcupada == false) {
+                                        gallinas[gallinaActual][0] = nuevaFilaGallina;
+                                        gallinas[gallinaActual][1] = nuevaColumnaGallina;
+                                    }
+                                }
+                            }
+                        }
+
+                        gallinaActual++;
+                    }
+                }
+
                 turno++;
             }
 
@@ -153,5 +217,6 @@ public class Gallinas {
         System.out.flush();
     }
 }
+
 
 
