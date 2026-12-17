@@ -40,6 +40,7 @@ public class ExamenTipoTest {
         Scanner teclado = new Scanner(System.in);
         int[] respuestas = realizarExamen(teclado);
         mostrarResultado(contarAciertos(respuestas));
+        mostrarCorreccion(respuestas);
         teclado.close();
     }
 
@@ -111,5 +112,19 @@ public class ExamenTipoTest {
             System.out.println("Estado: SUSPENSO");
         }
         System.out.println("Calificación: " + calificacion);
+    }
+
+    static void mostrarCorreccion(int[] respuestas) {
+        System.out.println("\n===== CORRECCIÓN =====");
+        for (int i = 0; i < respuestas.length; i++) {
+            System.out.println("\n" + (i + 1) + ". " + PREGUNTAS[i]);
+            System.out.println("Tu respuesta: " + OPCIONES[i][respuestas[i] - 1]);
+            if (respuestas[i] == CORRECTAS[i]) {
+                System.out.println("Correcta");
+            } else {
+                System.out.println("Incorrecta. Respuesta correcta: "
+                        + OPCIONES[i][CORRECTAS[i] - 1]);
+            }
+        }
     }
 }
