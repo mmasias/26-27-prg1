@@ -1,5 +1,3 @@
-package entregas.herranzIzan;
-
 import java.util.Scanner;
 
 public class Gallinas {
