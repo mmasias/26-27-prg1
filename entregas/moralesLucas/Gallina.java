@@ -19,3 +19,19 @@ public class Gallina {
         {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
         {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
     };
+
+    static int filaCampesino = 7;
+    static int columnaCampesino = 12;
+
+    static int[][] gallinas = {
+        {1,19},
+        {3,4},
+        {9,14},
+        {10,2},
+        {12,15}
+    };
+
+    static int capturadas = 0;
+    static int turno = 0;
+    static final int TOTAL_GALLINAS = 5;
+
