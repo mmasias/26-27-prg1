@@ -35,3 +35,58 @@ public class Gallina {
     static int turno = 0;
     static final int TOTAL_GALLINAS = 5;
 
+    static void limpiarPantalla() {
+        for (int i = 0; i < 30; i++) {
+            System.out.println();
+        }
+    }
+
+    static void dibujarMundo() {
+
+        for (int fila = 0; fila < mundo.length; fila++) {
+
+            for (int columna = 0; columna < mundo[fila].length; columna++) {
+
+                if (fila == filaCampesino && columna == columnaCampesino) {
+                    System.out.print("_O_");
+                } else if (hayGallina(fila, columna)) {
+                    System.out.print(" G ");
+                } else {
+                    dibujarTerreno(mundo[fila][columna]);
+                }
+            }
+
+            System.out.println();
+        }
+
+        System.out.println("Turno: " + turno +
+                " | Gallinas capturadas: " + capturadas + "/" + TOTAL_GALLINAS);
+    }
+
+    static void dibujarTerreno(int terreno) {
+
+        switch (terreno) {
+
+            case 0:
+                System.out.print(" . ");
+                break;
+
+            case 1:
+                System.out.print("[#]");
+                break;
+
+            case 2:
+                System.out.print("^Y^");
+                break;
+
+            case 3:
+                System.out.print("~~~");
+                break;
+
+            case 4:
+                System.out.print("(U)");
+                break;
+        }
+    }
+
+
