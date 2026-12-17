@@ -40,45 +40,85 @@ public class Gallinas {
         int turno = 0;
         int gallinasCapturadas = 0;
 
-        int fila = 0;
+        boolean jugando = true;
 
-        while (fila < mundo.length) {
-            int columna = 0;
+        do {
+            limpiarPantalla();
 
-            while (columna < mundo[fila].length) {
+            int fila = 0;
 
-                if (fila == filaCampesino && columna == columnaCampesino) {
-                    System.out.print("_O_");
-                } else {
-                    boolean hayGallina = false;
-                    int gallinaActual = 0;
+            while (fila < mundo.length) {
+                int columna = 0;
 
-                    while (gallinaActual < gallinas.length) {
+                while (columna < mundo[fila].length) {
 
-                        if (gallinas[gallinaActual][0] == fila
-                                && gallinas[gallinaActual][1] == columna) {
-                            hayGallina = true;
+                    if (fila == filaCampesino && columna == columnaCampesino) {
+                        System.out.print("_O_");
+                    } else {
+                        boolean hayGallina = false;
+                        int gallinaActual = 0;
+
+                        while (gallinaActual < gallinas.length) {
+
+                            if (gallinas[gallinaActual][0] == fila
+                                    && gallinas[gallinaActual][1] == columna) {
+                                hayGallina = true;
+                            }
+
+                            gallinaActual++;
                         }
 
-                        gallinaActual++;
+                        if (hayGallina == true) {
+                            System.out.print(" G ");
+                        } else {
+                            System.out.print(mosaicos[mundo[fila][columna]]);
+                        }
                     }
 
-                    if (hayGallina == true) {
-                        System.out.print(" G ");
-                    } else {
-                        System.out.print(mosaicos[mundo[fila][columna]]);
-                    }
+                    columna++;
                 }
 
-                columna++;
+                System.out.println();
+                fila++;
             }
 
-            System.out.println();
-            fila++;
-        }
+            System.out.println("Turno " + turno
+                    + " | Gallinas capturadas: " + gallinasCapturadas + "/5");
 
-        System.out.println("Turno " + turno
-                + " | Gallinas capturadas: " + gallinasCapturadas + "/5");
+            System.out.print("WASD (Q para salir) > ");
+            String tecla = teclado.nextLine().toUpperCase();
+
+            if (tecla.equals("Q")) {
+                jugando = false;
+            } else {
+
+                int nuevaFila = filaCampesino;
+                int nuevaColumna = columnaCampesino;
+
+                if (tecla.equals("W")) {
+                    nuevaFila--;
+                } else if (tecla.equals("S")) {
+                    nuevaFila++;
+                } else if (tecla.equals("A")) {
+                    nuevaColumna--;
+                } else if (tecla.equals("D")) {
+                    nuevaColumna++;
+                }
+
+                if (nuevaFila >= 0 && nuevaFila < mundo.length
+                        && nuevaColumna >= 0
+                        && nuevaColumna < mundo[0].length) {
+
+                    filaCampesino = nuevaFila;
+                    columnaCampesino = nuevaColumna;
+                }
+
+                turno++;
+            }
+
+        } while (jugando == true);
+
+        System.out.println("Partida abandonada.");
 
         teclado.close();
     }
@@ -88,6 +128,7 @@ public class Gallinas {
         System.out.flush();
     }
 }
+
 
 
     
