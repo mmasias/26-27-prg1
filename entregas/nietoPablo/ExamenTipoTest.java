@@ -37,9 +37,9 @@ public class ExamenTipoTest {
         System.out.println("===== EXAMEN DE INFORMÁTICA =====");
         System.out.println("10 preguntas, cada una con una única respuesta correcta.");
         System.out.println("Cada acierto suma un punto y los fallos no restan.");
-        for (int i = 0; i < PREGUNTAS.length; i++) {
-            mostrarPregunta(i);
-        }
+        Scanner teclado = new Scanner(System.in);
+        int[] respuestas = realizarExamen(teclado);
+        teclado.close();
     }
 
     static void mostrarPregunta(int numero) {
@@ -48,5 +48,32 @@ public class ExamenTipoTest {
         for (int opcion = 0; opcion < OPCIONES[numero].length; opcion++) {
             System.out.println((opcion + 1) + ". " + OPCIONES[numero][opcion]);
         }
+    }
+
+    static int pedirRespuesta(Scanner teclado, int cantidadOpciones) {
+        int respuesta = 0;
+        do {
+            System.out.print("Tu respuesta (1-" + cantidadOpciones + "): ");
+            String texto = teclado.nextLine().trim();
+            respuesta = 0;
+            for (int opcion = 1; opcion <= cantidadOpciones; opcion++) {
+                if (texto.equals(String.valueOf(opcion))) {
+                    respuesta = opcion;
+                }
+            }
+            if (respuesta < 1 || respuesta > cantidadOpciones) {
+                System.out.println("Opción incorrecta. Introduce un número válido.");
+            }
+        } while (respuesta < 1 || respuesta > cantidadOpciones);
+        return respuesta;
+    }
+
+    static int[] realizarExamen(Scanner teclado) {
+        int[] respuestas = new int[PREGUNTAS.length];
+        for (int i = 0; i < PREGUNTAS.length; i++) {
+            mostrarPregunta(i);
+            respuestas[i] = pedirRespuesta(teclado, OPCIONES[i].length);
+        }
+        return respuestas;
     }
 }
