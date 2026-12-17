@@ -287,6 +287,53 @@ public class Gallina {
         }
     }
 
+    static void jugar() {
+
+        Scanner teclado = new Scanner(System.in);
+
+        char tecla = ' ';
+
+        while (Character.toUpperCase(tecla) != 'Q' &&
+                capturadas < TOTAL_GALLINAS) {
+
+            limpiarPantalla();
+            dibujarMundo();
+
+            System.out.print("Mueve al campesino con W A S D (Q para salir): ");
+
+            tecla = teclado.next().charAt(0);
+
+            if (Character.toUpperCase(tecla) != 'Q') {
+
+                moverCampesino(tecla);
+                moverGallinas();
+
+                turno++;
+            }
+        }
+
+        limpiarPantalla();
+        dibujarMundo();
+
+        if (capturadas == TOTAL_GALLINAS) {
+
+            System.out.println("¡Has conseguido capturar todas las gallinas!");
+            System.out.println("Turnos utilizados: " + turno);
+
+        } else {
+
+            System.out.println("Has abandonado la partida.");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        jugar();
+    }
+}
+
+
+
 
 
 
