@@ -11,7 +11,7 @@ public class Gallinas {
             { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
             { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
             { 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1 },
-            { 1, 0, 1, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 1 },
+            { 1, 0, 1, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 0, 0, 1 },
             { 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 0, 0, 0, 1 },
             { 1, 0, 1, 1, 1, 0, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
             { 1, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1 },
@@ -41,6 +41,35 @@ public class Gallinas {
         int gallinasCapturadas = 0;
 
         boolean jugando = true;
+
+        int filaToboganUno = -1;
+        int columnaToboganUno = -1;
+        int filaToboganDos = -1;
+        int columnaToboganDos = -1;
+
+        int filaBusqueda = 0;
+
+        while (filaBusqueda < mundo.length) {
+            int columnaBusqueda = 0;
+
+            while (columnaBusqueda < mundo[filaBusqueda].length) {
+
+                if (mundo[filaBusqueda][columnaBusqueda] == 4) {
+
+                    if (filaToboganUno == -1) {
+                        filaToboganUno = filaBusqueda;
+                        columnaToboganUno = columnaBusqueda;
+                    } else {
+                        filaToboganDos = filaBusqueda;
+                        columnaToboganDos = columnaBusqueda;
+                    }
+                }
+
+                columnaBusqueda++;
+            }
+
+            filaBusqueda++;
+        }
 
         do {
             limpiarPantalla();
@@ -186,6 +215,51 @@ public class Gallinas {
                                     }
 
                                     if (posicionOcupada == false) {
+
+                                        if (movimiento != 4
+                                                && mundo[nuevaFilaGallina][nuevaColumnaGallina] == 4) {
+
+                                            int salidaFila;
+                                            int salidaColumna;
+
+                                            if (nuevaFilaGallina == filaToboganUno
+                                                    && nuevaColumnaGallina == columnaToboganUno) {
+
+                                                salidaFila = filaToboganDos;
+                                                salidaColumna = columnaToboganDos;
+
+                                            } else {
+                                                salidaFila = filaToboganUno;
+                                                salidaColumna = columnaToboganUno;
+                                            }
+
+                                            boolean salidaOcupada = false;
+
+                                            if (salidaFila == filaCampesino
+                                                    && salidaColumna == columnaCampesino) {
+                                                salidaOcupada = true;
+                                            }
+
+                                            otraGallina = 0;
+
+                                            while (otraGallina < gallinas.length) {
+
+                                                if (otraGallina != gallinaActual
+                                                        && gallinas[otraGallina][0] == salidaFila
+                                                        && gallinas[otraGallina][1] == salidaColumna) {
+
+                                                    salidaOcupada = true;
+                                                }
+
+                                                otraGallina++;
+                                            }
+
+                                            if (salidaOcupada == false) {
+                                                nuevaFilaGallina = salidaFila;
+                                                nuevaColumnaGallina = salidaColumna;
+                                            }
+                                        }
+
                                         gallinas[gallinaActual][0] = nuevaFilaGallina;
                                         gallinas[gallinaActual][1] = nuevaColumnaGallina;
                                     }
@@ -217,6 +291,7 @@ public class Gallinas {
         System.out.flush();
     }
 }
+
 
 
 
