@@ -89,4 +89,65 @@ public class Gallina {
         }
     }
 
+    static boolean hayGallina(int fila, int columna) {
+
+        for (int i = 0; i < gallinas.length; i++) {
+
+            if (gallinas[i][0] == fila &&
+                gallinas[i][1] == columna) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    static boolean puedePasarCampesino(int fila, int columna) {
+
+        if (fila < 0 || fila >= mundo.length ||
+            columna < 0 || columna >= mundo[0].length) {
+
+            return false;
+        }
+
+        int terreno = mundo[fila][columna];
+
+        return terreno == 0 || terreno == 4;
+    }
+
+    static void moverCampesino(char tecla) {
+
+        int nuevaFila = filaCampesino;
+        int nuevaColumna = columnaCampesino;
+
+        switch (Character.toUpperCase(tecla)) {
+
+            case 'W':
+                nuevaFila--;
+                break;
+
+            case 'S':
+                nuevaFila++;
+                break;
+
+            case 'A':
+                nuevaColumna--;
+                break;
+
+            case 'D':
+                nuevaColumna++;
+                break;
+        }
+
+        if (puedePasarCampesino(nuevaFila, nuevaColumna)) {
+
+            filaCampesino = nuevaFila;
+            columnaCampesino = nuevaColumna;
+
+            capturarGallina();
+        }
+    }
+
+
 
