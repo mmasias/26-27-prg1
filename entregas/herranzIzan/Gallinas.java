@@ -109,16 +109,41 @@ public class Gallinas {
                         && nuevaColumna >= 0
                         && nuevaColumna < mundo[0].length) {
 
-                    filaCampesino = nuevaFila;
-                    columnaCampesino = nuevaColumna;
+                    if (mundo[nuevaFila][nuevaColumna] == 0
+                            || mundo[nuevaFila][nuevaColumna] == 4) {
+
+                        filaCampesino = nuevaFila;
+                        columnaCampesino = nuevaColumna;
+
+                        int gallinaActual = 0;
+
+                        while (gallinaActual < gallinas.length) {
+
+                            if (gallinas[gallinaActual][0] == filaCampesino
+                                    && gallinas[gallinaActual][1] == columnaCampesino) {
+
+                                gallinas[gallinaActual][0] = -1;
+                                gallinas[gallinaActual][1] = -1;
+
+                                gallinasCapturadas++;
+                            }
+
+                            gallinaActual++;
+                        }
+                    }
                 }
 
                 turno++;
             }
 
-        } while (jugando == true);
+        } while (jugando == true && gallinasCapturadas < 5);
 
-        System.out.println("Partida abandonada.");
+        if (gallinasCapturadas == 5) {
+            System.out.println("Todas las gallinas capturadas en "
+                    + turno + " turnos.");
+        } else {
+            System.out.println("Partida abandonada.");
+        }
 
         teclado.close();
     }
@@ -129,7 +154,4 @@ public class Gallinas {
     }
 }
 
-
-
-    
 
