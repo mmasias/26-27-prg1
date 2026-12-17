@@ -39,6 +39,7 @@ public class ExamenTipoTest {
         System.out.println("Cada acierto suma un punto y los fallos no restan.");
         Scanner teclado = new Scanner(System.in);
         int[] respuestas = realizarExamen(teclado);
+        mostrarResultado(contarAciertos(respuestas));
         teclado.close();
     }
 
@@ -75,5 +76,40 @@ public class ExamenTipoTest {
             respuestas[i] = pedirRespuesta(teclado, OPCIONES[i].length);
         }
         return respuestas;
+    }
+
+    static int contarAciertos(int[] respuestas) {
+        int aciertos = 0;
+        for (int i = 0; i < respuestas.length; i++) {
+            if (respuestas[i] == CORRECTAS[i]) {
+                aciertos++;
+            }
+        }
+        return aciertos;
+    }
+
+    static void mostrarResultado(int aciertos) {
+        double nota = aciertos * NOTA_MAXIMA / PREGUNTAS.length;
+        String calificacion;
+        if (nota >= 9) {
+            calificacion = "Sobresaliente";
+        } else if (nota >= 7) {
+            calificacion = "Notable";
+        } else if (nota >= NOTA_APROBADO) {
+            calificacion = "Aprobado";
+        } else {
+            calificacion = "Suspenso";
+        }
+
+        System.out.println("\n===== RESULTADO FINAL =====");
+        System.out.println("Aciertos: " + aciertos + "/" + PREGUNTAS.length);
+        System.out.println("Fallos: " + (PREGUNTAS.length - aciertos));
+        System.out.println("Nota: " + nota + "/10");
+        if (nota >= NOTA_APROBADO) {
+            System.out.println("Estado: APROBADO");
+        } else {
+            System.out.println("Estado: SUSPENSO");
+        }
+        System.out.println("Calificación: " + calificacion);
     }
 }
