@@ -19,7 +19,47 @@ public class constructor {
 
         while (salir == false) {
 
-            for (int
+            for (int i = 0; i < 15; i++) {
+
+                for (int j = 0; j < 30; j++) {
+
+                    if (i == fila && j == columna) {
+                        System.out.print("<O>");
+                    } else {
+                        System.out.print(dibujos[mundo[i][j]]);
+                    }
+                }
+
+                System.out.println();
+            }
+
+            int[] contador = new int[4];
+
+            for (int i = 0; i < 15; i++) {
+
+                for (int j = 0; j < 30; j++) {
+
+                    contador[mundo[i][j]]++;
+                }
+            }
+
+            System.out.println("Material: " + materiales[material]);
+
+            System.out.println("Suelo: " + contador[0]);
+            System.out.println("Pared: " + contador[1]);
+            System.out.println("Agua: " + contador[2]);
+            System.out.println("Arbol: " + contador[3]);
+
+            System.out.println("WASD mover | 0-3 material | E colocar | Q salir");
+
+            String tecla = teclado.nextLine();
+
+            if (tecla.equals("w") && fila > 0) {
+                fila--;
+            }
+
+            if (tecla
+Get-Item constructor.java | Select-Object Name, Length
 @'
 import java.util.Scanner;
 
@@ -117,6 +157,33 @@ public class constructor {
                 salir = true;
             }
         }
+
+        // Mostrar el mundo como codigo Java
+        System.out.println("int[][] mundo = {");
+
+        for (int i = 0; i < 15; i++) {
+
+            System.out.print("{");
+
+            for (int j = 0; j < 30; j++) {
+
+                System.out.print(mundo[i][j]);
+
+                if (j < 29) {
+                    System.out.print(", ");
+                }
+            }
+
+            System.out.print("}");
+
+            if (i < 14) {
+                System.out.print(",");
+            }
+
+            System.out.println();
+        }
+
+        System.out.println("};");
 
         teclado.close();
     }
