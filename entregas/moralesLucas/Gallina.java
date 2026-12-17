@@ -36,6 +36,7 @@ public class Gallina {
     static final int TOTAL_GALLINAS = 5;
 
     static void limpiarPantalla() {
+
         for (int i = 0; i < 30; i++) {
             System.out.println();
         }
@@ -331,9 +332,6 @@ public class Gallina {
         jugar();
     }
 }
-
-
-
 
 
 
