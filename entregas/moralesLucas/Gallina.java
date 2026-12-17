@@ -149,5 +149,21 @@ public class Gallina {
         }
     }
 
+    static void capturarGallina() {
+
+        for (int i = 0; i < gallinas.length; i++) {
+
+            if (gallinas[i][0] == filaCampesino &&
+                gallinas[i][1] == columnaCampesino) {
+
+                gallinas[i][0] = -1;
+                gallinas[i][1] = -1;
+
+                capturadas++;
+            }
+        }
+    }
+
+
 
 
